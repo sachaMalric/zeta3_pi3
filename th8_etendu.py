@@ -1,4 +1,4 @@
-"""Théorème 8 (moments symétriques) : extension de la vérification exacte à d'autres N (étape 2 du plan, 28/11/2026).
+"""Observation 8 (moments symétriques ; vérification exacte dans les cas calculés, pas un théorème) : extension de la vérification exacte à d'autres N (étape 2 du plan, 28/11/2026).
 Même calcul que la partie (3) de obstruction_general.py. Vérifie L_full <= n_o - 2 et que, au-delà, les F sont lacunaires.
 Usage : python th8_etendu.py"""
 from obstruction_general import dim_symmetric, kernel_symmetric, pole_support, counts

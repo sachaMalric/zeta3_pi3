@@ -1,5 +1,11 @@
 # ζ(3)/π³ ∉ ℚ ? — premières étapes (28/11/2026)
 
+> **Avertissement.** Ce README est en grande partie un **journal historique** (parties datées, conservées avec leurs corrections). Pour les énoncés mathématiques, la numérotation et les notations définitives, se reporter à `note/note_obstruction.pdf`.
+>
+> **Correspondance des numéros.** obstruction.md / README → note : Théorème 7 = Théorème 3.3 ; Observation 8 (moments symétriques, **pas un théorème** : le cas « niveau 2 seul » n'est pas démontré) = Observation 3.6 ; Théorème 9 = Théorème 5.2 et Proposition 5.3 ; Lemme 10 = Lemme 6.1.
+>
+> **Deux conventions pour N.** Dans la note et dans les énoncés théoriques (`obstruction.md`, `obstruction_general.py`, `calibrage.py`, `th8_etendu.py`), **N est la borne des indices de pôles** : pôles possibles en 0, −1, …, −N (N + 1 emplacements, certains éventuellement inoccupés). Dans le journal expérimental (familles A, B, C, D, L, Q, Q2, W, twists, tableau unifié ci-dessous), **N est l'échelle arithmétique** : le plus grand entier qui apparaît dans les sommes partielles, qui fixe les dénominateurs. Les deux coïncident quand les pôles occupent 0..N sans dilatation ; ils diffèrent pour les familles à pôles sur 2ℤ ou 4ℤ.
+
 ## État du dossier au 28/11/2026, 18 h (à lire en premier)
 Les parties 1 à 6 ci-dessous sont le **journal chronologique** de la matinée, conservé tel quel à quelques corrections près (marquées **[Correction 28/11 soir]**). Ce résumé les remplace pour l'état actuel.
 
@@ -8,7 +14,7 @@ Les parties 1 à 6 ci-dessous sont le **journal chronologique** de la matinée, 
 3. **Meilleure base (forme seule, K = 1), choix honnête :** famille Q2, **Φ/N ≈ +2,25 (N = 20) et +2,40 (N = 30)**. L'ancien chiffre +1,86 venait d'une sélection qui utilisait la valeur de ζ(3)/π³ (corrigé, voir §Corrections).
 4. **Hankel n'aide dans aucune famille pour ζ(3)/π³.** Pour chacune, Φ est minimal en K = 1 et croît avec K. Il aide en revanche fortement pour ζ(3) seul (contrôles Apéry et Lai).
 5. **Seuil de sauvetage mesuré (`rescue_seuil.py`).** Contre une perte purement arithmétique uniforme, Hankel sauve une base d'Apéry jusqu'à **Φ/N ≈ +3,0** (n = 20 et 24, sans zéros). Les bases pour ζ(3)/π³ se situent entre +2,25 et +8 : celles qui sont sous ce seuil (Q, Q2, L) échouent quand même, à cause du coût en degré des conditions imposées moment par moment, que ce modèle ne couvre pas.
-6. **Obstruction (le résultat principal, `obstruction.md`).** Pour une fonction à N pôles d'ordre ≤ s et la pondération iᵐ, le coefficient commun coûte **2s conditions par moment au lieu de s − 1**. C'est **démontré** pour tout s (Théorème 7, qui contient la formule 2N + 2 − 4(M+1) pour s = 2), et cela force **K ≤ N/4 + O(1)**. Pour les moments symétriques, la même borne est **vérifiée exactement** hors fonctions lacunaires (Théorème 8). Le régime de Lai (K ≈ N/2) est donc inaccessible dans ces classes.
+6. **Obstruction (le résultat principal, `obstruction.md`).** Pour une fonction à N pôles d'ordre ≤ s et la pondération iᵐ, le coefficient commun coûte **2s conditions par moment au lieu de s − 1**. C'est **démontré** pour tout s (Théorème 7, qui contient la formule 2N + 2 − 4(M+1) pour s = 2), et cela force **K ≤ N/4 + O(1)**. Pour les moments symétriques, la même borne est **vérifiée exactement** hors fonctions lacunaires (Observation 8). Le régime de Lai (K ≈ N/2) est donc inaccessible dans ces classes.
 7. **Ce qui reste ouvert :** deux fonctionnelles indépendantes partageant le coefficient de ζ(3) (hors de portée de l'obstruction), et le passage « budget de paramètres ⇒ Φ > 0 » (non démontré).
 
 ### Tableau unifié (toutes familles, même normalisation)
@@ -41,7 +47,7 @@ Lecture : « pire que K = 1 » signifie que Φ (non normalisé) est plus grand �
 ## Étapes vers la note pour les professeurs (28/11/2026, 18 h 45)
 Plan suivi : Claude Doc « ζ(3)/π³ — étapes avant le document pour tes professeurs ». Résultat : **`note/note_obstruction.pdf`** (8 pages, LaTeX, en français) et **`note/lettre_professeurs.md`** (brouillon de lettre d'accompagnement).
 1. **Calibrage (`calibrage.py`).** Dans la classe 𝒞_N^s, ζ(3) seul permet K ≈ N (cohérent avec Apéry et Lai). **Catalan subit exactement la même borne K ≤ N/4 + O(1) que ζ(3)/π³.** Comme G est annoncé irrationnel par une autre méthode (OpenAI, déterminant mixte), l'obstruction n'est pas contredite, mais elle décrit une limite de la classe, pas une difficulté propre à ζ(3)/π³. La note le dit explicitement. La variante où la construction dépend de r = ζ(3)/π³ supposé donne les mêmes dimensions (266/266).
-2. **Théorème 8** : vérification étendue à 48 cas supplémentaires (`th8_etendu.py`) ; toujours énoncé comme observation (le cas « niveau 2 seul » n'est pas démontré).
+2. **Observation 8 (moments symétriques)** : vérification étendue à 48 cas supplémentaires (`th8_etendu.py`) ; toujours énoncé comme observation (le cas « niveau 2 seul » n'est pas démontré).
 3. **Classe de Fauzan (`fauzan_paire.py`, `fauzan_mixte.py`).** Nouveau théorème démontré : avec nœuds entiers et en quarts, le schéma à coefficient commun impose h ≤ (nombre de nœuds)/2, contre h = nombre de pôles chez Fauzan. Test d'une famille au bord de la borne : marge +6,3 h² (contrôle ζ(3) : −1,42 h²).
 4. **Réseau des quarts (`o2_quarts.py`).** Lemme démontré : log ppcm{4v+1 : v < J} = (8/3)J + o(J). C'est une borne supérieure ; la borne inférieure pour toute forme reste ouverte.
 5. **Déterminant mixte** : non testé, décrit comme piste ouverte. **Bibliographie** : revérifiée par recherche web ; zbMATH et MathSciNet n'étaient pas accessibles.
@@ -58,7 +64,7 @@ Plan suivi : Claude Doc « ζ(3)/π³ — étapes avant le document pour tes pro
 9. **Dépendances.** `fpylll` (et `cysignals`) est nécessaire pour quatre scripts : voir `requirements.txt`.
 
 ## Travaux du 28/11 au soir
-- **Théorèmes 7 et 8** (`obstruction.md`, vérifiés par `obstruction_general.py`) : voir le point 6 du résumé.
+- **Théorème 7 et Observation 8** (`obstruction.md`, vérifiés par `obstruction_general.py`) : voir le point 6 du résumé.
 - **Seuil de sauvetage** (`rescue_seuil.py`) : si l'on divise toutes les entrées de Hankel par e^{cN}, Φ_K augmente exactement de cNK. Le seuil c* = max_K(−Φ_K/(NK)) vaut 1,1 à 1,9 selon le nombre de zéros, et le seuil de base correspondant atteint **+3,0 par N** au mieux (Z = 0, n = 20 et 24).
 - **Valuations p-adiques, famille B** (`padique_B.py`) : comme le dénominateur est calculé exactement, tout gain « à la Zudilin » est déjà inclus dans Φ ; cette mesure ne peut donc pas changer le verdict. Seule la tranche de premiers ]n, 2n] montre v_p = 2 au lieu de 3 (gain ≈ 1,2/n, alors qu'il faudrait ≈ 14/n). Le découpage par premier dépend de la normalisation : le contrôle sur Apéry est inclus.
 - **Non-dégénérescence Δₙ ≠ 0** (`delta_check.py`) : exactement non nul pour toutes les paires consécutives testées des familles B, D, L (s = 4) et twist. Le rapport p′ₙ/pₙ tend vers π³/ζ(3), comme attendu. Pour Hankel, P(θ*) ≠ 0 dans tous les calculs.
@@ -104,14 +110,9 @@ La mesure Q est invariante par changement d'échelle : on prend la forme à coef
 ## Fichiers
 `forms.py` (le moteur), puis les scripts `01` à `06`, chacun lançable indépendamment : `python 05_famille_B_pas4.py 4 1 8,16,24`.
 **[Mis à jour 28/11 soir]** Installation : `pip install -r requirements.txt` (sympy, mpmath, fpylll, cysignals ; sous Windows, fpylll passe plus facilement par conda ou WSL). Tous les résultats se régénèrent par `python run_all.py` (un log par commande dans `logs/`, avec la commande exacte en en-tête ; `python run_all.py --list` affiche les commandes). Les anciens logs de la matinée sont conservés à la racine (`calib.log`, `z3pi3.log`, `famille_D2.log`, `famille_L4.log`).
-**Historique git.** Deux commits : l'état initial du matin et les corrections du soir. Ils sont livrés dans `historique_git.bundle` (les outils à distance ne peuvent pas écrire dans un dossier `.git`). Pour activer git dans ce dossier, une seule fois, depuis un terminal ouvert dans `zeta3_pi3` :
-```
-git init
-git fetch historique_git.bundle master
-git reset FETCH_HEAD
-```
-Ensuite `git status` doit être propre, `git log` montre les deux commits et `git diff HEAD~1` montre toutes les modifications du soir. Le dossier `_originaux_28-11-matin/` contient aussi une copie simple des 9 fichiers modifiés, dans leur version du matin.
-Nouveaux fichiers : `selection.py` (choix sans θ*), `obstruction_general.py` (Théorèmes 7 et 8), `rescue_seuil.py`, `padique_B.py`, `delta_check.py`, `famille_L_K1.py`, `run_all.py`, `requirements.txt`.
+**Historique git.** [Mis à jour le 28/11/2026, nuit] L'historique de référence est celui du dépôt GitHub (`git log` pour la liste à jour des commits). Le fichier `historique_git.bundle` n'est **pas** versionné (il est exclu par `.gitignore`) : c'était un moyen de transport ponctuel vers l'ordinateur, sans objet une fois le dépôt publié. Le dossier `_originaux_28-11-matin/` (copie des fichiers du matin) n'est pas non plus versionné.
+**Fichiers ajoutés après ce journal :** `calibrage.py`, `th8_etendu.py`, `o2_quarts.py`, `fauzan_mixte.py`, `fauzan_paire.py`, `certif.py`, et le dossier `note/` (note LaTeX et PDF, lettre, réponses aux relectures). `run_all.py` régénère tous les journaux de `logs/`.
+Nouveaux fichiers : `selection.py` (choix sans θ*), `obstruction_general.py` (Théorème 7 et Observation 8), `rescue_seuil.py`, `padique_B.py`, `delta_check.py`, `famille_L_K1.py`, `run_all.py`, `requirements.txt`.
 
 ---
 

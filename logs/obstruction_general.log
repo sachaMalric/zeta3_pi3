@@ -27,7 +27,7 @@
   s=4 N=26 (n0..n3=[7, 7, 7, 6], n_o=13): 0:100 1:92 2:84 3:76 4:68 5:60 6:52 7:44 8:36 9:28 10:20 11:12 12:4 13:0
   => 159/159 valeurs conformes à la prédiction ('!' = écart ; sans marque dans la zone de transition = pas d'énoncé)
 
-(3) Théorème 8 (F symétrique t -> -N-t, moments pairs P=(t+N/2)^(2j), j<=L, décroissance F=O(t^{-2L-2}))
+(3) Observation 8 (pas un théorème) (F symétrique t -> -N-t, moments pairs P=(t+N/2)^(2j), j<=L, décroissance F=O(t^{-2L-2}))
     L_full = plus grand L où des F avec pôles impairs existent ; L_max = plus grand L avec F non nulle ;
     entre les deux, toutes les F admissibles ont leurs pôles sur 2Z (lacunaires). Hankel : K = L/2 + 1.
   s=2 N=16 sigma=+1 (n_o=8) : L_full= 6 (K= 4.0, K/N=0.250)   L_max= 8   dims lacunaires au-delà de L_full : [2, 1]

@@ -15,7 +15,7 @@ Ce script vérifie :
   (1) la caractérisation, contre le moteur exact forms.py (pôles d'ordre 3, parasites Li_4) ;
   (2) Théorème 7 : dim = s(N+1) - 2s(M+1) si M+1 <= m_-,  dim = 0 si M+1 >= m_+,
       m_- = min(2n_0, 2n_2, n_o),  m_+ = max(2n_0, 2n_2, n_o)  (n_c = #{p in [0,N], p = c mod 4}, n_o = #impairs) ;
-  (3) Théorème 8 : même calcul pour F symétrique (t -> -N-t) et moments pairs en u = t + N/2.
+  (3) Observation 8 (pas un théorème) : même calcul pour F symétrique (t -> -N-t) et moments pairs en u = t + N/2.
 Usage : python obstruction_general.py      (quelques minutes)
 """
 from fractions import Fraction as Fr
@@ -244,7 +244,7 @@ if __name__ == "__main__":
             n, no = counts(N)
             print(f"  s={s} N={N:2d} (n0..n3={n}, n_o={no}): " + " ".join(line))
     print(f"  => {ntot - nbad}/{ntot} valeurs conformes à la prédiction ('!' = écart ; sans marque dans la zone de transition = pas d'énoncé)")
-    print("\n(3) Théorème 8 (F symétrique t -> -N-t, moments pairs P=(t+N/2)^(2j), j<=L, décroissance F=O(t^{-2L-2}))")
+    print("\n(3) Observation 8 (pas un théorème) (F symétrique t -> -N-t, moments pairs P=(t+N/2)^(2j), j<=L, décroissance F=O(t^{-2L-2}))")
     print("    L_full = plus grand L où des F avec pôles impairs existent ; L_max = plus grand L avec F non nulle ;")
     print("    entre les deux, toutes les F admissibles ont leurs pôles sur 2Z (lacunaires). Hankel : K = L/2 + 1.")
     for s_ in (2, 3, 4):

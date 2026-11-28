@@ -212,7 +212,7 @@ Soit $f(y)=1/(e^{2\pi y}-1)$ et $w(y)=y^3f''(y)=4\pi^2y^3\sum_{l\ge1}l^2e^{-2\pi
 \[
 \mu(R)=\int_0^\infty R(y^2)\,w(y)\,dy .
 \]
-C'est la mesure de poids $3$ utilisée par Fauzan \cite{Fauzan,Persiflage}, dans la lignée de Prévost \cite{Prevost,PrevostRivoal} ; elle est positive.
+C'est la mesure de poids $3$ utilisée par Fauzan \cite{Fauzan,Persiflage}, dans la lignée de Prévost \cite{Prevost,PrevostHurwitz,PrevostRivoal} ; elle est positive.
 \begin{lemme}\label{lem:mesure}
 (a) $\mu(t^e)=(-1)^eB_{2e+2}\,(2e+3)/2\in\Q$ pour $e\ge0$. (b) Pour $a>0$, $\mu\bigl(1/(t+a^2)\bigr)=a^2\zeta(3,a)-\frac1{2a}-\frac12$.
 \end{lemme}
@@ -285,24 +285,24 @@ Ce lemme quantifie un coût \emph{naturel} : il ne prouve pas que toute forme su
 
 \appendix
 \section{Vérifications numériques}\label{sec:num}
-\emph{Statut.} Les rangs, les noyaux, les coefficients des polynômes, leurs dénominateurs et leurs contenus sont calculés exactement sur $\Q$. Les valeurs aux constantes réelles sont des évaluations numériques en haute précision, sauf dans le tableau~\ref{tab:fauzan}, où elles sont \emph{encadrées rigoureusement} par arithmétique d'intervalles ($\pi$ par la constante d'intervalle de \texttt{mpmath}, $\zeta(3)$ par la série alternée $\frac52\sum(-1)^{n+1}/(n^3\binom{2n}{n})$). Aucune positivité de poids n'est revendiquée. Ces résultats portent sur un nombre fini de familles et de paramètres et ne démontrent aucune impossibilité générale.
+\emph{Statut.} Les rangs, les noyaux, les coefficients des polynômes, leurs dénominateurs et leurs contenus sont calculés exactement sur $\Q$. Les valeurs aux constantes réelles sont des évaluations numériques en haute précision, sauf la dernière colonne du tableau~\ref{tab:fauzan}, où la marge est \emph{encadrée rigoureusement} par arithmétique d'intervalles de bout en bout : $\pi$ par la constante d'intervalle de \texttt{mpmath}, $\zeta(3)$ par la série alternée $\frac52\sum(-1)^{n+1}/(n^3\binom{2n}{n})$, évaluation de Horner et logarithme calculés en intervalles, puis bornes décimales arrondies vers l'extérieur (le signe de la marge est donc démontré). Les deux colonnes précédentes sont des valeurs flottantes indicatives. Aucune positivité de poids n'est revendiquée. Ces résultats portent sur un nombre fini de familles et de paramètres et ne démontrent aucune impossibilité générale.
 
 \emph{Marge.} Pour un polynôme $P\in\Q[X]$ de degré $h$ et un nombre $\xi$, la marge est $\bigl(\log\mathrm{den}(P)-\log\mathrm{cont}(P)+\log|P(\xi)|\bigr)/h^2$ ; une marge négative est nécessaire pour une preuve.
 
 \begin{table}[h]
 \centering
-\begin{tabular}{lcccc}
+\small\begin{tabular}{lcccc}
 \toprule
 Construction & $h$ & dénominateurs$/h^2$ & $\log|P(\xi)|/h^2$ & marge$/h^2$ (certifiée)\\
 \midrule
-Fauzan pour $\zeta(3)$ (contrôle) & $20$ & $-0{,}117$ & $-1{,}299$ & $-1{,}416$\\
-Fauzan pour $\zeta(3)$ (contrôle) & $24$ & $+0{,}144$ & $-1{,}511$ & $-1{,}367$\\
-Prop.~\ref{prop:atteinte} par noyau, sans zéros & $16$ & $+4{,}987$ & $+1{,}263$ & $+6{,}249$\\
-Prop.~\ref{prop:atteinte} par noyau, sans zéros & $24$ & $+4{,}215$ & $+2{,}044$ & $+6{,}258$\\
-avec zéros triples de Fauzan & $20$ & $+8{,}214$ & $+3{,}928$ & $+12{,}142$\\
+Fauzan pour $\zeta(3)$ (contrôle) & $20$ & $-0{,}117$ & $-1{,}299$ & $[-1{,}4161;\,-1{,}4160]$\\
+Fauzan pour $\zeta(3)$ (contrôle) & $24$ & $+0{,}144$ & $-1{,}511$ & $[-1{,}3671;\,-1{,}3670]$\\
+Prop.~\ref{prop:atteinte} par noyau, sans zéros & $16$ & $+4{,}987$ & $+1{,}263$ & $[6{,}2490;\,6{,}2491]$\\
+Prop.~\ref{prop:atteinte} par noyau, sans zéros & $24$ & $+4{,}215$ & $+2{,}044$ & $[6{,}2582;\,6{,}2583]$\\
+avec zéros triples de Fauzan & $20$ & $+8{,}214$ & $+3{,}928$ & $[12{,}1424;\,12{,}1425]$\\
 \bottomrule
 \end{tabular}
-\caption{Classe de Fauzan : $\xi=\zeta(3)$ pour le contrôle, $\xi=\zeta(3)/\pi^3$ sinon. La ligne \og avec zéros \fg{} multiplie les poids par $\prod_{a\le4}(t+a^2)^3$ avant de résoudre les conditions.}
+\caption{Classe de Fauzan (marge : intervalle certifié, bornes arrondies vers l'extérieur) : $\xi=\zeta(3)$ pour le contrôle, $\xi=\zeta(3)/\pi^3$ sinon. La ligne \og avec zéros \fg{} multiplie les poids par $\prod_{a\le4}(t+a^2)^3$ avant de résoudre les conditions.}
 \label{tab:fauzan}
 \end{table}
 
@@ -347,7 +347,7 @@ Lemme \ref{lem:quarts} & \texttt{o2\_quarts.py}\\
 \bibitem{Apery} R.~Apéry, \emph{Irrationalité de $\zeta2$ et $\zeta3$}, Astérisque 61 (1979), 11--13.
 \bibitem{BallRivoal} K.~Ball, T.~Rivoal, \emph{Irrationalité d'une infinité de valeurs de la fonction zêta aux entiers impairs}, Invent. Math. 146 (2001), 193--207.
 \bibitem{Beukers} F.~Beukers, \emph{A note on the irrationality of $\zeta(2)$ and $\zeta(3)$}, Bull. London Math. Soc. 11 (1979), 268--272.
-\bibitem{Brown} F.~Brown, \emph{Mellin transforms, transfinite diameter and irrationality}, arXiv:2604.20741 (2026).
+\bibitem{Brown} F.~Brown, \emph{Mellin transforms, transfinite diameter and rational approximations of integrals}, arXiv:2604.20741.
 \bibitem{Carreira} M.~Carreira, \emph{General designs for Catalan's constant}, dépôt GitHub \texttt{MarcosCarreira/catalan-designs} (2026).
 \bibitem{DauguetZudilin} S.~Dauguet, W.~Zudilin, \emph{On simultaneous diophantine approximations to $\zeta(2)$ and $\zeta(3)$}, arXiv:1401.5322 (2014).
 \bibitem{Fauzan} A.~Fauzan, \emph{$\zeta(5)$ is irrational}, prépublication, Zenodo 22826419 (septembre 2026). Nous nous appuyons sur la reconstruction \cite{Persiflage} ; la version complète annoncée est à consulter.
@@ -357,7 +357,8 @@ Lemme \ref{lem:quarts} & \texttt{o2\_quarts.py}\\
 \bibitem{OpenAI} OpenAI, \emph{Catalan's constant is irrational}, prépublication du 24 septembre 2026 et formalisation Lean, dépôt GitHub \texttt{openai/math}.
 \bibitem{Persiflage} Persiflage, \emph{$\zeta(5)$ is irrational}, blog \emph{Galois Representations}, 24 septembre 2026.
 \bibitem{Prevost} M.~Prévost, \emph{A new proof of the irrationality of $\zeta(2)$ and $\zeta(3)$ using Padé approximants}, J. Comput. Appl. Math. 67 (1996), 219--235.
-\bibitem{PrevostRivoal} M.~Prévost, T.~Rivoal, \emph{Remainder Padé approximants for the Hurwitz zeta function}, arXiv:1709.05389.
+\bibitem{PrevostHurwitz} M.~Prévost, \emph{Remainder Padé approximants for the Hurwitz zeta function}, Results Math. (2019), arXiv:1709.05389.
+\bibitem{PrevostRivoal} M.~Prévost, T.~Rivoal, \emph{Diagonal convergence of the remainder Padé approximants for the Hurwitz zeta function}, J. Number Theory 222 (2021), 346--361.
 \bibitem{Sun} Z.-W.~Sun, \emph{Catalan's constant is irrational}, arXiv:2609.04176 (math.GM), jugée incomplète par \cite{Wachs}.
 \bibitem{Tang} Q.~Tang, \emph{Linear independence of $1$, $\zeta(2)$, $\zeta(3)$}, formalisation Lean, dépôt GitHub \texttt{dtq1997/zeta2-zeta3-linear-independence} (2026).
 \bibitem{Wachs} D.~Wachs, \emph{A note on a recent claimed proof of the irrationality of Catalan's constant}, arXiv:2609.22339 (2026).

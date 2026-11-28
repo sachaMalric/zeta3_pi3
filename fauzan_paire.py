@@ -20,7 +20,9 @@ Construction testée : W_i = Z·V_i / Q, Z = Π_{a=1}^{Nz} (t + a²)^m (zéros d
 pôles : entiers Nz+1..Nz+h et nœuds j − 3/4 pour j = Nz+1..Nz+h (2h nœuds, borne du Théorème 9 atteinte),
 V₁, V₂ de degré 2h−1 (V_i ↔ résidus de W_i) : le noyau est l'espace des résidus admissibles, de dimension 1 à 2h nœuds.
 Mesure (même normalisation que fq.py du thread « pistes ») : marge = (log dén(P) − log contenu(P) + log|P(ξ)|)/h².
-Tout est exact (rationnels) sauf l'évaluation finale en ξ, encadrée rigoureusement par arithmétique d'intervalles (certif.py).
+Tout est exact (rationnels) sauf l'évaluation finale en ξ, encadrée rigoureusement par arithmétique d'intervalles (certif.py),
+y compris le logarithme (mp.iv.log) ; les bornes affichées sont arrondies vers l'extérieur. Les colonnes « log dén − log contenu »
+et « log|P(ξ)| » sont des valeurs flottantes indicatives ; seule la marge est certifiée.
 Contrôle : python fauzan_mixte.py zeta3 20 4 3  →  −1,42 (Fauzan pour ζ(3), identique à la référence −1,42).
 
 Usage : python fauzan_paire.py            (campagne complète citée dans la note)
@@ -30,7 +32,7 @@ import sys, math, time
 from flint import fmpq, fmpq_poly, fmpq_mat
 import mpmath as mp
 from fauzan_mixte import mom, cls, H, nullspace
-from certif import certified_log
+from certif import certified_log, outward
 
 S = {0: 0, 1: 1, 3: -1}
 T = {0: 1, 1: 28, 3: 28}
@@ -102,11 +104,14 @@ def normalise_et_certifie(P, h, which):
     for x in ints:
         g = math.gcd(g, abs(x))
     ints = [x // g for x in ints]                    # polynôme primitif à coefficients entiers : P·D/g
-    lnorm = math.log(D) - math.log(g)                # log(dénominateur) − log(contenu)
+    lnorm = math.log(D) - math.log(g)                # log(dénominateur) − log(contenu) : INDICATIF (flottant)
     dps = 60 + max(len(str(abs(x))) for x in ints) + 3 * h * h
-    lo, hi = certified_log(ints, which, dps)          # encadrement certifié de log|P(ξ)·D/g| = marge·h²
-    return dict(lnorm=lnorm, marge_lo=float(lo) / h ** 2, marge_hi=float(hi) / h ** 2,
-                lv=(float(lo) - lnorm) / h ** 2)
+    I = certified_log(ints, which, dps)               # intervalle certifié contenant log|P(ξ)·D/g| = marge·h²
+    assert I is not None, "0 dans l'intervalle de P(ξ) : augmenter la précision"
+    M = I / (h * h)                                   # division exacte en arithmétique d'intervalles
+    lo, hi, pos, neg = outward(M)
+    return dict(lnorm=lnorm, marge_lo=lo, marge_hi=hi, signe=('> 0' if pos else '< 0' if neg else 'indéterminé'),
+                lv=(float(M.a) - lnorm / h ** 2))     # log|P(ξ)|/h² : INDICATIF (flottant)
 
 def controle_zeta3(h, Nz, m):
     """Fauzan pour ζ(3) : nœuds entiers, W = Z/Q, P(X) = det[a_{i+j} + X b_{i+j}] (polynôme exact), évalué en ζ(3)."""
@@ -140,7 +145,7 @@ def report(h, Nz, m):
     R = run(h, Nz, m)
     print(f"paire h={h:2d} Nz={Nz} m={m}  nœuds-pôles={2*h}  deg P={R['deg']}  b≠0 : {R['b']}  dim noyau={R['kerdim']}"
           f"  (log dén − log contenu)/h²={R['lnorm']/h**2:+.3f}  log|P(ρ)|/h²={R['lv']:+.3f}"
-          f"  marge/h² ∈ [{R['marge_lo']:+.4f}, {R['marge_hi']:+.4f}] (certifié)  ({time.time()-t0:.1f}s)", flush=True)
+          f"  marge/h² ∈ [{R['marge_lo']}, {R['marge_hi']}] (certifié, arrondi vers l'extérieur ; signe {R['signe']})  ({time.time()-t0:.1f}s)", flush=True)
 
 if __name__ == "__main__":
     if len(sys.argv) >= 4:
@@ -152,4 +157,4 @@ if __name__ == "__main__":
         for h, Nz, m in [(10, 2, 3), (20, 4, 3), (24, 4, 3)]:
             R = controle_zeta3(h, Nz, m)
             print(f"zeta3  h={h:2d} Nz={Nz} m={m}  deg P={R['deg']}  (log dén − log contenu)/h²={R['lnorm']/h**2:+.3f}"
-                  f"  log|P(ζ(3))|/h²={R['lv']:+.3f}  marge/h² ∈ [{R['marge_lo']:+.4f}, {R['marge_hi']:+.4f}] (certifié)", flush=True)
+                  f"  log|P(ζ(3))|/h²={R['lv']:+.3f}  marge/h² ∈ [{R['marge_lo']}, {R['marge_hi']}] (certifié, arrondi vers l'extérieur ; signe {R['signe']})", flush=True)

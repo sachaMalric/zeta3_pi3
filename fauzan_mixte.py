@@ -4,7 +4,7 @@
 Cadre (mesure positive de Fauzan–Prévost ν₃, variable t = y²) :
   μ(R) = ∫_0^∞ R(y²) w₃(y) dy,   w₃ > 0,
   μ(t^e) = (−1)^e B_{2e+2} (2e+3)/2   (rationnel),
-  μ(1/(t+a²)) = a² ζ(3,a) − 1/(2a) − 1/2     (vérifié à 1e−29 par zeta3_pistes/check.py pour a = 1, 1/4, 3/4).
+  μ(1/(t+a²)) = a² ζ(3,a) − 1/(2a) − 1/2     (démontré : Lemme 5.1 de la note, formule de Hermite).
 Nœuds a ∈ {1,2,...} (constante ζ(3)), a ∈ {3/4−1+j}= j−3/4 (ζ(3,1/4) = 28ζ(3)+π³), a = j−1/4 (ζ(3,3/4) = 28ζ(3)−π³).
 
 Sous l'hypothèse ζ(3) = r·π³ (r rationnel FIXÉ, la construction dépend de r, comme dans toute preuve par l'absurde),
@@ -23,6 +23,9 @@ Mesure (même convention que fq.py) :
   Δ_hyp = det[rationnel(μ(t^{i+j}W))]  (la valeur que prend le déterminant SOUS l'hypothèse, rationnel exact),
   Δ_vrai = det[μ(t^{i+j}W)] calculé avec les vraies constantes (c'est la quantité qu'une preuve majore),
   marge = (log dén(Δ_hyp) + log|Δ_vrai|) / h²       (< 0 nécessaire pour une preuve ; ζ(3) chez Fauzan : −1,38 à h = 40).
+Statut : toutes les quantités sont exactes sauf Δ_vrai, évalué numériquement en haute précision (NON certifié ; pour une
+évaluation certifiée, voir fauzan_paire.py et certif.py). Aucun test de positivité du poids n'est fait : l'ancien test
+« W de signe constant » portait sur une grille finie k/4 (0 ≤ k ≤ 399) et ne prouvait rien ; il a été retiré le 28/11/2026.
 Contrôle (« zeta3 ») : nœuds entiers seulement, hypothèse ζ(3) = r, pas de condition (W = Z/Q, V = 1).
 
 Usage : python fauzan_mixte.py MODE h Nz m [r]
@@ -120,11 +123,9 @@ def run(mode, h, Nz, m, r):
     tv = [mp.mpf(int(rat[e].p)) / int(rat[e].q) + sum(mp.mpf(int(tr[e][k].p)) / int(tr[e][k].q) * const[k] for k in (0, 1, 3))
           for e in range(2 * h - 1)]
     Dv = mp.det(mp.matrix([[tv[i + j] for j in range(h)] for i in range(h)]))
-    # positivité de W sur [0, ∞) (échantillonnage)
-    pos = all(Num(fmpq(k, 4)) / Q(fmpq(k, 4)) > 0 for k in range(0, 400)) or all(Num(fmpq(k, 4)) / Q(fmpq(k, 4)) < 0 for k in range(0, 400))
     lden = math.log(int(Dh.q)) if Dh != 0 else float('nan')
     lv = float(mp.log(abs(Dv)))
-    return dict(h=h, n_poles=len(poles), lden=lden, lv=lv, marge=(lden + lv) / h ** 2, pos=pos, num=int(Dh.p), den=int(Dh.q))
+    return dict(h=h, n_poles=len(poles), lden=lden, lv=lv, marge=(lden + lv) / h ** 2, num=int(Dh.p), den=int(Dh.q))
 
 def measure(mode, h, Nz, m, rs):
     """marge avec « contenu structurel » : g = pgcd des numérateurs de Δ_hyp pour plusieurs r (indépendant de r,
@@ -160,5 +161,5 @@ if __name__ == "__main__":
     t0 = time.time()
     R = measure(mode, h, Nz, m, rs)
     print(f"{mode:6s} h={h:2d} Nz={Nz:2d} m={m} r={rs[0]}  pôles={R['n_poles']:3d}  (log dén − log contenu)/h²={(R['lden']-R['lcont'])/h**2:+.3f}"
-          f"  log|Δ_vrai|/h²={R['lv']/h**2:+.3f}  marge={R['marge_c']:+.3f}  W de signe constant sur [0,∞) : {R['pos']}"
+          f"  log|Δ_vrai|/h²={R['lv']/h**2:+.3f}  marge={R['marge_c']:+.3f}  (évaluation numérique, non certifiée)"
           f"  ({time.time()-t0:.1f}s)", flush=True)
