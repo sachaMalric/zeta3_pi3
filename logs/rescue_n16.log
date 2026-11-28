@@ -1,0 +1,8 @@
+# commande : python rescue.py 16
+# date : 2026-11-28 16:56:27
+n=16 Z= 0 (alpha=0.0)  Q_base=+1.586/n   Hankel K=16: Phi/n^2=-1.074
+n=16 Z= 4 (alpha=0.25)  Q_base=+0.204/n   Hankel K=15: Phi/n^2=-1.233
+n=16 Z= 8 (alpha=0.5)  Q_base=-0.570/n   Hankel K=13: Phi/n^2=-1.224
+n=16 Z=12 (alpha=0.75)  Q_base=-1.054/n   Hankel K=11: Phi/n^2=-1.095
+n=16 Z=16 (alpha=1.0)  Q_base=-1.637/n   Hankel K=9: Phi/n^2=-0.651
+# statut : OK, durée 4 s

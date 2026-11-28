@@ -5,7 +5,8 @@ Conditions linéaires sur q : F2 a des zéros doubles en t = 1/2, 3/2, ..., Z2-1
 Alors, pour tout P de degré <= min(D, E1)-2 :
   L1(P) = sum_{m>=1} (F1 P)'(m) in Q + S(P) zeta(3),  L2(P) = sum_{k>=0} (-1)^k (F2 P)'(k+1/2) in Q + S(P)/4 pi^3
 Hypothèse zeta(3) = r pi^3  =>  L1 - 4 r L2 rationnel.  Hankel : P(r) = det(A1 - 4 r A2).
-Le choix dans le noyau (si dim > 1) se fait par LLL sur la taille analytique (sans theta*).
+Le choix dans le noyau (si dim > 1) se fait par LLL sur la taille analytique, puis on garde le vecteur réduit
+de plus petite norme analytique (selection.py, sans theta*). L'ancien choix par Φ (utilise theta*) : option --oracle.
 """
 from forms import *
 from famille_D import deriv
@@ -13,6 +14,7 @@ from hankel import poly_det
 from famille_L import phi
 import mpmath as mp, math, sys, sympy
 from fpylll import IntegerMatrix, LLL
+from selection import candidates_by_analytic_norm
 mp.mp.dps=3000
 def F1e(N,Z,e): return general_pf(list(range(1,Z+1))*3,{p:2 for p in range(N+1)},1,[(0,1)]*e)
 def twist(pf): return {p:{s:v*(-1)**p for s,v in d.items()} for p,d in pf.items()}
@@ -66,7 +68,7 @@ def run(N,Z,Z2,D,d,K,verbose=False):
         sc=max(max(abs(x) for x in v) for v in vecs); W=mp.mpf(10)**50/sc
         M=[[1 if i==j else 0 for j in range(Dn)]+[int(mp.nint(W*x)) for x in vecs[i]] for i in range(Dn)]
         A_=IntegerMatrix.from_matrix(M); LLL.reduction(A_)
-        cands=[[A_[i,j] for j in range(Dn)] for i in range(Dn)]
+        cands=candidates_by_analytic_norm(A_,Dn)
     else: cands=[[1]]
     best=None
     for c in cands:
@@ -88,9 +90,13 @@ def run(N,Z,Z2,D,d,K,verbose=False):
         B=[[-4*ent[i+j][1].get('1',Fr(0)) for j in range(K)] for i in range(K)]
         r=phi(poly_det(A,B),mp.zeta(3)/mp.pi**3)
         L1v=abs(numeric(ent[0][0],3000)); L2v=abs(numeric(ent[0][1],3000))
-        if r[0] is not None and (best is None or r[0]<best[0][0]): best=(r,float(mp.log(L1v)),float(mp.log(L2v)),Dn)
+        if r[0] is None: continue
+        if not ORACLE: return (r,float(mp.log(L1v)),float(mp.log(L2v)),Dn)   # premier candidat valide (sans θ*)
+        if best is None or r[0]<best[0][0]: best=(r,float(mp.log(L1v)),float(mp.log(L2v)),Dn)   # oracle : biaisé
     return best
+ORACLE=False
 if __name__=="__main__":
+    if "--oracle" in sys.argv: ORACLE=True; sys.argv.remove("--oracle")
     for spec in sys.argv[1:]:
         N,Z,Z2,D,d,K=[int(x) for x in spec.split(':')]
         r=run(N,Z,Z2,D,d,K)

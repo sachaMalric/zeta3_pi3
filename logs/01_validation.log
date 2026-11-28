@@ -1,0 +1,24 @@
+# commande : python 01_validation.py
+# date : 2026-11-28 17:02:00
+n = 2
+  int  Σ R(t)              err=2.66e-45  basis=['1', 'zeta(3)']
+  int  Σ(-1)^t R(t)        err=4.98e-46  basis=['1', 'log2', 'zeta(3)']
+  int  Re Σ i^t R(t)       err=2.76e-46  basis=['1', 'pi^1', 'pi^2', 'pi^3', 'pi^4']
+  int  Im Σ i^t R(t)       err=6.68e-46  basis=['1', 'beta(2)', 'beta(4)', 'log2', 'zeta(3)']
+  half Σ R(k+1/2)          err=9.12e-41  basis=['1', 'zeta(3)']
+  half Σ(-1)^k R(k+1/2)    err=-1.3e-41  basis=['1', 'pi^1', 'pi^3']
+n = 3
+  int  Σ R(t)              err=4.73e-48  basis=['1', 'zeta(3)']
+  int  Σ(-1)^t R(t)        err=-1.93e-47  basis=['1', 'pi^2', 'pi^4']
+  int  Re Σ i^t R(t)       err=-2.77e-47  basis=['1', 'beta(2)', 'beta(4)', 'log2', 'pi^1', 'pi^2', 'pi^3', 'pi^4', 'zeta(3)']
+  int  Im Σ i^t R(t)       err= 5.1e-48  basis=['1', 'beta(2)', 'beta(4)', 'log2', 'pi^1', 'pi^2', 'pi^3', 'pi^4', 'zeta(3)']
+  half Σ R(k+1/2)          err=2.02e-40  basis=['1', 'zeta(3)']
+  half Σ(-1)^k R(k+1/2)    err=1.49e-40  basis=['1', 'beta(2)', 'beta(4)']
+n = 4
+  int  Σ R(t)              err=-6.9e-50  basis=['1', 'zeta(3)']
+  int  Σ(-1)^t R(t)        err=-3.51e-49  basis=['1', 'log2', 'zeta(3)']
+  int  Re Σ i^t R(t)       err=4.54e-49  basis=['1', 'beta(2)', 'beta(4)', 'log2', 'zeta(3)']
+  int  Im Σ i^t R(t)       err=-3.78e-50  basis=['1', 'pi^1', 'pi^2', 'pi^3', 'pi^4']
+  half Σ R(k+1/2)          err=2.27e-41  basis=['1', 'zeta(3)']
+  half Σ(-1)^k R(k+1/2)    err=-2.13e-40  basis=['1', 'pi^1', 'pi^3']
+# statut : OK, durée 2 s

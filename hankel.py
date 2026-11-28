@@ -11,7 +11,7 @@ On forme la matrice de Hankel H_ij = E(x^{i+j}), 0 <= i,j < K, et ses parties Re
 Quatre tests, chacun donne un polynôme P(θ) = det(A + θ B) à coefficients rationnels
 et une valeur θ* telle que P(θ*) = "vrai" déterminant (réel) :
   'zeta3'   : a=4, Re H = Re rho - (3/32) c zeta(3)       -> θ = zeta(3)          (connu : irrationnel)
-  'catalan' : a=3, Im H = Im rho + c G                    -> θ = G                (prouvé 2026)
+  'catalan' : a=3, Im H = Im rho + c G                    -> θ = G                (statut : preuve de Sun 2026 contestée, voir README)
   'G/pi2'   : a=3, hyp. G = r pi^2 : 48 r Re H + Im H = 48 r Re rho + Im rho (+ c(G - r pi^2))  -> θ = r* = G/pi^2
   'z3/pi3'  : a=4, hyp. zeta(3) = r pi^3 : Re H + 3 r Im H = Re rho + 3 r Im rho (+ ...)        -> θ = r* = zeta(3)/pi^3
 Sous l'hypothèse θ* = u/v rationnel : den(P) * v^K * P(u/v) est un entier ; il est non nul si P(θ*) != 0.

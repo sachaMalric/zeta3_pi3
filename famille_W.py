@@ -5,6 +5,7 @@ Twist (-1)^p  <=>  x -> -x ; la partie « parasite » (coefficient de Li_2(i) po
 Condition « pour tout P de degré <= M »  <=>  W = O(t^{-M-2})  <=>  Padé de log en x=1 pour les parties impaires (une seule fois !).
 Construction : F symétrique (t -> -N-t), pôles doubles 0..-N, zéros triples en 1..Z, F = O(t^-D), W = O(t^-Mw).
 Fonctionnelle : E(P) = sum_{m>=1} i^m (F P)'(m), P = x^j, x = (t+N/2)^2. Dérivée => pas de Li_1 ; symétrie => phase réelle.
+Correction du 28/11 (soir) : choix dans le noyau par norme analytique seule (selection.py) ; ancien choix par Φ (utilise θ*) avec --oracle.
 """
 from forms import *
 from famille_D import deriv
@@ -12,6 +13,7 @@ from hankel import poly_det
 from famille_L import phi
 import mpmath as mp, math, sys, sympy
 from fpylll import IntegerMatrix, LLL
+from selection import candidates_by_analytic_norm
 mp.mp.dps=3000
 RE=[1,0,-1,0]; IM=[0,1,0,-1]
 def unknown_basis(N,sigma):
@@ -112,16 +114,20 @@ def run(N,Z,D,Mw,K,sigma):
         sc=max(max(abs(x) for x in r) for r in num); W=mp.mpf(10)**50/sc
         M=[[1 if i==j else 0 for j in range(Dn)]+[int(mp.nint(W*x)) for x in num[i]] for i in range(Dn)]
         A_=IntegerMatrix.from_matrix(M); LLL.reduction(A_)
-        cands=[[sum(A_[i,t]*vecs[t][e] for t in range(Dn)) for e in range(len(basis))] for i in range(Dn)]
+        cands=[[sum(c[t]*vecs[t][e] for t in range(Dn)) for e in range(len(basis))] for c in candidates_by_analytic_norm(A_,Dn)]
     best=None; info=None
     for v in cands:
         if all(x==0 for x in v): continue
         pf=combine(basis,[Fr(x) for x in v])
         r,l=evaluate(pf,N,K)
         if r is None: info=l; continue
-        if r[0] is not None and (best is None or r[0]<best[0][0]): best=(r,l,Dn)
+        if r[0] is None: continue
+        if not ORACLE: return (r,l,Dn)     # premier candidat valide par norme analytique (sans θ*)
+        if best is None or r[0]<best[0][0]: best=(r,l,Dn)   # mode oracle : biaisé, comparaison seulement
     return best if best else ('structure',info)
+ORACLE=False
 if __name__=="__main__":
+    if "--oracle" in sys.argv: ORACLE=True; sys.argv.remove("--oracle")
     for spec in sys.argv[1:]:
         N,Z,D,Mw,K,sigma=[int(x) for x in spec.split(':')]
         r=run(N,Z,D,Mw,K,sigma)

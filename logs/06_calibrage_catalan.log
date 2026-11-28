@@ -1,0 +1,7 @@
+# commande : python 06_calibrage_catalan.py
+# date : 2026-11-28 16:56:19
+n=8: base G=['1', 'beta(2)'] / ['1', 'pi^2']  ratio=-1/48  Q=+11.142
+n=16: base G=['1', 'beta(2)'] / ['1', 'pi^2']  ratio=-1/48  Q=+11.549
+n=24: base G=['1', 'beta(2)'] / ['1', 'pi^2']  ratio=-1/48  Q=+10.491
+n=32: base G=['1', 'beta(2)'] / ['1', 'pi^2']  ratio=-1/48  Q=+11.534
+# statut : OK, durée 1 s

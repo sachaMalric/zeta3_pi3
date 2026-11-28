@@ -1,0 +1,15 @@
+# commande : python famille_D2.py
+# date : 2026-11-28 16:56:45
+D(a=2,mu=2) n=12: meilleur Phi/n^2=+0.874 (K=2, Z=5)
+D(a=2,mu=2) n=20: meilleur Phi/n^2=+0.569 (K=2, Z=9)
+D(a=3,mu=2) n=12: meilleur Phi/n^2=+1.081 (K=2, Z=8)
+D(a=3,mu=2) n=20: meilleur Phi/n^2=+0.674 (K=2, Z=14)
+D(a=4,mu=2) n=12: structure KO
+D(a=4,mu=2) n=20: structure KO
+D(a=5,mu=2) n=12: structure KO
+D(a=5,mu=2) n=20: structure KO
+D(a=5,mu=3) n=12: structure KO
+D(a=5,mu=3) n=20: structure KO
+D(a=4,mu=3) n=12: structure KO
+D(a=4,mu=3) n=20: structure KO
+# statut : OK, durée 7 s

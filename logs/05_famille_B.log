@@ -1,0 +1,12 @@
+# commande : python 05_famille_B_pas4.py 4 1 8,16,24
+# date : 2026-11-28 16:56:18
+a=4 e=1 n=8 Z=8: ratio=-1/3  log|L|/n=-8.443  logD/n=23.046  log|coef|/n=-3.477  Q=+14.604
+a=4 e=1 n=8 Z=12: ratio=-1/3  log|L|/n=-6.057  logD/n=20.065  log|coef|/n=-0.130  Q=+14.008
+a=4 e=1 n=8 Z=16: ratio=-1/3  log|L|/n=-3.274  logD/n=17.265  log|coef|/n=3.333  Q=+13.991
+a=4 e=1 n=16 Z=16: ratio=-1/3  log|L|/n=-9.493  logD/n=23.785  log|coef|/n=-4.290  Q=+14.292
+a=4 e=1 n=16 Z=24: ratio=-1/3  log|L|/n=-6.381  logD/n=21.034  log|coef|/n=-0.256  Q=+14.653
+a=4 e=1 n=16 Z=32: ratio=-1/3  log|L|/n=-2.913  logD/n=16.993  log|coef|/n=3.895  Q=+14.080
+a=4 e=1 n=24 Z=24: ratio=-1/3  log|L|/n=-10.166  logD/n=23.658  log|coef|/n=-4.881  Q=+13.492
+a=4 e=1 n=24 Z=36: ratio=-1/3  log|L|/n=-6.636  logD/n=20.503  log|coef|/n=-0.443  Q=+13.867
+a=4 e=1 n=24 Z=48: ratio=-1/3  log|L|/n=-2.764  logD/n=16.370  log|coef|/n=4.111  Q=+13.606
+# statut : OK, durée 1 s

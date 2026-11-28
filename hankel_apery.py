@@ -18,9 +18,7 @@ if __name__=='__main__':
  for n in [int(x) for x in sys.argv[1].split(',')]:
      for kap in [float(x) for x in sys.argv[2].split(',')]:
          K=max(1,round(kap*n)); a=4
-         Z=(a*(n+1)-3-4*(K-1))//2
-         Z=min(Z, 2*n)  # au plus "r=1" côté zéros... on garde le choix de Ball si possible
-         Z=min(Z,n)
+         Z=min((a*(n+1)-3-4*(K-1))//2, n)   # budget de degré, et au plus n zéros (choix de Ball)
          ent=entries(n,a,Z,K)
          A=[[ent[i+j].get('1',Fr(0)) for j in range(K)] for i in range(K)]
          B=[[ent[i+j].get('zeta(3)',Fr(0)) for j in range(K)] for i in range(K)]

@@ -1,0 +1,7 @@
+# commande : python delta_check.py
+# date : 2026-11-28 17:02:01
+B (pas 4)       : n=[4, 6, 8, 10, 12, 14]  Δ_n ≠ 0 pour 5/5 paires consécutives ; ρ_n = p'_n/p_n ≈ ['25.79', '25.79', '25.79', '25.79', '25.79', '25.79']
+D (dérivée, 2Z) : n=[4, 6, 8, 10, 12, 14]  Δ_n ≠ 0 pour 5/5 paires consécutives ; ρ_n = p'_n/p_n ≈ ['25.79', '25.79', '25.79', '25.79', '25.79', '25.79']
+L, s=4          : n=[1, 2, 3]  Δ_n ≠ 0 pour 2/2 paires consécutives ; ρ_n = p'_n/p_n ≈ ['25.79', '25.79', '25.79']
+twist (L1/L2)   : n=[9, 12, 15, 18, 21, 24]  Δ_n ≠ 0 pour 5/5 paires consécutives ; ρ_n = p'_n/p_n ≈ ['25.79', '25.79', '25.79', '25.79', '25.79', '25.79']
+# statut : OK, durée 0 s

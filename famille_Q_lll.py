@@ -1,4 +1,8 @@
-"""Piste 1, raffinement : on prend d > minimal (noyau de dimension > 1) et on choisit, par LLL,
+"""ATTENTION (28/11) : script conservé pour mémoire. Il choisit la combinaison avec la valeur numérique de θ*,
+ce qui produit un ARTEFACT (approximation diophantienne de θ* lui-même). Ses résultats ne sont pas valides.
+Voir famille_Q2.py pour la version honnête.
+
+Piste 1, raffinement : on prend d > minimal (noyau de dimension > 1) et on choisit, par LLL,
 la combinaison entière du noyau qui rend la forme (Re + 3r* Im) la plus petite à hauteur donnée."""
 from famille_Q import *
 from sympy.polys.matrices import DomainMatrix

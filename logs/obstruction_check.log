@@ -1,0 +1,55 @@
+# commande : python obstruction_check.py
+# date : 2026-11-28 16:57:50
+N  M | dim calculée | formule Th.2 | avec décroissance F=O(t^-M-2) (attendu 2N+2-4(M+1) avant le seuil)
+ 8  0 |  15 |  15 |  14 OK
+ 8  1 |  12 |  12 |  10 OK
+ 8  2 |   9 |   9 |   6 OK
+ 8  3 |   6 |   6 |   2 OK
+ 8  5 |   4 |   4 |   0 OK
+ 8  7 |   2 |   2 |   0 OK
+ 8  9 |   0 |   0 |   0 OK
+ 8 11 |   0 |   0 |   0 OK
+ 8 15 |   0 |   0 |   0 OK
+11  0 |  21 |  21 |  20 OK
+11  1 |  18 |  18 |  16 OK
+11  2 |  15 |  15 |  12 OK
+11  3 |  12 |  12 |   8 OK
+11  5 |   6 |   6 |   0 OK
+11  7 |   4 |   4 |   0 OK
+11  9 |   2 |   2 |   0 OK
+11 11 |   0 |   0 |   0 OK
+11 15 |   0 |   0 |   0 OK
+16  0 |  31 |  31 |  30 OK
+16  1 |  28 |  28 |  26 OK
+16  2 |  25 |  25 |  22 OK
+16  3 |  22 |  22 |  18 OK
+16  5 |  16 |  16 |  10 OK
+16  7 |  10 |  10 |   2 OK
+16  9 |   8 |   8 |   0 OK
+16 11 |   6 |   6 |   0 OK
+16 15 |   2 |   2 |   0 OK
+21  0 |  41 |  41 |  40 OK
+21  1 |  38 |  38 |  36 OK
+21  2 |  35 |  35 |  32 OK
+21  3 |  32 |  32 |  28 OK
+21  5 |  26 |  26 |  20 OK
+21  7 |  20 |  20 |  12 OK
+21  9 |  14 |  14 |   4 OK
+21 11 |  10 |  10 |   0 OK
+21 15 |   6 |   6 |   0 OK
+Th.1 N=10 M=2: admissibles sans parasite = True,  vecteur générique a un parasite = True
+Th.1 N=13 M=3: admissibles sans parasite = True,  vecteur générique a un parasite = True
+Th.1 N=16 M=4: admissibles sans parasite = True,  vecteur générique a un parasite = True
+Corollaire N=12 n_o=6 M=3: dim=14, pôles impairs présents=True
+Corollaire N=12 n_o=6 M=4: dim=11, pôles impairs présents=True
+Corollaire N=12 n_o=6 M=5: dim=8, pôles impairs présents=False
+Corollaire N=12 n_o=6 M=6: dim=7, pôles impairs présents=False
+Corollaire N=16 n_o=8 M=5: dim=16, pôles impairs présents=True
+Corollaire N=16 n_o=8 M=6: dim=13, pôles impairs présents=True
+Corollaire N=16 n_o=8 M=7: dim=10, pôles impairs présents=False
+Corollaire N=16 n_o=8 M=8: dim=9, pôles impairs présents=False
+Corollaire N=20 n_o=10 M=7: dim=18, pôles impairs présents=True
+Corollaire N=20 n_o=10 M=8: dim=15, pôles impairs présents=True
+Corollaire N=20 n_o=10 M=9: dim=12, pôles impairs présents=False
+Corollaire N=20 n_o=10 M=10: dim=11, pôles impairs présents=False
+# statut : OK, durée 243 s

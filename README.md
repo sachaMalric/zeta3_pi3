@@ -1,10 +1,55 @@
 # ζ(3)/π³ ∉ ℚ ? — premières étapes (28/11/2026)
 
-## En bref
-1. **Réduction.** Il ne faut pas l'indépendance de 1, ζ(3), π³ (le niveau de Lai). Il suffit d'approximations rationnelles *simultanées* de ζ(3) et de π³ avec un **dénominateur commun**, chacune assez bonne pour prouver une irrationalité.
-2. **Reformulation.** Li₃(i) = −(3/32)·ζ(3) + i·π³/32. ζ(3) et π³ sont donc les parties réelle et imaginaire d'un **seul** nombre. Le problème revient à approcher Li₃(i) par des éléments de ℚ(i) avec un coefficient dominant **réel**.
-3. **Construction exacte trouvée (famille B).** Une série hypergéométrique pondérée par iᵐ fournit des formes exactement de ce type : 1 et ζ(3) d'un côté, 1 et π³ de l'autre, rapport des coefficients −1/3, sans aucune constante parasite.
-4. **Mauvaise nouvelle.** Le bilan arithmétique reste très loin du compte : Q ≈ +14 par n, alors qu'il faut Q < 0 (Apéry est à −0,5). Aucun réglage classique ne comblera cet écart, il faut un mécanisme nouveau. Le candidat naturel est la méthode des déterminants de Hankel de Fauzan et Lai. Le §4 décrit précisément comment la brancher.
+## État du dossier au 28/11/2026, 18 h (à lire en premier)
+Les parties 1 à 6 ci-dessous sont le **journal chronologique** de la matinée, conservé tel quel à quelques corrections près (marquées **[Correction 28/11 soir]**). Ce résumé les remplace pour l'état actuel.
+
+1. **Réduction (démontrée, §1).** Il suffit d'approximations simultanées de ζ(3) et π³ à dénominateur commun, avec Q < 0. Li₃(i) = −(3/32)ζ(3) + iπ³/32 permet de les obtenir par une seule somme pondérée par iᵐ.
+2. **Constructions.** Neuf familles donnent des formes **exactes** en {1, ζ(3)} / {1, π³} à coefficient commun (A après élimination, B, C, D, L, Q, Q2, W, twist). Aucune n'atteint Φ < 0.
+3. **Meilleure base (forme seule, K = 1), choix honnête :** famille Q2, **Φ/N ≈ +2,25 (N = 20) et +2,40 (N = 30)**. L'ancien chiffre +1,86 venait d'une sélection qui utilisait la valeur de ζ(3)/π³ (corrigé, voir §Corrections).
+4. **Hankel n'aide dans aucune famille pour ζ(3)/π³.** Pour chacune, Φ est minimal en K = 1 et croît avec K. Il aide en revanche fortement pour ζ(3) seul (contrôles Apéry et Lai).
+5. **Seuil de sauvetage mesuré (`rescue_seuil.py`).** Contre une perte purement arithmétique uniforme, Hankel sauve une base d'Apéry jusqu'à **Φ/N ≈ +3,0** (n = 20 et 24, sans zéros). Les bases pour ζ(3)/π³ se situent entre +2,25 et +8 : celles qui sont sous ce seuil (Q, Q2, L) échouent quand même, à cause du coût en degré des conditions imposées moment par moment, que ce modèle ne couvre pas.
+6. **Obstruction (le résultat principal, `obstruction.md`).** Pour une fonction à N pôles d'ordre ≤ s et la pondération iᵐ, le coefficient commun coûte **2s conditions par moment au lieu de s − 1**. C'est **démontré** pour tout s (Théorème 7, qui contient la formule 2N + 2 − 4(M+1) pour s = 2), et cela force **K ≤ N/4 + O(1)**. Pour les moments symétriques, la même borne est **vérifiée exactement** hors fonctions lacunaires (Théorème 8). Le régime de Lai (K ≈ N/2) est donc inaccessible dans ces classes.
+7. **Ce qui reste ouvert :** deux fonctionnelles indépendantes partageant le coefficient de ζ(3) (hors de portée de l'obstruction), et le passage « budget de paramètres ⇒ Φ > 0 » (non démontré).
+
+### Tableau unifié (toutes familles, même normalisation)
+**N = échelle arithmétique** : plus grand entier u qui apparaît dans les sommes partielles Σ_{u≤p} w(u)u^{−s}, c'est-à-dire le plus grand pôle dans la variable de sommation. C'est lui qui fixe les dénominateurs (d_N³). Φ = log(dénominateur exact) + log|forme ou déterminant| (logarithme népérien) ; il faut Φ → −∞.
+
+| Famille | Nombre | N (échelle) | Base K = 1 : Φ/N | Hankel | Log |
+|---|---|---|---|---|---|
+| Apéry/Ball, Z = n (contrôle) | ζ(3) | n | −1,25 (n = 24) | −1,07·N² (K = n) ✅ | `rescue_n24`, `hankel_apery` |
+| Apéry sans zéros, Z = 0 (contrôle) | ζ(3) | n | +1,94 (n = 24) | −0,99·N² (K = n) ✅ | `rescue_n24` |
+| L, s = 1, à la Lai (contrôle) | ζ(3) | 6n | — | −0,54·N² (n = 3, K = 3n) ✅ | `famille_L_s1` |
+| **Q2** (pôles 0..N, correcteur, choix analytique) | ζ(3)/π³ | N | **+2,25 (N = 20), +2,40 (N = 30)** | K = 2 : +0,34·N², +0,27·N² ; pire que K = 1 ❌ | `famille_Q2` |
+| L, s = 4 (pôles sur 4ℤ) | ζ(3)/π³ | 4·6n = 24n | +2,6 à +2,8 (n = 2 à 4) | K = 12 : +0,23·N² ; pire que K = 1 ❌ | `famille_L_s4_K1`, `famille_L_s4` |
+| Q (correcteur, sans zéros) | ζ(3)/π³ | N | +2,9 (N = 20), +3,1 (N = 30) | K = 2 : +0,35·N², +0,27·N² ❌ | `famille_Q` |
+| B (pôles sur 4ℤ) | ζ(3)/π³ | 4n | +3,4 (n = 24) | Φ croît avec K (+0,29·N² à K = n) ❌ | `hankel_z3pi3` |
+| Twist par quart (Ball–Rivoal en m/4) | ζ(3)/π³ | 4n | +3,7 (n = 14) | — | `twist` |
+| D (dérivée, pôles sur 2ℤ) | ζ(3)/π³ | 2n | +3,9 (n = 24) | Φ croît avec K (+0,53·N² à K = n/2) ❌ | `famille_D` |
+| Twist F₂ = twist(F₁), sans condition | ζ(3)/π³ | N pôles ; 2N pour L₂ (demi-entiers) | +7,8 à +9,0 par N pôles, soit +3,9 à +4,5 par 2N | K = 3, 4 : +0,7 à +1,1·N² ❌ | `twist3` |
+| C (pôles sur 2ℤ, élimination) | ζ(3)/π³ | 2n | +5,3 (n = 20) | — | `04_famille_C` |
+| W (Padé tourné) | ζ(3)/π³ | N | +5,8 (N = 24), +6,8 (N = 32) | K = 2, 3 : +0,65 à +0,97·N² ❌ | `famille_W` |
+| A (pôles entiers, élimination) | ζ(3)/π³ | n | +7,9 (n = 28) | — | `03_famille_A` |
+| Twist avec petitesse imposée | ζ(3)/π³ | N | +28 à +37 | K = 2 : +2,5·N² ❌ | `twist2` |
+
+Lecture : « pire que K = 1 » signifie que Φ (non normalisé) est plus grand à K = 2 qu'à K = 1. Tous les logs sont dans `logs/` et se régénèrent par `python run_all.py`.
+
+## Corrections du 28/11 au soir (liste complète)
+1. **Normalisations.** Les anciens chiffres Φ/n² divisaient par le paramètre n de chaque famille, alors que N vaut n, 2n, 4n ou 24n selon la famille. Exemples : « famille L, +131 par n² » vaut +0,23 par N² ; « famille D, +1,4 par n² » vaut environ +0,35 par N². Le tableau ci-dessus remplace toutes les comparaisons.
+2. **Hankel pour la famille B.** L'ancien tableau de la Partie 2 juxtaposait Φ/n (K = 1) et Φ/n² (K grand), ce qui suggérait une amélioration (13,6 → 4,7). En réalité Φ croît avec K : Hankel aggrave les choses.
+3. **Sélection dépendant de θ*.** `famille_Q2.py`, `famille_W.py` et `twist2.py` gardaient, parmi les vecteurs LLL, celui qui minimisait Φ calculé en ζ(3)/π³. Ils gardent maintenant le vecteur de plus petite norme analytique (`selection.py`). L'ancien comportement reste disponible avec `--oracle`, pour comparaison. Effet mesuré : Q2 (N = 20, K = 1) passe de +1,86 à **+2,25** ; Q2 (N = 30) de +2,31 à +2,40 ; W et twist2 changent de moins de 0,2. `famille_Q_lll.py` (artefact documenté) porte maintenant un avertissement en tête.
+4. **Sauvetage d'Apéry.** La base sans zéros vaut **+1,92 à +1,94 par n** (n = 20 et 24 : `logs/rescue_n20.log`, `logs/rescue_n24.log`), et non +2,3. Le seuil de sauvetage est désormais mesuré (`rescue_seuil.py`).
+5. **Conclusion de la Partie 6.** « Hankel n'amplifie que si la base est proche du seuil (+0,7) » est contredit par le sauvetage d'Apéry à +1,9. L'explication correcte est le coût en degré des conditions par moment (Partie 4), formalisé par le Théorème 7.
+6. **« Exactement d_{4N}³ » (Partie 3).** Le rapport mesuré des dénominateurs est 227/67 ≈ 3,4, pas 4.
+7. **Catalan.** La docstring de `hankel.py` disait « prouvé 2026 ». La preuve de Sun (arXiv:2609.04176, math.GM) est contestée par Wachs (arXiv:2609.22339), qui la juge incomplète sans rien conclure sur G. Lai mentionne par ailleurs une formalisation Lean d'OpenAI. Le statut reste à confirmer.
+8. **Twist : échelle arithmétique.** La forme L₂ est une somme sur les demi-entiers : en variable m = 2t, ses pôles vont jusqu'à 2N et ses dénominateurs sont les impairs ≤ 2N + 1. Elle n'est donc pas « à l'échelle N » au sens des dénominateurs, contrairement à ce qu'affirme la Partie 5.
+9. **Dépendances.** `fpylll` (et `cysignals`) est nécessaire pour quatre scripts : voir `requirements.txt`.
+
+## Travaux du 28/11 au soir
+- **Théorèmes 7 et 8** (`obstruction.md`, vérifiés par `obstruction_general.py`) : voir le point 6 du résumé.
+- **Seuil de sauvetage** (`rescue_seuil.py`) : si l'on divise toutes les entrées de Hankel par e^{cN}, Φ_K augmente exactement de cNK. Le seuil c* = max_K(−Φ_K/(NK)) vaut 1,1 à 1,9 selon le nombre de zéros, et le seuil de base correspondant atteint **+3,0 par N** au mieux (Z = 0, n = 20 et 24).
+- **Valuations p-adiques, famille B** (`padique_B.py`) : comme le dénominateur est calculé exactement, tout gain « à la Zudilin » est déjà inclus dans Φ ; cette mesure ne peut donc pas changer le verdict. Seule la tranche de premiers ]n, 2n] montre v_p = 2 au lieu de 3 (gain ≈ 1,2/n, alors qu'il faudrait ≈ 14/n). Le découpage par premier dépend de la normalisation : le contrôle sur Apéry est inclus.
+- **Non-dégénérescence Δₙ ≠ 0** (`delta_check.py`) : exactement non nul pour toutes les paires consécutives testées des familles B, D, L (s = 4) et twist. Le rapport p′ₙ/pₙ tend vers π³/ζ(3), comme attendu. Pour Hankel, P(θ*) ≠ 0 dans tous les calculs.
+- **Bibliographie** : voir la fin de `obstruction.md`. Lai (arXiv:2610.06838) écrit que ζ(3)/π³ « remains open ». Aucune obstruction du type des Théorèmes 4, 7 et 8 n'a été trouvée dans les sources consultées, ce qui ne prouve pas la nouveauté.
 
 ## 1. Lemme de réduction (démontré)
 Soient qₙ, pₙ, p'ₙ ∈ ℤ avec Lₙ = qₙζ(3) − pₙ → 0, Mₙ = qₙπ³ − p'ₙ → 0, et Δₙ = pₙp'ₙ₊₁ − pₙ₊₁p'ₙ ≠ 0 pour une infinité de n. Alors ζ(3)/π³ ∉ ℚ.
@@ -44,7 +89,16 @@ La mesure Q est invariante par changement d'échelle : on prend la forme à coef
 4. **Vérifier la non-dégénérescence Δₙ ≠ 0** numériquement sur les familles retenues.
 
 ## Fichiers
-`forms.py` (le moteur), puis les scripts `01` à `06`, chacun lançable indépendamment : `python 05_famille_B_pas4.py 4 1 8,16,24`. Il faut `pip install sympy mpmath`.
+`forms.py` (le moteur), puis les scripts `01` à `06`, chacun lançable indépendamment : `python 05_famille_B_pas4.py 4 1 8,16,24`.
+**[Mis à jour 28/11 soir]** Installation : `pip install -r requirements.txt` (sympy, mpmath, fpylll, cysignals ; sous Windows, fpylll passe plus facilement par conda ou WSL). Tous les résultats se régénèrent par `python run_all.py` (un log par commande dans `logs/`, avec la commande exacte en en-tête ; `python run_all.py --list` affiche les commandes). Les anciens logs de la matinée sont conservés à la racine (`calib.log`, `z3pi3.log`, `famille_D2.log`, `famille_L4.log`).
+**Historique git.** Deux commits : l'état initial du matin et les corrections du soir. Ils sont livrés dans `historique_git.bundle` (les outils à distance ne peuvent pas écrire dans un dossier `.git`). Pour activer git dans ce dossier, une seule fois, depuis un terminal ouvert dans `zeta3_pi3` :
+```
+git init
+git fetch historique_git.bundle master
+git reset FETCH_HEAD
+```
+Ensuite `git status` doit être propre, `git log` montre les deux commits et `git diff HEAD~1` montre toutes les modifications du soir. Le dossier `_originaux_28-11-matin/` contient aussi une copie simple des 9 fichiers modifiés, dans leur version du matin.
+Nouveaux fichiers : `selection.py` (choix sans θ*), `obstruction_general.py` (Théorèmes 7 et 8), `rescue_seuil.py`, `padique_B.py`, `delta_check.py`, `famille_L_K1.py`, `run_all.py`, `requirements.txt`.
 
 ---
 
@@ -61,7 +115,7 @@ La mesure Q est invariante par changement d'échelle : on prend la forme à coef
 | Test | Base K=1 (Φ/n) | Hankel, K grand (Φ/n²) | Verdict |
 |---|---|---|---|
 | **Contrôle** : Apéry/Ball, ζ(3) (`hankel_apery.py`) | −1,25 | **−1,03** | ✅ l'amplificateur fonctionne |
-| **Sauvetage** : Apéry *sans aucun zéro* (Z=0, `rescue.py`) | **+2,3** (échoue) | **−0,94** | ✅ Hankel sauve une base qui échoue |
+| **Sauvetage** : Apéry *sans aucun zéro* (Z=0, `rescue.py`) | **+1,9** (échoue) **[Correction 28/11 soir : +1,92 à +1,94 mesuré, pas +2,3]** | **−0,99 à −1,01** | ✅ Hankel sauve une base qui échoue |
 | Famille B, ζ(3) seul | ≈ +5 | ≈ +1,3 | ❌ |
 | Famille B, Catalan | ≈ +10 | ≈ +3,0 | ❌ |
 | Famille B, Catalan/π² (le test) | ≈ +11 | ≈ +3,4 | ❌ |
@@ -70,8 +124,10 @@ La mesure Q est invariante par changement d'échelle : on prend la forme à coef
 
 (n va jusqu'à 28-32. Les tendances sont stables, mais ce ne sont pas des asymptotiques prouvées.)
 
+**[Correction 28/11 soir]** Les deux colonnes ne sont pas comparables (Φ/n contre Φ/n²) et n n'a pas le même sens d'une famille à l'autre. Pour les familles B et D, Φ est en fait **minimal en K = 1** et croît avec K : Hankel n'améliore rien. Voir le tableau unifié en tête du fichier.
+
 ## Ce qu'on apprend
-1. **Hankel est un vrai amplificateur.** Sur la famille d'Apéry volontairement affaiblie, il transforme une base qui échoue (+2,3 par n) en succès quadratique (−0,94 par n²). C'est cohérent avec Fauzan, dont les formes de base pour ζ(5) échouaient elles aussi.
+1. **Hankel est un vrai amplificateur.** Sur la famille d'Apéry volontairement affaiblie, il transforme une base qui échoue (+1,9 par n **[corrigé, était +2,3]**) en succès quadratique (−0,94 par n²). C'est cohérent avec Fauzan, dont les formes de base pour ζ(5) échouaient elles aussi.
 2. **Mais il ne sauve pas tout.** Nos familles « propres » pour ζ(3)/π³ échouent trop fortement. Le diagnostic (`diag.py`) montre que le déterminant décroît aussi vite que chez Apéry. Ce sont les **dénominateurs** qui sont 3 à 4 fois trop gros, à cause du réseau impair (mod 4) qu'il faut parcourir pour faire apparaître π³ : les sommes partielles vont jusqu'à 2n ou 4n au lieu de n.
 3. **Famille D (nouvelle) : astuce de la dérivée.** On place des pôles en 2ℤ (les phases sont réelles) et on prend S = T′ : une dérivée n'a aucun résidu simple, donc log 2 et π disparaissent d'eux-mêmes. On obtient des formes exactement en {1, ζ(3)} / {1, π³}, de rapport −1/3, à l'échelle arithmétique 2n au lieu de 4n. C'est la meilleure construction à ce jour : +1,4 par n².
 
@@ -95,7 +151,7 @@ La mesure Q est invariante par changement d'échelle : on prend la forme à coef
 On prend F = Π (m−k)³ / Π (m+s·j)², et la fonctionnelle Σ w(m)(FP)′(m).
 - **s = 1, w = 1 (contrôle ζ(3)) :** Φ/n² ≈ **−19,5** (avec N = 6n). ✅ Très fort.
 - **s = 4, w = iᵐ :** les formes sont exactement de la forme −2S·Li₃(i) + ρ, **sans symétrie nécessaire**, avec coefficient commun pour ζ(3) et π³. ✅ Structure. Mais Φ/n² ≈ **+131** pour ζ(3)/π³ (et +45 pour ζ(3) seul avec cette famille). ❌
-- **Diagnostic.** La décroissance est la même dans les deux cas (log|P|/n² entre −90 et −120). Seuls les dénominateurs changent : environ 67 n² pour s = 1, contre 227 n² pour s = 4. Cela correspond exactement au passage de d_N³ à d_{4N}³ par ligne.
+- **Diagnostic.** La décroissance est la même dans les deux cas (log|P|/n² entre −90 et −120). Seuls les dénominateurs changent : environ 67 n² pour s = 1, contre 227 n² pour s = 4. Cela correspond au passage de d_N³ à d_{4N}³ par ligne **[Correction 28/11 soir : le rapport mesuré est 227/67 ≈ 3,4 et non 4 ; « exactement » était trop fort]**.
 
 ## Famille D, variantes (`famille_D2.py`)
 J'ai fait varier l'ordre des pôles (2 à 5) et la multiplicité des zéros (2 ou 3). Les cas propres donnent au mieux Φ/n² ≈ +0,57 (a = 2), mais seulement à K = 2, c'est-à-dire en régime linéaire : Hankel n'y aide plus. Dès que a ≥ 4, Li₅(i) apparaît et pollue les formes (ζ(5), π⁵).
@@ -126,6 +182,7 @@ Une autre voie, utiliser la mesure de transcendance de π, échoue aussi : il fa
 - **Choix honnête.** Le choix dans le noyau se fait maintenant par LLL sur la **taille analytique** Σₖ Σₘ ((F·mᵏ)′(m))², qui ne dépend pas de θ*. Zéros doubles (μ = 2).
 - **Imposer des zéros aggrave les choses :** Φ/N passe de +2,9 à +6,4 quand Z va de 0 à 12. Les conditions anti-parasites forcent un correcteur Q qui défait la petitesse.
 - **Sans zéros mais avec plus de liberté (Z = 0, extra = 14) :** **Φ/N ≈ +1,86 en base (N = 20)**, et +2,3 pour N = 30. C'est la meilleure base obtenue pour ζ(3)/π³, du même ordre que la base d'Apéry affaiblie (+2,3) que Hankel avait sauvée.
+  **[Correction 28/11 soir]** Ces deux chiffres venaient d'un choix final « plus petit Φ », qui utilise θ*. Avec le choix par norme analytique seule : **+2,25 (N = 20) et +2,40 (N = 30)**. La base d'Apéry affaiblie vaut +1,9 et non +2,3.
 - **Mais Hankel n'en profite pas :** Φ/N² ≈ +0,27 à +0,34 (K = 2), en hausse avec K. Chaque moment supplémentaire impose 3 conditions, soit environ 6K de degré. La matrice de Hankel ne peut donc pas grandir sans tout détruire.
 
 ## Diagnostic de la piste 1
@@ -139,7 +196,7 @@ C'est un problème d'approximation de Padé simultanée à **quatre classes modu
 # Partie 5 — Épuisement des pistes actuelles (28/11/2026, ~09:25)
 
 ## Piste 1 : partager S à l'échelle N — **structure résolue, petitesse non** (`twist_pp.py`, `twist2.py`, `twist3.py`)
-- **Construction tordue (nouvelle).**
+- **Construction tordue (nouvelle).** **[Correction 28/11 soir : L₂ vit sur les demi-entiers, donc ses dénominateurs sont les impairs ≤ 2N+1 ; l'échelle arithmétique de L₂ est 2N, pas N.]**
   - F₂ := twist(F₁) = Σ_q (−1)^q · (partie polaire de F₁ en −q).
   - L₁(P) = Σ_{m≥1} (F₁P)′(m) donne des formes en {1, ζ(3)}.
   - L₂(P) = Σ_{k≥0} (−1)^k (Π[F₂P])′(k+½) donne des formes en {1, π³}.
@@ -157,6 +214,7 @@ Le Ball–Rivoal en t, évalué en t = m/4 avec poids iᵐ, a une structure prop
 ## Bilan d'ensemble
 1. **Ce qui est démontré ou exact.** Le lemme de réduction. Six familles de formes exactes (B, D, L, Q, twist, twist+zéros) en {1, ζ(3)} / {1, π³}, avec un coefficient commun. La construction tordue fonctionne pour tous les moments et à l'échelle N.
 2. **Ce qui est mesuré.** Hankel amplifie bien (contrôles Apéry et Lai), et sauve des bases qui échouent légèrement. Notre meilleur résultat pour ζ(3)/π³ : Φ/N ≈ +1,86 en base (famille Q, sans Hankel efficace) et Φ/n² ≈ +0,6 à +1,4 avec Hankel (familles D et twist). Toujours positif.
+   **[Correction 28/11 soir]** Meilleure base honnête : +2,25 par N (Q2). Les chiffres Hankel mélangeaient n et N ; dans toutes les familles pour ζ(3)/π³, Φ est minimal en K = 1. Voir le tableau unifié.
 3. **L'obstacle (heuristique robuste, non démontrée).** *Coefficient commun + petitesse sur les deux réseaux (entiers pour ζ(3), demi-entiers pour β(3)) ⇒ structure effectivement lacunaire ⇒ budget de zéros divisé par 2 à 4 à échelle arithmétique fixée.* Hankel ne compense pas ce facteur dans les régimes testés.
 4. **Ce qu'il faudrait pour aller plus loin** (au-delà des pistes actuelles) :
    - une **idée analytique nouvelle** : une fonction G petite aux entiers dont le twist est petit aux demi-entiers, par exemple via une représentation intégrale où le twist correspond à une rotation du contour ;
@@ -188,6 +246,8 @@ Les cinq manières indépendantes d'obtenir le coefficient commun aboutissent au
 - Padé tourné (W).
 
 Les formes exactes existent toujours. La petitesse se paie toujours par une perte d'un facteur 2 à 4 sur le budget de zéros ou de décroissance, et Hankel n'amplifie que lorsque la base est déjà proche du seuil (Lai : +0,7 par N). Nous ne descendons jamais sous environ +1,9 par N.
+
+**[Correction 28/11 soir]** La phrase sur le seuil est contredite par nos propres données : Hankel sauve une base d'Apéry à +1,9 par N, et le seuil mesuré (`rescue_seuil.py`) atteint +3,0 par N. Les bases Q et Q2 (+2,25 à +3,1) sont sous ce seuil et échouent pourtant : la vraie cause est le coût en degré des conditions par moment, démontré par le Théorème 7 de `obstruction.md`. La meilleure base honnête est +2,25 par N, pas +1,9.
 
 **Conjecture d'obstruction (énoncé de travail).** Pour toute famille de formes rationnelles Lₙ = Aₙ + Bₙζ(3), Mₙ = A′ₙ − (Bₙ/3)π³ issue d'une fonction rationnelle à N pôles (pondération mod 4), on aurait liminf (1/N) log(Dₙ max(|Lₙ|, |Mₙ|)) ≥ c > 0. Démontrer ou réfuter cet énoncé (par exemple par une analyse de point col du problème de Padé en deux points 1 et i) est la prochaine étape naturelle.
 

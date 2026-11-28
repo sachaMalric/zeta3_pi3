@@ -1,0 +1,15 @@
+# commande : python twist.py
+# date : 2026-11-28 16:57:28
+a=4 r=1 n=6: base Re=['1', 'zeta(3)'] Im=['1', 'pi^3']
+    -> propre : Phi/n=+13.169  (log den/n=17.28, log|L|/n=-4.11)
+a=4 r=1 n=10: base Re=['1', 'zeta(3)'] Im=['1', 'pi^3']
+    -> propre : Phi/n=+13.674  (log den/n=18.44, log|L|/n=-4.76)
+a=4 r=1 n=14: base Re=['1', 'zeta(3)'] Im=['1', 'pi^3']
+    -> propre : Phi/n=+14.733  (log den/n=19.99, log|L|/n=-5.26)
+a=6 r=2 n=6: base Re=['1', 'zeta(3)', 'zeta(5)'] Im=['1', 'pi^3', 'pi^5']
+a=6 r=2 n=10: base Re=['1', 'zeta(3)', 'zeta(5)'] Im=['1', 'pi^3', 'pi^5']
+a=6 r=2 n=14: base Re=['1', 'zeta(3)', 'zeta(5)'] Im=['1', 'pi^3', 'pi^5']
+a=8 r=3 n=6: base Re=['1', 'zeta(3)', 'zeta(5)', 'zeta(7)'] Im=['1', 'pi^3', 'pi^5', 'pi^7']
+a=8 r=3 n=10: base Re=['1', 'zeta(3)', 'zeta(5)', 'zeta(7)'] Im=['1', 'pi^3', 'pi^5', 'pi^7']
+a=8 r=3 n=14: base Re=['1', 'zeta(3)', 'zeta(5)', 'zeta(7)'] Im=['1', 'pi^3', 'pi^5', 'pi^7']
+# statut : OK, durée 1 s

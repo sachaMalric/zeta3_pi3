@@ -1,6 +1,6 @@
 # Obstruction structurelle : approximations simultanées de ζ(3) et π³ par sommes pondérées mod 4
 
-*Sacha & Claude, 28/11/2026. Énoncés démontrés ci-dessous, vérifiés en arithmétique exacte par `obstruction_check.py`.*
+*Sacha & Claude, 28/11/2026. Énoncés démontrés ci-dessous, vérifiés en arithmétique exacte par `obstruction_check.py` (Théorèmes 1 à 4) et `obstruction_general.py` (Théorèmes 7 et 8, ajoutés le soir même).*
 
 ## Cadre
 
@@ -8,8 +8,9 @@
   F(t) = Σ_{p=0}^{N} [ a_p/(t+p)² + α_p/(t+p) ],  a_p, α_p ∈ ℚ
 (pôles au plus doubles en 0, −1, …, −N). On note PP_p(F) la partie polaire en −p, et n_e, n_o le nombre d'indices p ∈ [0, N] pairs et impairs. Pour c ∈ {0,1,2,3}, on note n_c le nombre de p ≡ c (mod 4), et U_c = Σ_{p≡c (mod 4)} PP_p(F).
 
-**Fonctionnelle.** Pour P ∈ ℚ[t] tel que FP = O(t⁻²), on pose
-  E_F(P) := Σ_{m≥1} iᵐ (FP)′(m).
+**Fonctionnelle.** Pour P ∈ ℚ[t], on pose
+  E_F(P) := Σ_{m≥1} iᵐ (Π[FP])′(m),
+où Π[·] est la projection sur les parties polaires (c'est ce que calcule `obstruction_check.py`). Quand FP = O(t⁻²), Π[FP] = FP et l'on retrouve Σ iᵐ (FP)′(m).
 Comme (FP)′ n'a pas de pôle simple et que Σ_{m≥1} iᵐ (m+p)^{−s} = (−i)^p (Li_s(i) − Σ_{u≤p} iᵘ u^{−s}), on obtient
 
   **E_F(P) = −[Σ_p (−i)^p Res_p(FP)] · Li₂(i) − 2[Σ_p (−i)^p a_p P(−p)] · Li₃(i) + ρ_F(P)**,  avec ρ_F(P) ∈ ℚ(i).
@@ -58,7 +59,7 @@ Soit F admissible et décroissante jusqu'au degré M.
 - **(a)** Par le corollaire 3, les pôles impairs disparaissent. Il reste F = U₀ + U₂, et la condition (i) donne G_e = U₀ − U₂. F et G_e sont toutes deux O(t^{−M−2}), donc leur demi-somme U₀ et leur demi-différence U₂ aussi.
 - **(b)** U_c = Num_c/Q_c² avec deg Num_c ≤ 2n_c − 1, et U_c = O(t^{−M−2}) impose deg Num_c ≤ 2n_c − M − 2 < 0. ∎
 
-Observé exactement (N ∈ {8, 11, 16, 21}, M ≤ 12), mais pas encore démontré en général : dim(admissible ∩ décroissante) = 2N + 2 − 4(M+1) pour M < n_o − 1, c'est-à-dire **4(M+1) conditions indépendantes**. Près du seuil reste une petite queue (dimension 1), puis la dimension tombe à 0 exactement au seuil du (b). Dans le cadre de Lai (ζ(3) seul), la décroissance coûte seulement M+1 conditions : **le coût est multiplié par 4.**
+La formule dim(admissible ∩ décroissante) = 2N + 2 − 4(M+1), d'abord observée, est maintenant **démontrée** (Théorème 7 ci-dessous, cas s = 2) : les 4(M+1) conditions sont indépendantes tant que M + 1 ≤ min(2n₀, 2n₂, n_o). Dans le cadre de Lai (ζ(3) seul), la décroissance coûte seulement M+1 conditions : **le coût est multiplié par 4.**
 
 ## Corollaire 5 (le régime de Lai est inaccessible)
 Dans la preuve de Lai pour 1, ζ(3), ζ(4) (arXiv:2610.06838), les pôles occupent N = 6n points, les zéros triples sont en 1…2n et la matrice de Hankel est de taille K = 3n = N/2. Donc M = N − 2. Pour ζ(3)/π³ dans la classe 𝒞_N, le théorème 4 montre que **ce régime est vide** : aucune F non nulle n'est admissible et décroissante pour K ≈ N/2. Même à K ≈ N/4, seules survivent des fonctions lacunaires de pas 4, sans place pour des zéros.
@@ -67,7 +68,42 @@ Dans la preuve de Lai pour 1, ζ(3), ζ(4) (arXiv:2610.06838), les pôles occupe
 Soit F₁ ∈ 𝒞_N et F₂ = Σ_p (−1)^p PP_p(F₁), avec L₁(P) = Σ_{m≥1}(F₁P)′(m) et L₂(P) = Σ_{k≥0}(−1)^k(F₂P)′(k+½). Cette classe est admissible pour tout P. Mais si F₁ et F₂ sont toutes deux O(t^{−M−2}), alors u = Σ_{p pair} PP_p et v = Σ_{p impair} PP_p le sont séparément (demi-somme et demi-différence).
 Le budget est donc : 3Z (zéros triples) + 2(M+1) ≤ 2N+2, contre 3Z + (M+1) ≤ 2N+2 pour Lai. Au régime de Lai (M ≈ N), il ne reste **aucune place pour des zéros** (Z ≈ 0, contre N/3 chez Lai). C'est exactement l'échec mesuré dans `twist3.py` : la forme L₂ n'est pas petite.
 
+## Théorème 7 (pôles d'ordre ≤ s : dimension exacte et plafond de Hankel) — ajouté le 28/11 au soir
+**Cadre.** 𝒞_N^s : F(t) = Σ_{p=0}^{N} Σ_{r=1}^{s} c_{p,r}/(t+p)^r, s ≥ 2. On note [FP]_{p,j} = Σ_{r≥j} c_{p,r} P^{(r−j)}(−p)/(r−j)! le coefficient de (t+p)^{−j} dans FP. Le coefficient de Li_k(i) (2 ≤ k ≤ s+1) dans E_F(P) vaut −(k−1)·Σ_p (−i)^p [FP]_{p,k−1}.
+
+**Conditions.** Sous la seule hypothèse ζ(3) = rπ³, tout Li_k(i) avec k ≠ 3 est un parasite (Re Li_k(i) ∈ ℚ·ζ(k), Im Li_k(i) = β(k), et l'un des deux n'est pas connu comme multiple rationnel de π^k). Être **admissible jusqu'au degré M** signifie donc, pour tout P de degré ≤ M :
+- k ≠ 3 : Σ_{p pair} ε_p [FP]_{p,k−1} = 0 et Σ_{p impair} ε_p [FP]_{p,k−1} = 0 (2 conditions) ;
+- k = 3 : Σ_{p impair} ε_p [FP]_{p,2} = 0 (coefficient réel, 1 condition).
+Être **décroissante jusqu'au degré M** : Σ_p [FP]_{p,1} = 0 pour tout deg P ≤ M (F = O(t^{−M−2})).
+Cela fait 2s conditions par polynôme P, soit 2s(M+1) au total, sur s(N+1) inconnues.
+
+**Énoncé.** Soit m₋ = min(2n₀, 2n₂, n_o) et m₊ = max(2n₀, 2n₂, n_o). Alors
+- si M + 1 ≤ m₋ : les 2s(M+1) conditions sont **linéairement indépendantes**, donc dim(admissible ∩ décroissante) = s(N+1) − 2s(M+1) ;
+- si M + 1 ≥ m₊ : admissible ∩ décroissante = {0}.
+Comme m₋ et m₊ valent N/2 + O(1), une F non nulle exige **M ≤ N/2 + O(1), donc K ≤ N/4 + O(1), quel que soit l'ordre s des pôles.** Pour ζ(3) seul (poids 1), le même décompte donne (s−1)(M+1) conditions : le rapport des coûts est 2s/(s−1) ≥ 2, et vaut 4 pour s = 2.
+
+*Preuve (dualité).* Le rang du système est la dimension de l'image de l'application linéaire Ψ qui envoie une famille de polynômes de degré ≤ M — un polynôme P_dec pour la décroissance, P_k^e et P_k^o (k ≠ 3) et P_3^o — sur le vecteur des coefficients de c_{p,r}. Regroupons par classe c = p mod 4 (ε_p = +1 pour c ∈ {0,1}, −1 pour c ∈ {2,3}). Le coefficient de c_{p,r} est
+  Σ_{j=1}^{r} Q_{c,j}^{(r−j)}(−p)/(r−j)!,
+avec Q_{c,1} = P_dec ± P_2^{e/o} (signe ε), Q_{c,2} = ±P_3^o pour c impair et 0 pour c pair, Q_{c,j} = ±P_{j+1}^{e/o} pour j ≥ 3.
+- *Injectivité si M+1 ≤ m₋.* Supposons tous les coefficients nuls. Pour r = 1, 2 et c = 0 : H₀ := P_dec + P_2^e a un zéro double en chaque −p, p ≡ 0, soit 2n₀ > M conditions, donc H₀ = 0 ; de même H₂ := P_dec − P_2^e = 0. D'où P_dec = P_2^e = 0. Ensuite, pour r = 3, 4, … et p pair, P_4^e, P_5^e, … s'annulent tour à tour en n_e = n₀ + n₂ > M points, donc sont nuls. Pour p impair : r = 1 donne P_2^o = 0 en n_o > M points, donc P_2^o = 0 ; r = 2 donne alors P_3^o = 0 en n_o points ; et ainsi de suite. Tous les polynômes sont nuls.
+- *Surjectivité si M+1 ≥ m₊.* On résout dans le même ordre : interpolation d'Hermite (valeur et dérivée) de H₀ sur la classe 0 (2n₀ ≤ M+1 conditions) et de H₂ sur la classe 2, puis interpolations de Lagrange successives de P_4^e, … (n_e ≤ 2·max(n₀,n₂) ≤ M+1 points), puis de P_2^o, P_3^o, … (n_o ≤ M+1 points). Toute donnée cible est atteinte, donc le rang vaut s(N+1). ∎
+
+*Vérification exacte* (`obstruction_general.py`, log `logs/obstruction_general.log`) : la caractérisation est contrôlée contre le moteur `forms.py` (pôles d'ordre 3 et 4, parasites Li₄(i), Li₅(i)), et la formule de dimension est conforme dans **159 cas sur 159** (s ∈ {2, 3, 4}, N ∈ {8, 11, 14, 17, 21, 26}, tous les M hors de la zone de transition m₋ < M+1 < m₊, qui ne contient qu'une ou deux valeurs de M).
+
+*Remarque sur la convention de décroissance.* Pour que Σ iᵐ (FP)′(m) ait un sens, FP = O(t⁻¹) suffit (F = O(t^{−M−1})), ce qui retire une condition. Cela décale les seuils d'au plus 1 et ne change pas la conclusion K ≤ N/4 + O(1).
+
+## Théorème 8 (moments symétriques : pas d'échappatoire) — observation exacte, preuve partielle
+Les familles D et W utilisent F symétrique (F(−N−t) = σF(t)) et seulement les moments pairs P = (t + N/2)^{2j}, j ≤ L, d'où une matrice de Hankel de taille K = L/2 + 1, avec F = O(t^{−2L−2}). Le Théorème 7 (qui exige *tous* les P de degré ≤ M) ne s'applique pas tel quel.
+
+**Observation (vérifiée exactement dans 30 cas : s ∈ {2,3,4}, N ∈ {16, 22, 24, 26, 32}, σ = ±1).** Notons L_full le plus grand L pour lequel il existe une F admissible et décroissante ayant au moins un pôle impair. Dans tous les cas, **L_full ≤ n_o − 2**, donc K ≤ n_o/2 ≈ N/4 + 1. Au-delà, seules survivent des F **lacunaires** (pôles sur 2ℤ uniquement, c'est-à-dire la famille D), dans un espace de dimension ≤ N/3 qui décroît d'une unité par cran de L. Pour s = 3 ou 4 et σ convenable, cette queue lacunaire va jusqu'à L ≈ 3N/4.
+
+*Esquisse de preuve pour la partie impaire.* Sous la symétrie, la fonctionnelle impaire de niveau j est soit identiquement nulle, soit double, selon le signe (−1)^{N/2−1+j}σ. Quand le niveau 1 est « actif », la dualité ci-dessus, avec des polynômes pairs en u = t + N/2 (donc des polynômes en x = u² de degré ≤ L), demande une interpolation d'Hermite en n_o/2 valeurs de x : elle est possible dès que L + 1 ≥ n_o (à une unité près quand N ≡ 2 mod 4, à cause du point central). Les données impaires sont alors forcées à 0. Le cas où seul le niveau 2 est actif n'est pas démontré, mais il est couvert par la vérification exacte.
+
+**Conséquence.** La symétrie n'achète que la queue lacunaire, celle de la famille D, avec sa perte d'un facteur 2 sur le nombre de pôles utiles. Le Corollaire 5 reste vrai pour les variantes symétriques : le régime de Lai (K ≈ N/2) n'est pas accessible avec des F non lacunaires.
+
 ## Portée, et ce qui n'est PAS démontré
 - **Démontré :** dans les classes naturelles (une fonction à pondération mod 4 et pôles doubles, ou deux fonctions reliées par le twist), le **budget de paramètres** imposé par « coefficient commun + décroissance » rend le régime de Lai impossible ou vide de zéros, et force la lacunarité au-delà de K ≈ N/4.
-- **Non démontré :** que cela implique Φ > 0, c'est-à-dire l'échec de toute preuve. Le lien « budget → petitesse » repose sur l'analyse de point col ou de mesure d'équilibre. Il est vérifié numériquement (parties 1 à 6) mais pas prouvé. Le théorème n'exclut pas non plus des classes plus générales : pôles d'ordre ≥ 3 avec parasites Li₄, fonctionnelles multiples, sommes en plusieurs variables.
+- **Démontré depuis (Théorème 7) :** le plafond K ≤ N/4 + O(1) vaut pour des pôles d'ordre quelconque, parasites Li₄(i), Li₅(i), … compris. **Observé exactement (Théorème 8) :** il vaut aussi pour les moments symétriques, hors F lacunaires.
+- **Non démontré :** que cela implique Φ > 0, c'est-à-dire l'échec de toute preuve. Le lien « budget → petitesse » repose sur l'analyse de point col ou de mesure d'équilibre. Il est vérifié numériquement (parties 1 à 6) mais pas prouvé. Le théorème n'exclut pas non plus des classes plus générales : **deux fonctionnelles indépendantes** qui partagent le coefficient de ζ(3) (la Proposition 6 ne traite que F₂ = twist(F₁)), poids périodiques de période > 4, sommes en plusieurs variables.
+- **Bibliographie vérifiée le 28/11/2026.** Lai (arXiv:2610.06838) écrit explicitement que l'irrationalité de ζ(3)/π³ « remains open » et ne discute aucune obstruction. Leibtag et al. (arXiv:2610.27799, survol) ne mentionnent ni π³ ni les sommes tordues par χ₋₄. Zudilin (arXiv:1804.09922) traite les β pairs par sommes sur les demi-entiers et signale des pertes de dénominateurs (d_{2n} au lieu de d_n) proches de notre phénomène, sans énoncé d'obstruction. La seule « preuve » trouvée de ζ(3)/π³ ∉ ℚ est celle de Carella (arXiv:1906.10618, math.GM, non arbitrée, sans méthode exposée dans le résumé) : elle n'est pas considérée comme établie. **Nous n'avons trouvé aucun énoncé d'obstruction du type des Théorèmes 4, 7 et 8.** Ce n'est pas une preuve de nouveauté : une recherche plus complète (MathSciNet, zbMATH, spécialistes) reste nécessaire avant publication.
 - **Conséquence pratique :** une preuve de ζ(3)/π³ ∉ ℚ par déterminants de Hankel doit sortir de ces classes. Ce résultat élimine proprement toute une famille d'approches. C'est publiable comme note d'obstruction, sous réserve de vérifier qu'il n'est pas déjà connu.

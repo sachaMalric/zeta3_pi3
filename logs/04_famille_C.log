@@ -1,0 +1,15 @@
+# commande : python 04_famille_C_pas2.py 4 1 1 8,12,16,20
+# date : 2026-11-28 16:56:18
+a=4 e=1 K=1 n=8 Z=11: killed=['log2'] z=['1', 'zeta(3)'] p=['1', 'pi^3'] ratio=-1/3 log|L|/n=0.183 log(D/G)/n=8.439 Q=+8.623
+a=4 e=1 K=1 n=8 Z=12: killed=['log2'] z=['1', 'zeta(3)'] p=['1', 'pi^3'] ratio=-1/3 log|L|/n=0.969 log(D/G)/n=8.400 Q=+9.369
+a=4 e=1 K=1 n=8 Z=14: killed=['log2'] z=['1', 'zeta(3)'] p=['1', 'pi^3'] ratio=-1/3 log|L|/n=2.923 log(D/G)/n=6.902 Q=+9.825
+a=4 e=1 K=1 n=12 Z=17: killed=['log2'] z=['1', 'zeta(3)'] p=['1', 'pi^3'] ratio=-1/3 log|L|/n=0.550 log(D/G)/n=9.500 Q=+10.050
+a=4 e=1 K=1 n=12 Z=20: killed=['log2'] z=['1', 'zeta(3)'] p=['1', 'pi^3'] ratio=-1/3 log|L|/n=2.990 log(D/G)/n=7.355 Q=+10.345
+a=4 e=1 K=1 n=12 Z=22: killed=['log2'] z=['1', 'zeta(3)'] p=['1', 'pi^3'] ratio=-1/3 log|L|/n=4.389 log(D/G)/n=6.291 Q=+10.680
+a=4 e=1 K=1 n=16 Z=24: killed=['log2'] z=['1', 'zeta(3)'] p=['1', 'pi^3'] ratio=-1/3 log|L|/n=1.081 log(D/G)/n=9.896 Q=+10.977
+a=4 e=1 K=1 n=16 Z=28: killed=['log2'] z=['1', 'zeta(3)'] p=['1', 'pi^3'] ratio=-1/3 log|L|/n=3.337 log(D/G)/n=8.091 Q=+11.428
+a=4 e=1 K=1 n=16 Z=30: killed=['log2'] z=['1', 'zeta(3)'] p=['1', 'pi^3'] ratio=-1/3 log|L|/n=4.844 log(D/G)/n=6.983 Q=+11.827
+a=4 e=1 K=1 n=20 Z=30: killed=['log2'] z=['1', 'zeta(3)'] p=['1', 'pi^3'] ratio=-1/3 log|L|/n=1.282 log(D/G)/n=9.346 Q=+10.628
+a=4 e=1 K=1 n=20 Z=36: killed=['log2'] z=['1', 'zeta(3)'] p=['1', 'pi^3'] ratio=-1/3 log|L|/n=4.185 log(D/G)/n=7.194 Q=+11.379
+a=4 e=1 K=1 n=20 Z=38: killed=['log2'] z=['1', 'zeta(3)'] p=['1', 'pi^3'] ratio=-1/3 log|L|/n=5.351 log(D/G)/n=6.220 Q=+11.571
+# statut : OK, durée 1 s

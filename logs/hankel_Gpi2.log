@@ -1,0 +1,23 @@
+# commande : python hankel.py G/pi2 8,12,16,20 0.01,0.125,0.25,0.5,0.75
+# date : 2026-11-28 16:56:20
+G/pi2    n= 8 K= 1 Z= 12  log den=    105.7  log|P(θ*)|=    -17.8  Phi=    +87.9  Phi/n^2=+1.374  (0.0s)
+G/pi2    n= 8 K= 1 Z= 12  log den=    105.7  log|P(θ*)|=    -17.8  Phi=    +87.9  Phi/n^2=+1.374  (0.0s)
+G/pi2    n= 8 K= 2 Z= 10  log den=    184.3  log|P(θ*)|=    -46.7  Phi=   +137.7  Phi/n^2=+2.151  (0.0s)
+G/pi2    n= 8 K= 4 Z=  6  log den=    345.2  log|P(θ*)|=   -133.0  Phi=   +212.2  Phi/n^2=+3.316  (0.0s)
+G/pi2    n= 8 K= 6 Z=  2  log den=    473.8  log|P(θ*)|=   -246.2  Phi=   +227.6  Phi/n^2=+3.557  (0.1s)
+G/pi2    n=12 K= 1 Z= 18  log den=    156.7  log|P(θ*)|=    -26.2  Phi=   +130.5  Phi/n^2=+0.906  (0.0s)
+G/pi2    n=12 K= 2 Z= 16  log den=    302.8  log|P(θ*)|=    -65.0  Phi=   +237.8  Phi/n^2=+1.651  (0.1s)
+G/pi2    n=12 K= 3 Z= 14  log den=    434.3  log|P(θ*)|=   -116.3  Phi=   +318.0  Phi/n^2=+2.208  (0.1s)
+G/pi2    n=12 K= 6 Z=  8  log den=    793.7  log|P(θ*)|=   -335.2  Phi=   +458.5  Phi/n^2=+3.184  (0.2s)
+G/pi2    n=12 K= 9 Z=  2  log den=   1121.0  log|P(θ*)|=   -624.2  Phi=   +496.9  Phi/n^2=+3.451  (0.2s)
+G/pi2    n=16 K= 1 Z= 24  log den=    216.8  log|P(θ*)|=    -35.1  Phi=   +181.7  Phi/n^2=+0.710  (0.0s)
+G/pi2    n=16 K= 2 Z= 22  log den=    403.0  log|P(θ*)|=    -82.3  Phi=   +320.7  Phi/n^2=+1.253  (0.1s)
+G/pi2    n=16 K= 4 Z= 18  log den=    763.6  log|P(θ*)|=   -220.4  Phi=   +543.1  Phi/n^2=+2.122  (0.2s)
+G/pi2    n=16 K= 8 Z= 10  log den=   1439.2  log|P(θ*)|=   -639.5  Phi=   +799.7  Phi/n^2=+3.124  (0.4s)
+G/pi2    n=16 K=12 Z=  2  log den=   2055.4  log|P(θ*)|=  -1193.9  Phi=   +861.5  Phi/n^2=+3.365  (0.7s)
+G/pi2    n=20 K= 1 Z= 30  log den=    271.3  log|P(θ*)|=    -43.6  Phi=   +227.8  Phi/n^2=+0.569  (0.1s)
+G/pi2    n=20 K= 2 Z= 28  log den=    525.0  log|P(θ*)|=    -99.2  Phi=   +425.8  Phi/n^2=+1.064  (0.2s)
+G/pi2    n=20 K= 5 Z= 22  log den=   1229.2  log|P(θ*)|=   -360.2  Phi=   +869.0  Phi/n^2=+2.173  (0.5s)
+G/pi2    n=20 K=10 Z= 12  log den=   2336.2  log|P(θ*)|=  -1050.7  Phi=  +1285.4  Phi/n^2=+3.214  (0.8s)
+G/pi2    n=20 K=15 Z=  2  log den=   3322.5  log|P(θ*)|=  -1970.3  Phi=  +1352.1  Phi/n^2=+3.380  (1.6s)
+# statut : OK, durée 6 s

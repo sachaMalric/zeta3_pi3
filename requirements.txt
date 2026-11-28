@@ -1,0 +1,6 @@
+# Python >= 3.10 (testé avec Python 3.13)
+sympy>=1.12        # testé : 1.14.0
+mpmath>=1.3        # testé : 1.3.0
+fpylll>=0.6        # testé : 0.6.4 ; requis par famille_Q_lll.py, famille_Q2.py, famille_W.py, twist2.py
+cysignals>=1.11    # dépendance de fpylll (testé : 1.13.1)
+# Sous Windows, fpylll s'installe le plus simplement via conda (conda install -c conda-forge fpylll) ou WSL.

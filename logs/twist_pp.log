@@ -1,0 +1,13 @@
+# commande : python twist_pp.py 24 6
+# date : 2026-11-28 16:57:29
+k=0: L1 basis=['1', 'zeta(3)']  L2 basis=['1', 'pi^3']  ratio pi3/zeta3 = 1/4
+      |L1|=3.0754e-56  |L2|=5.4737e-21  |coef zeta3|=2.1059e-12
+k=1: L1 basis=['1', 'zeta(3)']  L2 basis=['1', 'pi^3']  ratio pi3/zeta3 = 1/4
+      |L1|=1.4388e-55  |L2|=3.6533e-20  |coef zeta3|=3.155e-11
+k=2: L1 basis=['1', 'zeta(3)']  L2 basis=['1', 'pi^3']  ratio pi3/zeta3 = 1/4
+      |L1|=6.0319e-55  |L2|=2.9172e-18  |coef zeta3|=4.7789e-10
+k=3: L1 basis=['1', 'zeta(3)']  L2 basis=['1', 'pi^3']  ratio pi3/zeta3 = 1/4
+      |L1|=2.0555e-54  |L2|=7.8612e-17  |coef zeta3|=7.3162e-9
+valeurs F1(m) (m=1..): ['5.02e-216', '4.31e-216', '2.86e-54', '4.24e-52', '1.67e-54', '8.24e-60']
+valeurs F2(k+1/2):     ['7.73e-20', '1.08e-19', '1.1e-19', '1.11e-19', '9.87e-20', '7.32e-20']
+# statut : OK, durée 0 s

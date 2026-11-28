@@ -1,0 +1,9 @@
+# commande : python diag.py
+# date : 2026-11-28 16:56:40
+Apéry   n=20 K=4: log den(P)=   442.9  K*log D(entrées)=   544.7  économie=   101.8  log|P(θ*)|=  -572.8
+Apéry   n=20 K=8: log den(P)=   703.2  K*log D(entrées)=  1089.4  économie=   386.3  log|P(θ*)|=  -939.8
+Apéry   n=20 K=12: log den(P)=   903.6  K*log D(entrées)=  1787.7  économie=   884.1  log|P(θ*)|= -1205.9
+z3/pi3  n=20 K=4: log den(P)=  1279.0  K*log D(entrées)=  1535.2  économie=   256.2  log|P(θ*)|=  -320.7
+z3/pi3  n=20 K=8: log den(P)=  2370.3  K*log D(entrées)=  3556.1  économie=  1185.8  log|P(θ*)|=  -880.9
+z3/pi3  n=20 K=12: log den(P)=  3395.5  K*log D(entrées)=  6047.6  économie=  2652.1  log|P(θ*)|= -1647.3
+# statut : OK, durée 6 s

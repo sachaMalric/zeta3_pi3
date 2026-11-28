@@ -1,0 +1,23 @@
+# commande : python hankel.py zeta3 8,12,16,20 0.01,0.125,0.25,0.5,0.75
+# date : 2026-11-28 16:56:19
+zeta3    n= 8 K= 1 Z= 16  log den=     68.0  log|P(θ*)|=    -27.7  Phi=    +40.3  Phi/n^2=+0.630  (0.0s)
+zeta3    n= 8 K= 1 Z= 16  log den=     68.0  log|P(θ*)|=    -27.7  Phi=    +40.3  Phi/n^2=+0.630  (0.0s)
+zeta3    n= 8 K= 2 Z= 14  log den=    136.4  log|P(θ*)|=    -64.0  Phi=    +72.4  Phi/n^2=+1.132  (0.1s)
+zeta3    n= 8 K= 4 Z= 10  log den=    264.3  log|P(θ*)|=   -172.3  Phi=    +92.0  Phi/n^2=+1.438  (0.1s)
+zeta3    n= 8 K= 6 Z=  6  log den=    392.6  log|P(θ*)|=   -316.2  Phi=    +76.4  Phi/n^2=+1.193  (0.2s)
+zeta3    n=12 K= 1 Z= 24  log den=    110.8  log|P(θ*)|=    -37.8  Phi=    +73.0  Phi/n^2=+0.507  (0.0s)
+zeta3    n=12 K= 2 Z= 22  log den=    210.7  log|P(θ*)|=    -86.5  Phi=   +124.3  Phi/n^2=+0.863  (0.1s)
+zeta3    n=12 K= 3 Z= 20  log den=    326.7  log|P(θ*)|=   -151.8  Phi=   +174.9  Phi/n^2=+1.215  (0.1s)
+zeta3    n=12 K= 6 Z= 14  log den=    635.9  log|P(θ*)|=   -413.2  Phi=   +222.7  Phi/n^2=+1.547  (0.2s)
+zeta3    n=12 K= 9 Z=  8  log den=    934.3  log|P(θ*)|=   -768.3  Phi=   +166.0  Phi/n^2=+1.153  (0.3s)
+zeta3    n=16 K= 1 Z= 32  log den=    162.0  log|P(θ*)|=    -47.6  Phi=   +114.3  Phi/n^2=+0.447  (0.0s)
+zeta3    n=16 K= 2 Z= 30  log den=    318.8  log|P(θ*)|=   -107.8  Phi=   +211.0  Phi/n^2=+0.824  (0.1s)
+zeta3    n=16 K= 4 Z= 26  log den=    598.2  log|P(θ*)|=   -274.8  Phi=   +323.3  Phi/n^2=+1.263  (0.3s)
+zeta3    n=16 K= 8 Z= 18  log den=   1144.5  log|P(θ*)|=   -767.8  Phi=   +376.7  Phi/n^2=+1.472  (0.6s)
+zeta3    n=16 K=12 Z= 10  log den=   1723.6  log|P(θ*)|=  -1440.6  Phi=   +283.0  Phi/n^2=+1.106  (0.8s)
+zeta3    n=20 K= 1 Z= 40  log den=    181.5  log|P(θ*)|=    -57.4  Phi=   +124.2  Phi/n^2=+0.310  (0.1s)
+zeta3    n=20 K= 2 Z= 38  log den=    380.9  log|P(θ*)|=   -128.5  Phi=   +252.4  Phi/n^2=+0.631  (0.2s)
+zeta3    n=20 K= 5 Z= 32  log den=    933.3  log|P(θ*)|=   -440.3  Phi=   +493.0  Phi/n^2=+1.233  (0.7s)
+zeta3    n=20 K=10 Z= 22  log den=   1831.3  log|P(θ*)|=  -1240.6  Phi=   +590.6  Phi/n^2=+1.477  (1.3s)
+zeta3    n=20 K=15 Z= 12  log den=   2817.4  log|P(θ*)|=  -2343.8  Phi=   +473.6  Phi/n^2=+1.184  (1.9s)
+# statut : OK, durée 8 s

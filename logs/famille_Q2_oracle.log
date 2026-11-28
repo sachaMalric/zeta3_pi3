@@ -1,0 +1,7 @@
+# commande : python famille_Q2.py 2 --oracle 20:1:0:14 30:1:0:14 20:2:0:14 30:2:0:14
+# date : 2026-11-28 16:56:58
+Q2 mu=2 N=20 K=1 Z=0 extra=14 (dim 15): Phi=+37.2 den=112.6 log|P|=-75.3  Phi/N=+1.862
+Q2 mu=2 N=30 K=1 Z=0 extra=14 (dim 15): Phi=+69.2 den=194.1 log|P|=-124.9  Phi/N=+2.307
+Q2 mu=2 N=20 K=2 Z=0 extra=14 (dim 15): Phi=+135.3 den=212.8 log|P|=-77.5  Phi/N^2=+0.338
+Q2 mu=2 N=30 K=2 Z=0 extra=14 (dim 15): Phi=+245.5 den=380.4 log|P|=-134.9  Phi/N^2=+0.273
+# statut : OK, durée 33 s

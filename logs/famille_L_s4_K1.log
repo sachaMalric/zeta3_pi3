@@ -1,0 +1,6 @@
+# commande : python famille_L_K1.py
+# date : 2026-11-28 17:02:00
+L s=4 n=2 N_L=12 N_arith=48 K=1: Phi=+131.4 Phi/N_arith=+2.738
+L s=4 n=3 N_L=18 N_arith=72 K=1: Phi=+201.7 Phi/N_arith=+2.801
+L s=4 n=4 N_L=24 N_arith=96 K=1: Phi=+251.0 Phi/N_arith=+2.615
+# statut : OK, durée 0 s

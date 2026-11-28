@@ -3,8 +3,6 @@ import mpmath as mp
 for n in [2,3,4]:
     A = ball_rivoal_pf(n, 4, 1)
     # integer t sums
-    for name, w in [("Σ R(t)",[1,1,1,1]), ("Σ (-1)^t R(t)",[1,-1,1,-1]), ("Re Σ i^t R(t)",[1,0,-1,0][::-1] if False else [1,0,-1,0]), ]:
-        pass
     tests = {
       "int  Σ R(t)": (A, [1,1,1,1]),
       "int  Σ(-1)^t R(t)": (A, [1,-1,1,-1]),   # w[t%4]: t%4=0 ->1, 1->-1 ...

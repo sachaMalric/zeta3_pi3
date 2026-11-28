@@ -1,0 +1,6 @@
+# commande : python twist2.py 24:4:3:4:12:1 32:6:4:4:16:1 24:4:3:6:12:2
+# date : 2026-11-28 16:57:29
+tw N=24 Z=4 Z2=3 D=4 d=12 K=1 (dim 4): log|L1|=440.5 log|L2|=474.3  Phi=+682.1 [den 209.7, log|P| 472.4]  Phi/N=+28.419
+tw N=32 Z=6 Z2=4 D=4 d=16 K=1 (dim 6): log|L1|=855.4 log|L2|=902.9  Phi=+1190.8 [den 289.7, log|P| 901.0]  Phi/N=+37.211
+tw N=24 Z=4 Z2=3 D=6 d=12 K=2 (dim 2): log|L1|=479.2 log|L2|=509.3  Phi=+1421.6 [den 401.2, log|P| 1020.4]  Phi/N^2=+2.4680
+# statut : OK, durée 19 s

@@ -1,0 +1,9 @@
+# commande : python 03_famille_A_poles_entiers.py
+# date : 2026-11-28 16:56:18
+n=8 basis z=['1', 'zeta(3)'] p=['1', 'pi^3'] ratio=-1/3  log|L|/n=3.886  log(D/G)/n=1.495  Q=+5.381
+n=12 basis z=['1', 'zeta(3)'] p=['1', 'pi^3'] ratio=-1/3  log|L|/n=5.737  log(D/G)/n=0.889  Q=+6.626
+n=16 basis z=['1', 'zeta(3)'] p=['1', 'pi^3'] ratio=-1/3  log|L|/n=6.018  log(D/G)/n=1.103  Q=+7.121
+n=20 basis z=['1', 'zeta(3)'] p=['1', 'pi^3'] ratio=-1/3  log|L|/n=6.679  log(D/G)/n=0.869  Q=+7.548
+n=24 basis z=['1', 'zeta(3)'] p=['1', 'pi^3'] ratio=-1/3  log|L|/n=6.766  log(D/G)/n=1.057  Q=+7.823
+n=28 basis z=['1', 'zeta(3)'] p=['1', 'pi^3'] ratio=-1/3  log|L|/n=7.035  log(D/G)/n=0.865  Q=+7.900
+# statut : OK, durée 2 s

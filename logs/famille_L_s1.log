@@ -1,0 +1,15 @@
+# commande : python famille_L.py 1 1,2,3
+# date : 2026-11-28 16:56:50
+L s=1 n=1 N=6 Z=2 K=3:  zeta3: Phi/n^2=-18.536 (den 55.42, |P| -73.96)
+L s=1 n=1 N=6 Z=1 K=3:  zeta3: Phi/n^2=-7.282 (den 61.09, |P| -68.37)
+L s=1 n=1 N=6 Z=1 K=3:  zeta3: Phi/n^2=-7.282 (den 61.09, |P| -68.37)
+L s=1 n=1 N=6 Z=2 K=2:  zeta3: Phi/n^2=-8.297 (den 40.37, |P| -48.66)
+L s=1 n=2 N=12 Z=4 K=6:  zeta3: Phi/n^2=-19.511 (den 60.99, |P| -80.50)
+L s=1 n=2 N=12 Z=3 K=6:  zeta3: Phi/n^2=-13.124 (den 68.81, |P| -81.94)
+L s=1 n=2 N=12 Z=2 K=6:  zeta3: Phi/n^2=-7.110 (den 74.58, |P| -81.69)
+L s=1 n=2 N=12 Z=4 K=4:  zeta3: Phi/n^2=-6.154 (den 48.20, |P| -54.35)
+L s=1 n=3 N=18 Z=6 K=9:  zeta3: Phi/n^2=-19.390 (den 64.36, |P| -83.75)
+L s=1 n=3 N=18 Z=4 K=9:  zeta3: Phi/n^2=-11.631 (den 76.31, |P| -87.94)
+L s=1 n=3 N=18 Z=3 K=9:  zeta3: Phi/n^2=-7.243 (den 81.58, |P| -88.82)
+L s=1 n=3 N=18 Z=6 K=6:  zeta3: Phi/n^2=-5.747 (den 51.61, |P| -57.36)
+# statut : OK, durée 1 s

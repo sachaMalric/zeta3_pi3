@@ -1,0 +1,37 @@
+# commande : python padique_B.py 8,16,24,32,40
+# date : 2026-11-28 17:02:00
+n=8 (Z=16, e=1) : log D/n=17.27  log G/n=0.00  log(D/G)/n=17.27  log d_(4n)^3/n=12.23
+    premiers > 4n dans D : []  (attendu : aucun)
+    p/(4n) in ]0.00,0.25] (1 premiers > sqrt(4n)) : contribution   0.49/n  vs naïf   0.73/n   répartition v_p(D/G) : {2: 1}
+    p/(4n) in ]0.33,0.50] (2 premiers > sqrt(4n)) : contribution   0.94/n  vs naïf   1.86/n   répartition v_p(D/G) : {1: 1, 2: 1}
+    p/(4n) in ]0.50,1.00] (5 premiers > sqrt(4n)) : contribution   7.14/n  vs naïf   5.89/n   répartition v_p(D/G) : {3: 2, 4: 3}
+    petits premiers p <= sqrt(4n) : contribution   8.70/n  vs naïf   3.74/n   détail [(2, 77), (3, 6), (5, 6)]
+n=16 (Z=32, e=1) : log D/n=16.99  log G/n=0.00  log(D/G)/n=16.99  log d_(4n)^3/n=11.69
+    premiers > 4n dans D : []  (attendu : aucun)
+    p/(4n) in ]0.00,0.25] (2 premiers > sqrt(4n)) : contribution   0.93/n  vs naïf   0.93/n   répartition v_p(D/G) : {3: 2}
+    p/(4n) in ]0.25,0.33] (2 premiers > sqrt(4n)) : contribution   0.55/n  vs naïf   1.08/n   répartition v_p(D/G) : {1: 1, 2: 1}
+    p/(4n) in ]0.33,0.50] (3 premiers > sqrt(4n)) : contribution   1.24/n  vs naïf   1.86/n   répartition v_p(D/G) : {2: 3}
+    p/(4n) in ]0.50,1.00] (7 premiers > sqrt(4n)) : contribution   6.08/n  vs naïf   5.08/n   répartition v_p(D/G) : {3: 3, 4: 4}
+    petits premiers p <= sqrt(4n) : contribution   8.19/n  vs naïf   2.73/n   détail [(2, 144), (3, 7), (5, 5), (7, 8)]
+n=24 (Z=48, e=1) : log D/n=16.37  log G/n=0.00  log(D/G)/n=16.37  log d_(4n)^3/n=11.18
+    premiers > 4n dans D : []  (attendu : aucun)
+    p/(4n) in ]0.00,0.25] (5 premiers > sqrt(4n)) : contribution   1.65/n  vs naïf   1.73/n   répartition v_p(D/G) : {2: 2, 3: 2, 4: 1}
+    p/(4n) in ]0.25,0.33] (2 premiers > sqrt(4n)) : contribution   0.57/n  vs naïf   0.85/n   répartition v_p(D/G) : {2: 2}
+    p/(4n) in ]0.33,0.50] (4 premiers > sqrt(4n)) : contribution   1.24/n  vs naïf   1.87/n   répartition v_p(D/G) : {2: 4}
+    p/(4n) in ]0.50,1.00] (9 premiers > sqrt(4n)) : contribution   5.86/n  vs naïf   4.77/n   répartition v_p(D/G) : {3: 3, 4: 6}
+    petits premiers p <= sqrt(4n) : contribution   7.05/n  vs naïf   1.96/n   détail [(2, 206), (3, 9), (5, 3), (7, 6)]
+n=32 (Z=64, e=1) : log D/n=17.00  log G/n=0.00  log(D/G)/n=17.00  log d_(4n)^3/n=11.90
+    premiers > 4n dans D : []  (attendu : aucun)
+    p/(4n) in ]0.00,0.25] (6 premiers > sqrt(4n)) : contribution   1.44/n  vs naïf   1.71/n   répartition v_p(D/G) : {1: 1, 2: 1, 3: 4}
+    p/(4n) in ]0.25,0.33] (2 premiers > sqrt(4n)) : contribution   0.46/n  vs naïf   0.69/n   répartition v_p(D/G) : {2: 2}
+    p/(4n) in ]0.33,0.50] (5 premiers > sqrt(4n)) : contribution   1.12/n  vs naïf   1.85/n   répartition v_p(D/G) : {1: 1, 2: 4}
+    p/(4n) in ]0.50,1.00] (13 premiers > sqrt(4n)) : contribution   6.54/n  vs naïf   5.51/n   répartition v_p(D/G) : {2: 1, 3: 4, 4: 8}
+    petits premiers p <= sqrt(4n) : contribution   7.44/n  vs naïf   2.13/n   détail [(2, 275), (3, 9), (5, 11), (7, 4), (11, 5)]
+n=40 (Z=80, e=1) : log D/n=16.95  log G/n=0.00  log(D/G)/n=16.95  log d_(4n)^3/n=11.76
+    premiers > 4n dans D : []  (attendu : aucun)
+    p/(4n) in ]0.00,0.25] (7 premiers > sqrt(4n)) : contribution   1.64/n  vs naïf   1.64/n   répartition v_p(D/G) : {1: 1, 3: 4, 4: 2}
+    p/(4n) in ]0.25,0.33] (4 premiers > sqrt(4n)) : contribution   0.58/n  vs naïf   1.15/n   répartition v_p(D/G) : {1: 2, 2: 2}
+    p/(4n) in ]0.33,0.50] (6 premiers > sqrt(4n)) : contribution   1.27/n  vs naïf   1.90/n   répartition v_p(D/G) : {2: 6}
+    p/(4n) in ]0.50,1.00] (15 premiers > sqrt(4n)) : contribution   6.46/n  vs naïf   5.36/n   répartition v_p(D/G) : {3: 6, 4: 9}
+    petits premiers p <= sqrt(4n) : contribution   7.00/n  vs naïf   1.71/n   détail [(2, 335), (3, 12), (5, 9), (7, 3), (11, 6)]
+# statut : OK, durée 1 s

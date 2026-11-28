@@ -1,0 +1,19 @@
+# commande : python hankel_apery.py 12,16,20,24 0.25,0.5,0.75,1
+# date : 2026-11-28 17:02:00
+apery n=12 K= 3 Z= 12  Phi=    -68.1  Phi/n^2=-0.473  Phi/n=-5.677
+apery n=12 K= 6 Z= 12  Phi=   -115.3  Phi/n^2=-0.801  Phi/n=-9.608
+apery n=12 K= 9 Z=  8  Phi=   -157.1  Phi/n^2=-1.091  Phi/n=-13.092
+apery n=12 K=12 Z=  2  Phi=   -174.8  Phi/n^2=-1.214  Phi/n=-14.569
+apery n=16 K= 4 Z= 16  Phi=    -94.7  Phi/n^2=-0.370  Phi/n=-5.922
+apery n=16 K= 8 Z= 16  Phi=   -162.2  Phi/n^2=-0.633  Phi/n=-10.135
+apery n=16 K=12 Z= 10  Phi=   -300.1  Phi/n^2=-1.172  Phi/n=-18.757
+apery n=16 K=16 Z=  2  Phi=   -305.4  Phi/n^2=-1.193  Phi/n=-19.085
+apery n=20 K= 5 Z= 20  Phi=   -166.3  Phi/n^2=-0.416  Phi/n=-8.317
+apery n=20 K=10 Z= 20  Phi=   -260.3  Phi/n^2=-0.651  Phi/n=-13.017
+apery n=20 K=15 Z= 12  Phi=   -404.0  Phi/n^2=-1.010  Phi/n=-20.202
+apery n=20 K=20 Z=  2  Phi=   -439.7  Phi/n^2=-1.099  Phi/n=-21.986
+apery n=24 K= 6 Z= 24  Phi=   -231.7  Phi/n^2=-0.402  Phi/n=-9.653
+apery n=24 K=12 Z= 24  Phi=   -352.2  Phi/n^2=-0.611  Phi/n=-14.676
+apery n=24 K=18 Z= 14  Phi=   -595.6  Phi/n^2=-1.034  Phi/n=-24.815
+apery n=24 K=24 Z=  2  Phi=   -617.0  Phi/n^2=-1.071  Phi/n=-25.709
+# statut : OK, durée 14 s

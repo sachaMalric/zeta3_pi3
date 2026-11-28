@@ -1,0 +1,23 @@
+# commande : python hankel.py catalan 8,12,16,20 0.01,0.125,0.25,0.5,0.75
+# date : 2026-11-28 16:56:20
+catalan  n= 8 K= 1 Z= 12  log den=    102.2  log|P(θ*)|=    -20.3  Phi=    +81.9  Phi/n^2=+1.280  (0.0s)
+catalan  n= 8 K= 1 Z= 12  log den=    102.2  log|P(θ*)|=    -20.3  Phi=    +81.9  Phi/n^2=+1.280  (0.0s)
+catalan  n= 8 K= 2 Z= 10  log den=    181.5  log|P(θ*)|=    -49.6  Phi=   +131.9  Phi/n^2=+2.061  (0.0s)
+catalan  n= 8 K= 4 Z=  6  log den=    330.2  log|P(θ*)|=   -139.6  Phi=   +190.7  Phi/n^2=+2.979  (0.0s)
+catalan  n= 8 K= 6 Z=  2  log den=    451.5  log|P(θ*)|=   -255.2  Phi=   +196.3  Phi/n^2=+3.068  (0.1s)
+catalan  n=12 K= 1 Z= 18  log den=    148.1  log|P(θ*)|=    -28.8  Phi=   +119.3  Phi/n^2=+0.829  (0.0s)
+catalan  n=12 K= 2 Z= 16  log den=    295.8  log|P(θ*)|=    -67.8  Phi=   +228.0  Phi/n^2=+1.583  (0.0s)
+catalan  n=12 K= 3 Z= 14  log den=    423.9  log|P(θ*)|=   -122.7  Phi=   +301.2  Phi/n^2=+2.092  (0.1s)
+catalan  n=12 K= 6 Z=  8  log den=    765.9  log|P(θ*)|=   -344.8  Phi=   +421.1  Phi/n^2=+2.924  (0.1s)
+catalan  n=12 K= 9 Z=  2  log den=   1069.5  log|P(θ*)|=   -640.2  Phi=   +429.3  Phi/n^2=+2.982  (0.2s)
+catalan  n=16 K= 1 Z= 24  log den=    211.9  log|P(θ*)|=    -35.9  Phi=   +176.1  Phi/n^2=+0.688  (0.0s)
+catalan  n=16 K= 2 Z= 22  log den=    388.9  log|P(θ*)|=    -85.4  Phi=   +303.5  Phi/n^2=+1.186  (0.1s)
+catalan  n=16 K= 4 Z= 18  log den=    742.5  log|P(θ*)|=   -226.3  Phi=   +516.2  Phi/n^2=+2.016  (0.1s)
+catalan  n=16 K= 8 Z= 10  log den=   1407.3  log|P(θ*)|=   -652.1  Phi=   +755.2  Phi/n^2=+2.950  (0.4s)
+catalan  n=16 K=12 Z=  2  log den=   1976.4  log|P(θ*)|=  -1222.5  Phi=   +753.9  Phi/n^2=+2.945  (0.8s)
+catalan  n=20 K= 1 Z= 30  log den=    263.3  log|P(θ*)|=    -43.7  Phi=   +219.7  Phi/n^2=+0.549  (0.0s)
+catalan  n=20 K= 2 Z= 28  log den=    515.3  log|P(θ*)|=   -102.4  Phi=   +412.9  Phi/n^2=+1.032  (0.1s)
+catalan  n=20 K= 5 Z= 22  log den=   1198.9  log|P(θ*)|=   -367.8  Phi=   +831.1  Phi/n^2=+2.078  (0.3s)
+catalan  n=20 K=10 Z= 12  log den=   2282.6  log|P(θ*)|=  -1066.4  Phi=  +1216.2  Phi/n^2=+3.040  (0.9s)
+catalan  n=20 K=15 Z=  2  log den=   3217.7  log|P(θ*)|=  -2013.0  Phi=  +1204.7  Phi/n^2=+3.012  (1.5s)
+# statut : OK, durée 5 s

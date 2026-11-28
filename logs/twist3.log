@@ -1,0 +1,15 @@
+# commande : python twist3.py 24,36
+# date : 2026-11-28 16:57:49
+tw3 N=24 Z=8 Zh=0 K=1: log|L1|/N=-5.16 log|L2|/N=-1.10  den/N=9.00  Phi/N=+7.819
+tw3 N=24 Z=4 Zh=4 K=1: log|L1|/N=-5.04 log|L2|/N=-1.26  den/N=9.57  Phi/N=+8.238
+tw3 N=24 Z=2 Zh=4 K=1: log|L1|/N=-5.20 log|L2|/N=-2.02  den/N=10.09  Phi/N=+8.000
+tw3 N=24 Z=0 Zh=8 K=1: log|L1|/N=-3.94 log|L2|/N=-1.13  den/N=9.95  Phi/N=+8.744
+tw3 N=24 Z=4 Zh=4 K=3: log|L1|/N=-5.04 log|L2|/N=-1.26  den/N=26.64  Phi/N^2=+0.9695
+tw3 N=24 Z=2 Zh=2 K=4: log|L1|/N=-5.16 log|L2|/N=-2.76  den/N=36.84  Phi/N^2=+1.1119
+tw3 N=36 Z=12 Zh=0 K=1: log|L1|/N=-5.53 log|L2|/N=-1.38  den/N=9.33  Phi/N=+7.892
+tw3 N=36 Z=6 Zh=6 K=1: log|L1|/N=-5.37 log|L2|/N=-1.54  den/N=9.98  Phi/N=+8.384
+tw3 N=36 Z=3 Zh=7 K=1: log|L1|/N=-5.53 log|L2|/N=-2.06  den/N=10.53  Phi/N=+8.414
+tw3 N=36 Z=0 Zh=12 K=1: log|L1|/N=-4.19 log|L2|/N=-1.40  den/N=10.40  Phi/N=+8.953
+tw3 N=36 Z=6 Zh=6 K=3: log|L1|/N=-5.37 log|L2|/N=-1.54  den/N=28.62  Phi/N^2=+0.6767
+tw3 N=36 Z=3 Zh=3 K=4: log|L1|/N=-5.75 log|L2|/N=-3.20  den/N=40.58  Phi/N^2=+0.7884
+# statut : OK, durée 2 s

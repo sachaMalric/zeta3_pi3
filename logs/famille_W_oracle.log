@@ -1,0 +1,8 @@
+# commande : python famille_W.py --oracle 24:6:2:2:1:1 32:8:2:2:1:1 24:4:6:6:2:1 32:6:6:6:2:1 32:4:10:10:3:1
+# date : 2026-11-28 16:57:25
+W N=24 Z=6 D=2 Mw=2 K=1 s=1 (dim 6): log|E0|/N=+4.13 den/N=1.67  Phi/N=+5.801
+W N=32 Z=8 D=2 Mw=2 K=1 s=1 (dim 8): log|E0|/N=+4.85 den/N=1.87  Phi/N=+6.713
+W N=24 Z=4 D=6 Mw=6 K=2 s=1 (dim 8): log|E0|/N=+6.24 den/N=3.39  Phi/N^2=+0.6730
+W N=32 Z=6 D=6 Mw=6 K=2 s=1 (dim 10): log|E0|/N=+8.37 den/N=3.87  Phi/N^2=+0.6509
+W N=32 Z=4 D=10 Mw=10 K=3 s=1 (dim 12): log|E0|/N=+8.26 den/N=5.39  Phi/N^2=+0.9715
+# statut : OK, durée 26 s
