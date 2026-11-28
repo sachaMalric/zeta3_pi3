@@ -33,6 +33,11 @@ Les parties 1 à 6 ci-dessous sont le **journal chronologique** de la matinée, 
 
 Lecture : « pire que K = 1 » signifie que Φ (non normalisé) est plus grand à K = 2 qu'à K = 1. Tous les logs sont dans `logs/` et se régénèrent par `python run_all.py`.
 
+## Révision après la relecture critique (28/11/2026, soir)
+- `note/note_obstruction.tex` réécrite autour des deux résultats de comptage (Th. 3.3, Prop. 4.1, Th. 5.2, Prop. 5.3), avec normalisation explicite du coefficient commun (facteur −3), N défini comme borne des indices, portée limitée aux moments monomiaux, preuve de surjectivité détaillée, borne Catalan démontrée, mesure de Fauzan–Prévost définie et formule μ(1/(t+a²)) démontrée, numérique en annexe avec son statut, références classiques ajoutées.
+- `certif.py` (nouveau) : encadrement rigoureux de ζ(3) (série d'Apéry alternée) et de π, évaluation de Horner en intervalles. `fauzan_paire.py` l'utilise : les marges du tableau A de la note sont certifiées.
+- Tableau « remarque → modification » : `note/reponse_rapport.md`.
+
 ## Étapes vers la note pour les professeurs (28/11/2026, 18 h 45)
 Plan suivi : Claude Doc « ζ(3)/π³ — étapes avant le document pour tes professeurs ». Résultat : **`note/note_obstruction.pdf`** (8 pages, LaTeX, en français) et **`note/lettre_professeurs.md`** (brouillon de lettre d'accompagnement).
 1. **Calibrage (`calibrage.py`).** Dans la classe 𝒞_N^s, ζ(3) seul permet K ≈ N (cohérent avec Apéry et Lai). **Catalan subit exactement la même borne K ≤ N/4 + O(1) que ζ(3)/π³.** Comme G est annoncé irrationnel par une autre méthode (OpenAI, déterminant mixte), l'obstruction n'est pas contredite, mais elle décrit une limite de la classe, pas une difficulté propre à ζ(3)/π³. La note le dit explicitement. La variante où la construction dépend de r = ζ(3)/π³ supposé donne les mêmes dimensions (266/266).

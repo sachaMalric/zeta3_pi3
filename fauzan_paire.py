@@ -13,13 +13,14 @@ Conditions, avec ρ_a^{(i)}(e) = Res_a(W_i)·a²·x_a^e, x_a = −a², S = (0, +
    (i)  Σ S ρ^{(1)} = 0      (pas de π³ dans W₁)
    (ii) Σ T ρ^{(2)} = 0      (pas de ζ(3) dans W₂)
    (iii) Σ T ρ^{(1)} = Σ S ρ^{(2)}   (coefficient commun)
-Théorème 9 de obstruction.md (= Théorème 13 de la note) : une solution « utile » (b non identiquement nul) exige au moins 2h nœuds : h ≤ (nombre de nœuds)/2.
+Théorème 9 de obstruction.md (= Théorème 5.2 de la note ; borne atteinte pour tout h : Proposition 5.3) : une solution « utile » (b non identiquement nul) exige au moins 2h nœuds : h ≤ (nombre de nœuds)/2.
 Chez Fauzan (ζ(3) seul) : h = nombre de nœuds-pôles.
 
 Construction testée : W_i = Z·V_i / Q, Z = Π_{a=1}^{Nz} (t + a²)^m (zéros de Fauzan), Q = Π_{pôles}(t + a²),
 pôles : entiers Nz+1..Nz+h et nœuds j − 3/4 pour j = Nz+1..Nz+h (2h nœuds, borne du Théorème 9 atteinte),
 V₁, V₂ de degré 2h−1 (V_i ↔ résidus de W_i) : le noyau est l'espace des résidus admissibles, de dimension 1 à 2h nœuds.
 Mesure (même normalisation que fq.py du thread « pistes ») : marge = (log dén(P) − log contenu(P) + log|P(ξ)|)/h².
+Tout est exact (rationnels) sauf l'évaluation finale en ξ, encadrée rigoureusement par arithmétique d'intervalles (certif.py).
 Contrôle : python fauzan_mixte.py zeta3 20 4 3  →  −1,42 (Fauzan pour ζ(3), identique à la référence −1,42).
 
 Usage : python fauzan_paire.py            (campagne complète citée dans la note)
@@ -29,6 +30,7 @@ import sys, math, time
 from flint import fmpq, fmpq_poly, fmpq_mat
 import mpmath as mp
 from fauzan_mixte import mom, cls, H, nullspace
+from certif import certified_log
 
 S = {0: 0, 1: 1, 3: -1}
 T = {0: 1, 1: 28, 3: 28}
@@ -86,9 +88,12 @@ def run(h, Nz, m, quarter=fmpq(3, 4)):
     xs = list(range(h + 1))
     vals = [fmpq_mat(h, h, [a1[i + j] - x * a2[i + j] for i in range(h) for j in range(h)]).det() for x in xs]
     P = lagrange(xs, vals)
-    # contrôle analytique : P(ρ) == det[vrai μ(t^{i+j}(W₁ − ρW₂))]
-    mp.mp.dps = 80 + 8 * h * h
-    rho = mp.zeta(3) / mp.pi ** 3
+    # Identité P(ρ) = det[μ(t^{i+j}(W₁ − ρW₂))] : elle est ALGÉBRIQUE, car les contraintes (i)-(iii) sont vérifiées
+    # exactement ci-dessus (assert), donc μ(t^e(W₁ − ρW₂)) = a_e − ρ a'_e + b_e(ζ(3) − ρπ³) = a_e − ρ a'_e.
+    # La marge est encadrée RIGOUREUSEMENT par arithmétique d'intervalles (certif.py).
+    return dict(h=h, deg=P.degree(), b=b_nonzero, kerdim=len(ker), **normalise_et_certifie(P, h, 'rho'))
+
+def normalise_et_certifie(P, h, which):
     cs = P.coeffs()
     D = 1
     for c in cs:
@@ -96,17 +101,36 @@ def run(h, Nz, m, quarter=fmpq(3, 4)):
     ints = [int(c.p) * (D // int(c.q)) for c in cs]; g = 0
     for x in ints:
         g = math.gcd(g, abs(x))
-    val = mp.fsum(mp.mpf(x // g) * rho ** i for i, x in enumerate(ints))     # P(ρ)·D/g
-    true = [mp.mpf(int(a1[e].p)) / int(a1[e].q) + mp.mpf(int(z1[e].p)) / int(z1[e].q) * mp.zeta(3)
-            - rho * (mp.mpf(int(a2[e].p)) / int(a2[e].q) + mp.mpf(int(p2[e].p)) / int(p2[e].q) * mp.pi ** 3) for e in range(2 * h - 1)]
-    Dv = mp.det(mp.matrix([[true[i + j] for j in range(h)] for i in range(h)]))
-    Pr = val * g / D
-    agree = abs(Pr - Dv) <= abs(Dv) * mp.mpf(10) ** (-20)
-    Wt = lambda t: (Z(t) * (V1(t) - fmpq(int(mp.floor(rho * 10 ** 12)), 10 ** 12) * V2(t))) / Q(t)
-    signs = {Wt(fmpq(k, 4)) > 0 for k in range(0, 400)}
-    lnorm = math.log(D) - math.log(g)
-    return dict(h=h, deg=P.degree(), b=b_nonzero, kerdim=len(ker), lnorm=lnorm, lv=float(mp.log(abs(Pr))),
-                marge=(lnorm + float(mp.log(abs(val))) - (lnorm) + 0) / h ** 2 + 0, agree=agree, posW=(len(signs) == 1), lval=float(mp.log(abs(val))))
+    ints = [x // g for x in ints]                    # polynôme primitif à coefficients entiers : P·D/g
+    lnorm = math.log(D) - math.log(g)                # log(dénominateur) − log(contenu)
+    dps = 60 + max(len(str(abs(x))) for x in ints) + 3 * h * h
+    lo, hi = certified_log(ints, which, dps)          # encadrement certifié de log|P(ξ)·D/g| = marge·h²
+    return dict(lnorm=lnorm, marge_lo=float(lo) / h ** 2, marge_hi=float(hi) / h ** 2,
+                lv=(float(lo) - lnorm) / h ** 2)
+
+def controle_zeta3(h, Nz, m):
+    """Fauzan pour ζ(3) : nœuds entiers, W = Z/Q, P(X) = det[a_{i+j} + X b_{i+j}] (polynôme exact), évalué en ζ(3)."""
+    zeros = [fmpq(j) for j in range(1, Nz + 1)]
+    poles = [fmpq(j) for j in range(Nz + 1, Nz + h + 1)]
+    Z = fmpq_poly([1])
+    for a in zeros:
+        Z *= fmpq_poly([a ** 2, 1]) ** m
+    Q = fmpq_poly([1])
+    for a in poles:
+        Q *= fmpq_poly([a ** 2, 1])
+    dQ = Q.derivative()
+    res = {a: Z(-a ** 2) / dQ(-a ** 2) for a in poles}
+    A = []; B = []
+    for e in range(2 * h - 1):
+        q, _ = divmod(Z * fmpq_poly([0] * e + [1]), Q)
+        c = sum((ci * mom(i) for i, ci in enumerate(q.coeffs())), fmpq(0)); b = fmpq(0)
+        for a in poles:
+            ca = res[a] * (-a ** 2) ** e
+            c += ca * (-a ** 2 * H(a) - 1 / (2 * a) - fmpq(1, 2)); b += ca * a ** 2
+        A.append(c); B.append(b)
+    xs = list(range(h + 1))
+    P = lagrange(xs, [fmpq_mat(h, h, [A[i + j] + x * B[i + j] for i in range(h) for j in range(h)]).det() for x in xs])
+    return dict(h=h, deg=P.degree(), **normalise_et_certifie(P, h, 'z3'))
 
 CAMPAGNE = [(4, 0, 1), (8, 0, 1), (10, 0, 1), (16, 0, 1), (20, 0, 1), (24, 0, 1), (10, 1, 1),
             (8, 2, 3), (10, 2, 3), (12, 2, 3), (15, 3, 3), (20, 4, 3), (10, 5, 3)]
@@ -115,9 +139,8 @@ def report(h, Nz, m):
     t0 = time.time()
     R = run(h, Nz, m)
     print(f"paire h={h:2d} Nz={Nz} m={m}  nœuds-pôles={2*h}  deg P={R['deg']}  b≠0 : {R['b']}  dim noyau={R['kerdim']}"
-          f"  (log dén − log contenu)/h²={R['lnorm']/h**2:+.3f}  log|P(ρ)|/h²={R['lv']/h**2:+.3f}"
-          f"  marge={R['lval']/h**2:+.3f}  P(ρ)=det analytique : {R['agree']}  W₁−ρW₂ de signe constant : {R['posW']}"
-          f"  ({time.time()-t0:.1f}s)", flush=True)
+          f"  (log dén − log contenu)/h²={R['lnorm']/h**2:+.3f}  log|P(ρ)|/h²={R['lv']:+.3f}"
+          f"  marge/h² ∈ [{R['marge_lo']:+.4f}, {R['marge_hi']:+.4f}] (certifié)  ({time.time()-t0:.1f}s)", flush=True)
 
 if __name__ == "__main__":
     if len(sys.argv) >= 4:
@@ -125,9 +148,8 @@ if __name__ == "__main__":
     else:                       # sans argument : la campagne citée dans la note
         for args in CAMPAGNE:
             report(*args)
-        from fauzan_mixte import measure
-        print("contrôle : Fauzan pour ζ(3) (nœuds entiers), même mesure")
+        print("contrôle : Fauzan pour ζ(3) (nœuds entiers), même normalisation (polynôme exact, contenu, évaluation certifiée en ζ(3))")
         for h, Nz, m in [(10, 2, 3), (20, 4, 3), (24, 4, 3)]:
-            R = measure('zeta3', h, Nz, m, [fmpq(6, 5), fmpq(7, 6), fmpq(11, 9)])
-            print(f"zeta3  h={h:2d} Nz={Nz} m={m}  (log dén − log contenu)/h²={(R['lden']-R['lcont'])/h**2:+.3f}"
-                  f"  log|Δ|/h²={R['lv']/h**2:+.3f}  marge={R['marge_c']:+.3f}", flush=True)
+            R = controle_zeta3(h, Nz, m)
+            print(f"zeta3  h={h:2d} Nz={Nz} m={m}  deg P={R['deg']}  (log dén − log contenu)/h²={R['lnorm']/h**2:+.3f}"
+                  f"  log|P(ζ(3))|/h²={R['lv']:+.3f}  marge/h² ∈ [{R['marge_lo']:+.4f}, {R['marge_hi']:+.4f}] (certifié)", flush=True)

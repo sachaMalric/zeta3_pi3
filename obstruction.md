@@ -120,16 +120,20 @@ Même classe 𝒞_N^s, même code, trois cibles :
 - ζ(3) seul : K ≈ N, le régime de Lai (K = N/2) est dans la classe. Cohérent avec les preuves connues.
 - **Catalan subit la même borne K ≤ N/4 + O(1)** (dimension exactement s(N+1) − 2s(M+1) ; caractérisation contrôlée avec forms.py). Comme G est désormais annoncé irrationnel (OpenAI, 24/09/2026) par une autre méthode, l'obstruction n'est **pas** contredite, mais elle décrit une limite de la classe à pondération mod 4, pas une difficulté propre à ζ(3)/π³. La note doit le dire.
 - La preuve de Catalan sort de 𝒞_N par quatre portes : intégrales doubles de type Beukers (poids |t|/√(1−t²)) au lieu de sommes sur ℤ ; parasite ζ(2) tué ligne par ligne par contact de Taylor entre deux noyaux ; déterminant mixte de taille 48N ; non-annulation arithmétique (Frobenius, N premier). Marge très mince : −2,29084 contre −2,290939875.
+- **Borne Catalan démontrée** (Prop. 4.1 de la note) par la même dualité que le Th. 3.3 : indépendance si M+1 ≤ min(n_e, n_o), espace nul si M+1 ≥ max(n_e, n_o).
 - Fauzan (ζ(5)) sort de 𝒞_N : mesure positive en t = y², une seule constante.
 - **Variante dépendant de r** (preuve par l'absurde où la construction dépend de r = ζ(3)/π³ supposé) : condition (B) remplacée par Σ_impairs ε[FP]_{p,2} − 3r Σ_pairs ε[FP]_{p,2} = 0. Même nombre de conditions ; vérifié exactement (266/266 conformes au Th. 7) ; démontré pour tout r hors d'un ensemble fini dépendant de (N, M) (semi-continuité du rang).
 
-## Théorème 9 (classe de Fauzan, nœuds en quarts ; = Théorème 13 de la note LaTeX) — `fauzan_paire.py`, `logs/fauzan_paire.log`
+## Théorème 9 (classe de Fauzan, nœuds en quarts ; = Théorème 5.2 et Proposition 5.3 de la note LaTeX) — `fauzan_paire.py`, `logs/fauzan_paire.log`
 Mesure positive de Fauzan–Prévost ν₃ : μ(1/(t+a²)) = a²ζ(3,a) − 1/(2a) − 1/2 ; ζ(3,1/4) = 28ζ(3) + π³, ζ(3,3/4) = 28ζ(3) − π³. Schéma affine en r : deux poids W₁, W₂ avec μ(t^e W₁) = a_e + b_e ζ(3), μ(t^e W₂) = a'_e + b_e π³ (e ≤ 2h−2) ; alors P(X) = det[a − X a'] vérifie P(ζ(3)/π³) = det[μ(t^{i+j}(W₁ − ρW₂))].
 **Énoncé (démontré).** Si b ≢ 0, W₂ a au moins 2h pôles : h ≤ (nombre de nœuds)/2. Chez Fauzan : h = nombre de pôles.
 *Preuve.* « Pas de ζ(3) dans W₂ » : Σ T_a ϱ_a x_a^e = 0 (T = 1 sur ℤ, 28 sur les quarts) pour e ≤ 2h−2 ; b_e = Σ S_a ϱ_a x_a^e (S = 0, ±1) ; b ≢ 0 ⇒ ϱ ≠ 0 ; mesure non nulle orthogonale aux polynômes de degré ≤ 2h−2 sur des points distincts ⇒ ≥ 2h points (Vandermonde). ∎ Borne atteinte (h entiers + h quarts : espace utile de dimension 1).
-**Test (une famille, au bord de la borne, sans optimisation)** : marge +6,25 h² (h = 16) et +6,26 h² (h = 24) sans zéros, +12,1 h² avec zéros triples ; contrôle Fauzan ζ(3) : −1,42 h² (h = 20). Ne prouve pas l'échec de toute la classe.
+**Test (une famille, au bord de la borne, sans optimisation)** : marge +6,25 h² (h = 16) et +6,26 h² (h = 24) sans zéros, +12,1 h² avec zéros triples ; contrôle Fauzan ζ(3) : −1,42 h² (h = 20). Ne prouve pas l'échec de toute la classe. **Attente pour tout h (démontrée, Prop. 5.3 de la note)** : h entiers + h quarts, ϱ⁽²⁾ = 1/(T_a π_a), ϱ⁽¹⁾ = −1/(28 π_a) sur ℤ, 0 sur les quarts, avec π_a = Π_{b≠a}(x_a − x_b) ; b ≢ 0 par Vandermonde. Marges désormais **encadrées rigoureusement** (`certif.py`, arithmétique d'intervalles).
 
-## Lemme 10 (réseau des quarts ; = Lemme 14 de la note LaTeX) — `o2_quarts.py`, `logs/o2_quarts.log`
+## Lemme 10 (réseau des quarts ; = Lemme 6.1 de la note LaTeX) — `o2_quarts.py`, `logs/o2_quarts.log`
 L_J = ppcm{4v+1 : v < J} = Π p^{k_p}, k_p = max{k : c(p^k)p^k ≤ 4J−3}, c = 1 si p^k ≡ 1 (mod 4), 3 sinon ; log L_J = (8/3)J + o(J) (démontré, vérifié exactement jusqu'à J = 4000). Tous les réseaux ℤ, ℤ+1/4, ℤ+3/4 ensemble : 4J + o(J), contre J pour ℤ. **Borne supérieure seulement** : une borne inférieure valable pour toute forme (pas de compensation à la Zudilin) n'est pas démontrée.
 
 La rédaction LaTeX de l'ensemble est dans `note/note_obstruction.tex` (PDF compilé : `note/note_obstruction.pdf`).
+
+## Révision après la relecture critique (28/11/2026, soir)
+Note réorganisée autour des résultats de comptage (titre : « Deux obstructions de comptage… »). Numérotation actuelle : réduction = Lemme 2.1 ; théorème principal = Th. 3.3 ; Catalan = Prop. 4.1 ; mesure = Lemme 5.1 (moments et μ(1/(t+a²)) démontrés via la formule de Hermite) ; Fauzan = Th. 5.2 ; atteinte = Prop. 5.3 ; quarts = Lemme 6.1. Détail remarque par remarque : `note/reponse_rapport.md`.

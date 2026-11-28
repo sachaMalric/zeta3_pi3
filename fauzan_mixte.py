@@ -12,7 +12,7 @@ la partie transcendante de μ(t^e W) vaut π³ · Σ_a λ_a a² Res_a(W) x_a^e, 
   λ_a = r (a entier),  28r+1 (a ≡ 1/4),  28r−1 (a ≡ 3/4)        (tous > 0 car ζ(3,a) > 0).
 Les entrées de Hankel μ(t^{i+j} W), 0 ≤ i,j < h, sont donc TOUTES rationnelles ssi
   Σ_a λ_a a² Res_a(W) x_a^e = 0   pour e = 0, …, 2h−2          (2h−1 conditions linéaires sur les résidus).
-Théorème 9 de obstruction.md = Théorème 13 de la note (Vandermonde) : si W a des pôles simples en n_A nœuds et au moins un résidu non nul, alors n_A ≥ 2h.
+Théorème 9 de obstruction.md = Théorème 5.2 de la note (Vandermonde) : si W a des pôles simples en n_A nœuds et au moins un résidu non nul, alors n_A ≥ 2h.
 Chez Fauzan (ζ(k) seul, nœuds entiers) il n'y a aucune condition : h = nombre de pôles.
 
 Construction testée : W = Z(t) · V(t) / Q(t),

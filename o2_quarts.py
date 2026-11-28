@@ -1,7 +1,7 @@
 """
 Étape 3 (O2) : le « réseau des quarts » coûte en dénominateurs. Partie DÉMONTRÉE + contrôle numérique.
 
-Lemme 10 de obstruction.md (= Lemme 14 de la note). Soit L_J = ppcm{4v+1 : 0 <= v < J} (dénominateurs des sommes Σ_{v<J} (v+1/4)^-s = 4^s Σ (4v+1)^-s).
+Lemme 10 de obstruction.md (= Lemme 6.1 de la note). Soit L_J = ppcm{4v+1 : 0 <= v < J} (dénominateurs des sommes Σ_{v<J} (v+1/4)^-s = 4^s Σ (4v+1)^-s).
  (a) L_J = Π_{p impair} p^{k_p}, où k_p est le plus grand k tel que c(p^k)·p^k <= 4J−3, avec c(q) = 1 si q ≡ 1 (mod 4), 3 sinon.
  (b) log L_J = (8/3)·J + o(J)   (théorème des nombres premiers dans les progressions arithmétiques).
  (c) Le ppcm de tous les nœuds de ℤ ∪ (ℤ+1/4) ∪ (ℤ+3/4) jusqu'à J, numérateurs 4a, vaut le ppcm des entiers impairs <= 4J
