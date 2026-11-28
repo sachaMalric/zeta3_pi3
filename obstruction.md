@@ -80,7 +80,7 @@ Cela fait 2s conditions par polynôme P, soit 2s(M+1) au total, sur s(N+1) incon
 **Énoncé.** Soit m₋ = min(2n₀, 2n₂, n_o) et m₊ = max(2n₀, 2n₂, n_o). Alors
 - si M + 1 ≤ m₋ : les 2s(M+1) conditions sont **linéairement indépendantes**, donc dim(admissible ∩ décroissante) = s(N+1) − 2s(M+1) ;
 - si M + 1 ≥ m₊ : admissible ∩ décroissante = {0}.
-Comme m₋ et m₊ valent N/2 + O(1), une F non nulle exige **M ≤ N/2 + O(1), donc K ≤ N/4 + O(1), quel que soit l'ordre s des pôles.** Pour ζ(3) seul (poids 1), le même décompte donne (s−1)(M+1) conditions : le rapport des coûts est 2s/(s−1) ≥ 2, et vaut 4 pour s = 2.
+Comme m₋ et m₊ valent N/2 + O(1), une F non nulle exige **M ≤ N/2 + O(1), donc K ≤ N/4 + O(1), quel que soit l'ordre s des pôles.** Pour ζ(3) seul (poids 1), le même décompte donne **au plus** (s−1)(M+1) conditions (elles ne sont pas toujours indépendantes : `calibrage.py` trouve K_max ≈ N pour s = 2 et 3). Le rapport des coûts est donc au moins 2s/(s−1) ≥ 2, et vaut 4 pour s = 2. [Précision du 28/11, 18 h 40]
 
 *Preuve (dualité).* Le rang du système est la dimension de l'image de l'application linéaire Ψ qui envoie une famille de polynômes de degré ≤ M — un polynôme P_dec pour la décroissance, P_k^e et P_k^o (k ≠ 3) et P_3^o — sur le vecteur des coefficients de c_{p,r}. Regroupons par classe c = p mod 4 (ε_p = +1 pour c ∈ {0,1}, −1 pour c ∈ {2,3}). Le coefficient de c_{p,r} est
   Σ_{j=1}^{r} Q_{c,j}^{(r−j)}(−p)/(r−j)!,
@@ -95,7 +95,7 @@ avec Q_{c,1} = P_dec ± P_2^{e/o} (signe ε), Q_{c,2} = ±P_3^o pour c impair et
 ## Théorème 8 (moments symétriques : pas d'échappatoire) — observation exacte, preuve partielle
 Les familles D et W utilisent F symétrique (F(−N−t) = σF(t)) et seulement les moments pairs P = (t + N/2)^{2j}, j ≤ L, d'où une matrice de Hankel de taille K = L/2 + 1, avec F = O(t^{−2L−2}). Le Théorème 7 (qui exige *tous* les P de degré ≤ M) ne s'applique pas tel quel.
 
-**Observation (vérifiée exactement dans 30 cas : s ∈ {2,3,4}, N ∈ {16, 22, 24, 26, 32}, σ = ±1).** Notons L_full le plus grand L pour lequel il existe une F admissible et décroissante ayant au moins un pôle impair. Dans tous les cas, **L_full ≤ n_o − 2**, donc K ≤ n_o/2 ≈ N/4 + 1. Au-delà, seules survivent des F **lacunaires** (pôles sur 2ℤ uniquement, c'est-à-dire la famille D), dans un espace de dimension ≤ N/3 qui décroît d'une unité par cran de L. Pour s = 3 ou 4 et σ convenable, cette queue lacunaire va jusqu'à L ≈ 3N/4.
+**Observation (vérifiée exactement dans 30 cas : s ∈ {2,3,4}, N ∈ {16, 22, 24, 26, 32}, σ = ±1 ; étendue le 28/11 à N ∈ {14, 18, 20, 28, 30, 34, 36, 40} par `th8_etendu.py`, voir `logs/th8_etendu.log`).** Notons L_full le plus grand L pour lequel il existe une F admissible et décroissante ayant au moins un pôle impair. Dans tous les cas, **L_full ≤ n_o − 2**, donc K ≤ n_o/2 ≈ N/4 + 1. Au-delà, seules survivent des F **lacunaires** (pôles sur 2ℤ uniquement, c'est-à-dire la famille D), dans un espace de dimension ≤ N/3 qui décroît d'une unité par cran de L. Pour s = 3 ou 4 et σ convenable, cette queue lacunaire va jusqu'à L ≈ 3N/4.
 
 *Esquisse de preuve pour la partie impaire.* Sous la symétrie, la fonctionnelle impaire de niveau j est soit identiquement nulle, soit double, selon le signe (−1)^{N/2−1+j}σ. Quand le niveau 1 est « actif », la dualité ci-dessus, avec des polynômes pairs en u = t + N/2 (donc des polynômes en x = u² de degré ≤ L), demande une interpolation d'Hermite en n_o/2 valeurs de x : elle est possible dès que L + 1 ≥ n_o (à une unité près quand N ≡ 2 mod 4, à cause du point central). Les données impaires sont alors forcées à 0. Le cas où seul le niveau 2 est actif n'est pas démontré, mais il est couvert par la vérification exacte.
 
@@ -107,3 +107,29 @@ Les familles D et W utilisent F symétrique (F(−N−t) = σF(t)) et seulement 
 - **Non démontré :** que cela implique Φ > 0, c'est-à-dire l'échec de toute preuve. Le lien « budget → petitesse » repose sur l'analyse de point col ou de mesure d'équilibre. Il est vérifié numériquement (parties 1 à 6) mais pas prouvé. Le théorème n'exclut pas non plus des classes plus générales : **deux fonctionnelles indépendantes** qui partagent le coefficient de ζ(3) (la Proposition 6 ne traite que F₂ = twist(F₁)), poids périodiques de période > 4, sommes en plusieurs variables.
 - **Bibliographie vérifiée le 28/11/2026.** Lai (arXiv:2610.06838) écrit explicitement que l'irrationalité de ζ(3)/π³ « remains open » et ne discute aucune obstruction. Leibtag et al. (arXiv:2610.27799, survol) ne mentionnent ni π³ ni les sommes tordues par χ₋₄. Zudilin (arXiv:1804.09922) traite les β pairs par sommes sur les demi-entiers et signale des pertes de dénominateurs (d_{2n} au lieu de d_n) proches de notre phénomène, sans énoncé d'obstruction. La seule « preuve » trouvée de ζ(3)/π³ ∉ ℚ est celle de Carella (arXiv:1906.10618, math.GM, non arbitrée, sans méthode exposée dans le résumé) : elle n'est pas considérée comme établie. **Nous n'avons trouvé aucun énoncé d'obstruction du type des Théorèmes 4, 7 et 8.** Ce n'est pas une preuve de nouveauté : une recherche plus complète (MathSciNet, zbMATH, spécialistes) reste nécessaire avant publication.
 - **Conséquence pratique :** une preuve de ζ(3)/π³ ∉ ℚ par déterminants de Hankel doit sortir de ces classes. Ce résultat élimine proprement toute une famille d'approches. C'est publiable comme note d'obstruction, sous réserve de vérifier qu'il n'est pas déjà connu.
+
+## Calibrage (étape 1 du plan, 28/11/2026, 18 h 40) — `calibrage.py`, `logs/calibrage.log`
+Même classe 𝒞_N^s, même code, trois cibles :
+
+| taille max. K (s = 2 et s = 3) | N = 12 | N = 17 | N = 24 |
+|---|---|---|---|
+| ζ(3) seul (Σ (FP)′(m), cadre Apéry/Ball/Lai) | 13 | 18 | 25 |
+| ζ(3)/π³ | 4 | 5 | 7 |
+| Catalan G (Im E_F(P) ∈ ℚ + ℚG) | 3 | 4 | 6 |
+
+- ζ(3) seul : K ≈ N, le régime de Lai (K = N/2) est dans la classe. Cohérent avec les preuves connues.
+- **Catalan subit la même borne K ≤ N/4 + O(1)** (dimension exactement s(N+1) − 2s(M+1) ; caractérisation contrôlée avec forms.py). Comme G est désormais annoncé irrationnel (OpenAI, 24/09/2026) par une autre méthode, l'obstruction n'est **pas** contredite, mais elle décrit une limite de la classe à pondération mod 4, pas une difficulté propre à ζ(3)/π³. La note doit le dire.
+- La preuve de Catalan sort de 𝒞_N par quatre portes : intégrales doubles de type Beukers (poids |t|/√(1−t²)) au lieu de sommes sur ℤ ; parasite ζ(2) tué ligne par ligne par contact de Taylor entre deux noyaux ; déterminant mixte de taille 48N ; non-annulation arithmétique (Frobenius, N premier). Marge très mince : −2,29084 contre −2,290939875.
+- Fauzan (ζ(5)) sort de 𝒞_N : mesure positive en t = y², une seule constante.
+- **Variante dépendant de r** (preuve par l'absurde où la construction dépend de r = ζ(3)/π³ supposé) : condition (B) remplacée par Σ_impairs ε[FP]_{p,2} − 3r Σ_pairs ε[FP]_{p,2} = 0. Même nombre de conditions ; vérifié exactement (266/266 conformes au Th. 7) ; démontré pour tout r hors d'un ensemble fini dépendant de (N, M) (semi-continuité du rang).
+
+## Théorème 9 (classe de Fauzan, nœuds en quarts ; = Théorème 13 de la note LaTeX) — `fauzan_paire.py`, `logs/fauzan_paire.log`
+Mesure positive de Fauzan–Prévost ν₃ : μ(1/(t+a²)) = a²ζ(3,a) − 1/(2a) − 1/2 ; ζ(3,1/4) = 28ζ(3) + π³, ζ(3,3/4) = 28ζ(3) − π³. Schéma affine en r : deux poids W₁, W₂ avec μ(t^e W₁) = a_e + b_e ζ(3), μ(t^e W₂) = a'_e + b_e π³ (e ≤ 2h−2) ; alors P(X) = det[a − X a'] vérifie P(ζ(3)/π³) = det[μ(t^{i+j}(W₁ − ρW₂))].
+**Énoncé (démontré).** Si b ≢ 0, W₂ a au moins 2h pôles : h ≤ (nombre de nœuds)/2. Chez Fauzan : h = nombre de pôles.
+*Preuve.* « Pas de ζ(3) dans W₂ » : Σ T_a ϱ_a x_a^e = 0 (T = 1 sur ℤ, 28 sur les quarts) pour e ≤ 2h−2 ; b_e = Σ S_a ϱ_a x_a^e (S = 0, ±1) ; b ≢ 0 ⇒ ϱ ≠ 0 ; mesure non nulle orthogonale aux polynômes de degré ≤ 2h−2 sur des points distincts ⇒ ≥ 2h points (Vandermonde). ∎ Borne atteinte (h entiers + h quarts : espace utile de dimension 1).
+**Test (une famille, au bord de la borne, sans optimisation)** : marge +6,25 h² (h = 16) et +6,26 h² (h = 24) sans zéros, +12,1 h² avec zéros triples ; contrôle Fauzan ζ(3) : −1,42 h² (h = 20). Ne prouve pas l'échec de toute la classe.
+
+## Lemme 10 (réseau des quarts ; = Lemme 14 de la note LaTeX) — `o2_quarts.py`, `logs/o2_quarts.log`
+L_J = ppcm{4v+1 : v < J} = Π p^{k_p}, k_p = max{k : c(p^k)p^k ≤ 4J−3}, c = 1 si p^k ≡ 1 (mod 4), 3 sinon ; log L_J = (8/3)J + o(J) (démontré, vérifié exactement jusqu'à J = 4000). Tous les réseaux ℤ, ℤ+1/4, ℤ+3/4 ensemble : 4J + o(J), contre J pour ℤ. **Borne supérieure seulement** : une borne inférieure valable pour toute forme (pas de compensation à la Zudilin) n'est pas démontrée.
+
+La rédaction LaTeX de l'ensemble est dans `note/note_obstruction.tex` (PDF compilé : `note/note_obstruction.pdf`).

@@ -2,3 +2,6 @@ __pycache__/
 *.pyc
 *.bundle
 _originaux_28-11-matin/
+note/*.aux
+note/*.log
+note/*.out

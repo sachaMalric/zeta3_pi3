@@ -1,0 +1,67 @@
+# commande : python calibrage.py
+# date : 2026-11-28 17:29:46
+dim(admissible ∩ décroissante) ; M_max = plus grand M avec dim > 0 ; K_max = M_max//2 + 1 (Hankel de taille K <=> M = 2K-2)
+comparaison avec la borne naïve s(N+1) - c(M+1), c = nombre de conditions par polynôme
+
+s=2 N=12 zeta3    c=1: M_max= 24  K_max= 13  K_max/N=1.083  dim = s(N+1)-c(M+1) partout : True
+s=2 N=12 z3pi3    c=4: M_max=  6  K_max=  4  K_max/N=0.333  dim = s(N+1)-c(M+1) partout : False
+s=2 N=12 catalan  c=4: M_max=  5  K_max=  3  K_max/N=0.250  dim = s(N+1)-c(M+1) partout : True
+
+s=2 N=17 zeta3    c=1: M_max= 34  K_max= 18  K_max/N=1.059  dim = s(N+1)-c(M+1) partout : True
+s=2 N=17 z3pi3    c=4: M_max=  8  K_max=  5  K_max/N=0.294  dim = s(N+1)-c(M+1) partout : False
+s=2 N=17 catalan  c=4: M_max=  7  K_max=  4  K_max/N=0.235  dim = s(N+1)-c(M+1) partout : True
+
+s=2 N=24 zeta3    c=1: M_max= 48  K_max= 25  K_max/N=1.042  dim = s(N+1)-c(M+1) partout : True
+s=2 N=24 z3pi3    c=4: M_max= 12  K_max=  7  K_max/N=0.292  dim = s(N+1)-c(M+1) partout : False
+s=2 N=24 catalan  c=4: M_max= 11  K_max=  6  K_max/N=0.250  dim = s(N+1)-c(M+1) partout : True
+
+s=3 N=12 zeta3    c=2: M_max= 24  K_max= 13  K_max/N=1.083  dim = s(N+1)-c(M+1) partout : False
+s=3 N=12 z3pi3    c=6: M_max=  6  K_max=  4  K_max/N=0.333  dim = s(N+1)-c(M+1) partout : False
+s=3 N=12 catalan  c=6: M_max=  5  K_max=  3  K_max/N=0.250  dim = s(N+1)-c(M+1) partout : True
+
+s=3 N=17 zeta3    c=2: M_max= 34  K_max= 18  K_max/N=1.059  dim = s(N+1)-c(M+1) partout : False
+s=3 N=17 z3pi3    c=6: M_max=  8  K_max=  5  K_max/N=0.294  dim = s(N+1)-c(M+1) partout : False
+s=3 N=17 catalan  c=6: M_max=  7  K_max=  4  K_max/N=0.235  dim = s(N+1)-c(M+1) partout : True
+
+s=3 N=24 zeta3    c=2: M_max= 48  K_max= 25  K_max/N=1.042  dim = s(N+1)-c(M+1) partout : False
+s=3 N=24 z3pi3    c=6: M_max= 12  K_max=  7  K_max/N=0.292  dim = s(N+1)-c(M+1) partout : False
+s=3 N=24 catalan  c=6: M_max= 11  K_max=  6  K_max/N=0.250  dim = s(N+1)-c(M+1) partout : True
+
+(b) Catalan : pour F aléatoire du noyau, Im E_F(P) ∈ Q + Q·G (contrôle par forms.py)
+  N=12 s=2 M=3: dim noyau=10  formes propres : True
+  N=13 s=3 M=2: dim noyau=24  formes propres : True
+  N=17 s=2 M=5: dim noyau=12  formes propres : True
+
+(c) z3pi3 dépendant de r : dims pour M = 0, 1, ... (comparées à la prédiction du Th. 7 pour r = 0)
+  s=2 N=12 r=0    : [22, 18, 14, 10, 6, 2, 1, 0]
+  s=2 N=12 r=1    : [22, 18, 14, 10, 6, 2, 0]
+  s=2 N=12 r=1/7  : [22, 18, 14, 10, 6, 2, 0]
+  s=2 N=12 r=-5/3 : [22, 18, 14, 10, 6, 2, 0]
+  s=2 N=12 r=22/3 : [22, 18, 14, 10, 6, 2, 0]
+  s=2 N=17 r=0    : [32, 28, 24, 20, 16, 12, 8, 4, 1, 0]
+  s=2 N=17 r=1    : [32, 28, 24, 20, 16, 12, 8, 4, 0]
+  s=2 N=17 r=1/7  : [32, 28, 24, 20, 16, 12, 8, 4, 0]
+  s=2 N=17 r=-5/3 : [32, 28, 24, 20, 16, 12, 8, 4, 0]
+  s=2 N=17 r=22/3 : [32, 28, 24, 20, 16, 12, 8, 4, 0]
+  s=2 N=24 r=0    : [46, 42, 38, 34, 30, 26, 22, 18, 14, 10, 6, 2, 1, 0]
+  s=2 N=24 r=1    : [46, 42, 38, 34, 30, 26, 22, 18, 14, 10, 6, 2, 0]
+  s=2 N=24 r=1/7  : [46, 42, 38, 34, 30, 26, 22, 18, 14, 10, 6, 2, 0]
+  s=2 N=24 r=-5/3 : [46, 42, 38, 34, 30, 26, 22, 18, 14, 10, 6, 2, 0]
+  s=2 N=24 r=22/3 : [46, 42, 38, 34, 30, 26, 22, 18, 14, 10, 6, 2, 0]
+  s=3 N=12 r=0    : [33, 27, 21, 15, 9, 3, 1, 0]
+  s=3 N=12 r=1    : [33, 27, 21, 15, 9, 3, 0]
+  s=3 N=12 r=1/7  : [33, 27, 21, 15, 9, 3, 0]
+  s=3 N=12 r=-5/3 : [33, 27, 21, 15, 9, 3, 0]
+  s=3 N=12 r=22/3 : [33, 27, 21, 15, 9, 3, 0]
+  s=3 N=17 r=0    : [48, 42, 36, 30, 24, 18, 12, 6, 1, 0]
+  s=3 N=17 r=1    : [48, 42, 36, 30, 24, 18, 12, 6, 0]
+  s=3 N=17 r=1/7  : [48, 42, 36, 30, 24, 18, 12, 6, 0]
+  s=3 N=17 r=-5/3 : [48, 42, 36, 30, 24, 18, 12, 6, 0]
+  s=3 N=17 r=22/3 : [48, 42, 36, 30, 24, 18, 12, 6, 0]
+  s=3 N=24 r=0    : [69, 63, 57, 51, 45, 39, 33, 27, 21, 15, 9, 3, 1, 0]
+  s=3 N=24 r=1    : [69, 63, 57, 51, 45, 39, 33, 27, 21, 15, 9, 3, 0]
+  s=3 N=24 r=1/7  : [69, 63, 57, 51, 45, 39, 33, 27, 21, 15, 9, 3, 0]
+  s=3 N=24 r=-5/3 : [69, 63, 57, 51, 45, 39, 33, 27, 21, 15, 9, 3, 0]
+  s=3 N=24 r=22/3 : [69, 63, 57, 51, 45, 39, 33, 27, 21, 15, 9, 3, 0]
+  => 266/266 valeurs conformes à la prédiction du Théorème 7
+# statut : OK, durée 42 s

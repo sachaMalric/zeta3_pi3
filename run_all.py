@@ -13,6 +13,7 @@ import subprocess, sys, os, time, shlex
 from concurrent.futures import ThreadPoolExecutor
 
 PY = sys.executable
+NEEDS_FLINT = {"fauzan_paire.py", "fauzan_mixte.py"}
 NEEDS_FPYLLL = {"famille_Q2.py", "famille_W.py", "twist2.py", "famille_Q_lll.py"}
 
 # (nom du log, commande)
@@ -51,7 +52,19 @@ COMMANDS = [
     ("obstruction_general", "obstruction_general.py"),
     ("padique_B", "padique_B.py 8,16,24,32,40"),
     ("delta_check", "delta_check.py"),
+    ("calibrage", "calibrage.py"),
+    ("th8_etendu", "th8_etendu.py"),
+    ("o2_quarts", "o2_quarts.py"),
+    ("fauzan_paire", "fauzan_paire.py"),
+    ("fauzan_mixte_controle", "fauzan_mixte.py zeta3 20 4 3"),
 ]
+
+def have_flint():
+    try:
+        import flint  # noqa
+        return True
+    except Exception:
+        return False
 
 def have_fpylll():
     try:
@@ -65,6 +78,8 @@ def run(name, cmd, timeout):
     path = os.path.join("logs", name + ".log")
     if script in NEEDS_FPYLLL and not HAVE_FPYLLL:
         return name, "SAUTÉE (fpylll absent)", 0.0
+    if script in NEEDS_FLINT and not HAVE_FLINT:
+        return name, "SAUTÉE (python-flint absent)", 0.0
     t0 = time.time()
     with open(path, "w", encoding="utf-8") as f:
         f.write(f"# commande : python {cmd}\n# date : {time.strftime('%Y-%m-%d %H:%M:%S')}\n")
@@ -94,6 +109,7 @@ if __name__ == "__main__":
             print(f"{n:22s} python {c}")
         sys.exit(0)
     HAVE_FPYLLL = have_fpylll()
+    HAVE_FLINT = have_flint()
     with ThreadPoolExecutor(max_workers=jobs) as ex:
         for name, status, dt in ex.map(lambda nc: run(nc[0], nc[1], timeout), todo):
             print(f"{name:22s} {status:28s} {dt:7.0f} s", flush=True)

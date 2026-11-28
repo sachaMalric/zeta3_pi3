@@ -1,0 +1,52 @@
+# commande : python th8_etendu.py
+# date : 2026-11-28 17:38:01
+s=2 N=14 sigma=+1 n_o= 7: L_full= 4 (borne n_o-2= 5) OK  L_max=4
+s=2 N=14 sigma=-1 n_o= 7: L_full= 5 (borne n_o-2= 5) OK  L_max=6
+s=2 N=18 sigma=+1 n_o= 9: L_full= 6 (borne n_o-2= 7) OK  L_max=6
+s=2 N=18 sigma=-1 n_o= 9: L_full= 7 (borne n_o-2= 7) OK  L_max=8
+s=2 N=20 sigma=+1 n_o=10: L_full= 8 (borne n_o-2= 8) OK  L_max=10
+s=2 N=20 sigma=-1 n_o=10: L_full= 6 (borne n_o-2= 8) OK  L_max=6
+s=2 N=28 sigma=+1 n_o=14: L_full=12 (borne n_o-2=12) OK  L_max=14
+s=2 N=28 sigma=-1 n_o=14: L_full= 9 (borne n_o-2=12) OK  L_max=9
+s=2 N=30 sigma=+1 n_o=15: L_full=10 (borne n_o-2=13) OK  L_max=10
+s=2 N=30 sigma=-1 n_o=15: L_full=13 (borne n_o-2=13) OK  L_max=14
+s=2 N=34 sigma=+1 n_o=17: L_full=12 (borne n_o-2=15) OK  L_max=12
+s=2 N=34 sigma=-1 n_o=17: L_full=15 (borne n_o-2=15) OK  L_max=16
+s=2 N=36 sigma=+1 n_o=18: L_full=16 (borne n_o-2=16) OK  L_max=18
+s=2 N=36 sigma=-1 n_o=18: L_full=12 (borne n_o-2=16) OK  L_max=12
+s=2 N=40 sigma=+1 n_o=20: L_full=18 (borne n_o-2=18) OK  L_max=20
+s=2 N=40 sigma=-1 n_o=20: L_full=14 (borne n_o-2=18) OK  L_max=14
+s=3 N=14 sigma=+1 n_o= 7: L_full= 5 (borne n_o-2= 5) OK  L_max=5
+s=3 N=14 sigma=-1 n_o= 7: L_full= 5 (borne n_o-2= 5) OK  L_max=10
+s=3 N=18 sigma=+1 n_o= 9: L_full= 6 (borne n_o-2= 7) OK  L_max=6
+s=3 N=18 sigma=-1 n_o= 9: L_full= 7 (borne n_o-2= 7) OK  L_max=13
+s=3 N=20 sigma=+1 n_o=10: L_full= 8 (borne n_o-2= 8) OK  L_max=15
+s=3 N=20 sigma=-1 n_o=10: L_full= 7 (borne n_o-2= 8) OK  L_max=7
+s=3 N=28 sigma=+1 n_o=14: L_full=12 (borne n_o-2=12) OK  L_max=21
+s=3 N=28 sigma=-1 n_o=14: L_full=10 (borne n_o-2=12) OK  L_max=10
+s=3 N=30 sigma=+1 n_o=15: L_full=11 (borne n_o-2=13) OK  L_max=11
+s=3 N=30 sigma=-1 n_o=15: L_full=13 (borne n_o-2=13) OK  L_max=22
+s=3 N=34 sigma=+1 n_o=17: L_full=13 (borne n_o-2=15) OK  L_max=13
+s=3 N=34 sigma=-1 n_o=17: L_full=15 (borne n_o-2=15) OK  L_max=25
+s=3 N=36 sigma=+1 n_o=18: L_full=16 (borne n_o-2=16) OK  L_max=27
+s=3 N=36 sigma=-1 n_o=18: L_full=14 (borne n_o-2=16) OK  L_max=14
+s=3 N=40 sigma=+1 n_o=20: L_full=18 (borne n_o-2=18) OK  L_max=30
+s=3 N=40 sigma=-1 n_o=20: L_full=15 (borne n_o-2=18) OK  L_max=15
+s=4 N=14 sigma=+1 n_o= 7: L_full= 5 (borne n_o-2= 5) OK  L_max=5
+s=4 N=14 sigma=-1 n_o= 7: L_full= 5 (borne n_o-2= 5) OK  L_max=10
+s=4 N=18 sigma=+1 n_o= 9: L_full= 7 (borne n_o-2= 7) OK  L_max=7
+s=4 N=18 sigma=-1 n_o= 9: L_full= 7 (borne n_o-2= 7) OK  L_max=13
+s=4 N=20 sigma=+1 n_o=10: L_full= 8 (borne n_o-2= 8) OK  L_max=15
+s=4 N=20 sigma=-1 n_o=10: L_full= 8 (borne n_o-2= 8) OK  L_max=8
+s=4 N=28 sigma=+1 n_o=14: L_full=12 (borne n_o-2=12) OK  L_max=21
+s=4 N=28 sigma=-1 n_o=14: L_full=11 (borne n_o-2=12) OK  L_max=11
+s=4 N=30 sigma=+1 n_o=15: L_full=12 (borne n_o-2=13) OK  L_max=12
+s=4 N=30 sigma=-1 n_o=15: L_full=13 (borne n_o-2=13) OK  L_max=22
+s=4 N=34 sigma=+1 n_o=17: L_full=14 (borne n_o-2=15) OK  L_max=14
+s=4 N=34 sigma=-1 n_o=17: L_full=15 (borne n_o-2=15) OK  L_max=25
+s=4 N=36 sigma=+1 n_o=18: L_full=16 (borne n_o-2=16) OK  L_max=27
+s=4 N=36 sigma=-1 n_o=18: L_full=15 (borne n_o-2=16) OK  L_max=15
+s=4 N=40 sigma=+1 n_o=20: L_full=18 (borne n_o-2=18) OK  L_max=30
+s=4 N=40 sigma=-1 n_o=20: L_full=16 (borne n_o-2=18) OK  L_max=16
+=> 48/48 cas conformes à L_full <= n_o - 2
+# statut : OK, durée 450 s

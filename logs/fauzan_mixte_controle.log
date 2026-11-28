@@ -1,0 +1,4 @@
+# commande : python fauzan_mixte.py zeta3 20 4 3
+# date : 2026-11-28 17:44:38
+zeta3  h=20 Nz= 4 m=3 r=6/5  pôles= 20  (log dén − log contenu)/h²=-0.117  log|Δ_vrai|/h²=-1.299  marge=-1.416  W de signe constant sur [0,∞) : True  (0.6s)
+# statut : OK, durée 1 s

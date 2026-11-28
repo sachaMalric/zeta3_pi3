@@ -33,6 +33,14 @@ Les parties 1 à 6 ci-dessous sont le **journal chronologique** de la matinée, 
 
 Lecture : « pire que K = 1 » signifie que Φ (non normalisé) est plus grand à K = 2 qu'à K = 1. Tous les logs sont dans `logs/` et se régénèrent par `python run_all.py`.
 
+## Étapes vers la note pour les professeurs (28/11/2026, 18 h 45)
+Plan suivi : Claude Doc « ζ(3)/π³ — étapes avant le document pour tes professeurs ». Résultat : **`note/note_obstruction.pdf`** (8 pages, LaTeX, en français) et **`note/lettre_professeurs.md`** (brouillon de lettre d'accompagnement).
+1. **Calibrage (`calibrage.py`).** Dans la classe 𝒞_N^s, ζ(3) seul permet K ≈ N (cohérent avec Apéry et Lai). **Catalan subit exactement la même borne K ≤ N/4 + O(1) que ζ(3)/π³.** Comme G est annoncé irrationnel par une autre méthode (OpenAI, déterminant mixte), l'obstruction n'est pas contredite, mais elle décrit une limite de la classe, pas une difficulté propre à ζ(3)/π³. La note le dit explicitement. La variante où la construction dépend de r = ζ(3)/π³ supposé donne les mêmes dimensions (266/266).
+2. **Théorème 8** : vérification étendue à 48 cas supplémentaires (`th8_etendu.py`) ; toujours énoncé comme observation (le cas « niveau 2 seul » n'est pas démontré).
+3. **Classe de Fauzan (`fauzan_paire.py`, `fauzan_mixte.py`).** Nouveau théorème démontré : avec nœuds entiers et en quarts, le schéma à coefficient commun impose h ≤ (nombre de nœuds)/2, contre h = nombre de pôles chez Fauzan. Test d'une famille au bord de la borne : marge +6,3 h² (contrôle ζ(3) : −1,42 h²).
+4. **Réseau des quarts (`o2_quarts.py`).** Lemme démontré : log ppcm{4v+1 : v < J} = (8/3)J + o(J). C'est une borne supérieure ; la borne inférieure pour toute forme reste ouverte.
+5. **Déterminant mixte** : non testé, décrit comme piste ouverte. **Bibliographie** : revérifiée par recherche web ; zbMATH et MathSciNet n'étaient pas accessibles.
+
 ## Corrections du 28/11 au soir (liste complète)
 1. **Normalisations.** Les anciens chiffres Φ/n² divisaient par le paramètre n de chaque famille, alors que N vaut n, 2n, 4n ou 24n selon la famille. Exemples : « famille L, +131 par n² » vaut +0,23 par N² ; « famille D, +1,4 par n² » vaut environ +0,35 par N². Le tableau ci-dessus remplace toutes les comparaisons.
 2. **Hankel pour la famille B.** L'ancien tableau de la Partie 2 juxtaposait Φ/n (K = 1) et Φ/n² (K grand), ce qui suggérait une amélioration (13,6 → 4,7). En réalité Φ croît avec K : Hankel aggrave les choses.

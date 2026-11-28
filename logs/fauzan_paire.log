@@ -1,0 +1,20 @@
+# commande : python fauzan_paire.py
+# date : 2026-11-28 17:44:48
+paire h= 4 Nz=0 m=1  nœuds-pôles=8  deg P=4  b≠0 : True  dim noyau=1  (log dén − log contenu)/h²=+6.193  log|P(ρ)|/h²=-1.368  marge=+4.825  P(ρ)=det analytique : True  W₁−ρW₂ de signe constant : True  (0.0s)
+paire h= 8 Nz=0 m=1  nœuds-pôles=16  deg P=8  b≠0 : True  dim noyau=1  (log dén − log contenu)/h²=+6.353  log|P(ρ)|/h²=-0.053  marge=+6.300  P(ρ)=det analytique : True  W₁−ρW₂ de signe constant : True  (0.1s)
+paire h=10 Nz=0 m=1  nœuds-pôles=20  deg P=10  b≠0 : True  dim noyau=1  (log dén − log contenu)/h²=+5.493  log|P(ρ)|/h²=+0.368  marge=+5.861  P(ρ)=det analytique : True  W₁−ρW₂ de signe constant : True  (0.2s)
+paire h=16 Nz=0 m=1  nœuds-pôles=32  deg P=16  b≠0 : True  dim noyau=1  (log dén − log contenu)/h²=+4.987  log|P(ρ)|/h²=+1.263  marge=+6.249  P(ρ)=det analytique : True  W₁−ρW₂ de signe constant : True  (0.8s)
+paire h=20 Nz=0 m=1  nœuds-pôles=40  deg P=20  b≠0 : True  dim noyau=1  (log dén − log contenu)/h²=+4.871  log|P(ρ)|/h²=+1.691  marge=+6.562  P(ρ)=det analytique : True  W₁−ρW₂ de signe constant : True  (1.6s)
+paire h=24 Nz=0 m=1  nœuds-pôles=48  deg P=24  b≠0 : True  dim noyau=1  (log dén − log contenu)/h²=+4.215  log|P(ρ)|/h²=+2.044  marge=+6.258  P(ρ)=det analytique : True  W₁−ρW₂ de signe constant : True  (4.1s)
+paire h=10 Nz=1 m=1  nœuds-pôles=20  deg P=10  b≠0 : True  dim noyau=1  (log dén − log contenu)/h²=+5.760  log|P(ρ)|/h²=+0.529  marge=+6.289  P(ρ)=det analytique : True  W₁−ρW₂ de signe constant : True  (0.2s)
+paire h= 8 Nz=2 m=3  nœuds-pôles=16  deg P=8  b≠0 : True  dim noyau=1  (log dén − log contenu)/h²=+9.748  log|P(ρ)|/h²=+1.468  marge=+11.216  P(ρ)=det analytique : True  W₁−ρW₂ de signe constant : True  (0.1s)
+paire h=10 Nz=2 m=3  nœuds-pôles=20  deg P=10  b≠0 : True  dim noyau=1  (log dén − log contenu)/h²=+9.459  log|P(ρ)|/h²=+1.652  marge=+11.110  P(ρ)=det analytique : True  W₁−ρW₂ de signe constant : False  (0.1s)
+paire h=12 Nz=2 m=3  nœuds-pôles=24  deg P=12  b≠0 : True  dim noyau=1  (log dén − log contenu)/h²=+9.476  log|P(ρ)|/h²=+1.944  marge=+11.421  P(ρ)=det analytique : True  W₁−ρW₂ de signe constant : False  (0.2s)
+paire h=15 Nz=3 m=3  nœuds-pôles=30  deg P=15  b≠0 : True  dim noyau=1  (log dén − log contenu)/h²=+8.558  log|P(ρ)|/h²=+3.016  marge=+11.573  P(ρ)=det analytique : True  W₁−ρW₂ de signe constant : True  (0.5s)
+paire h=20 Nz=4 m=3  nœuds-pôles=40  deg P=20  b≠0 : True  dim noyau=1  (log dén − log contenu)/h²=+8.214  log|P(ρ)|/h²=+3.928  marge=+12.142  P(ρ)=det analytique : True  W₁−ρW₂ de signe constant : True  (1.8s)
+paire h=10 Nz=5 m=3  nœuds-pôles=20  deg P=10  b≠0 : True  dim noyau=1  (log dén − log contenu)/h²=+10.070  log|P(ρ)|/h²=+5.175  marge=+15.244  P(ρ)=det analytique : True  W₁−ρW₂ de signe constant : True  (0.1s)
+contrôle : Fauzan pour ζ(3) (nœuds entiers), même mesure
+zeta3  h=10 Nz=2 m=3  (log dén − log contenu)/h²=+0.448  log|Δ|/h²=-1.850  marge=-1.402
+zeta3  h=20 Nz=4 m=3  (log dén − log contenu)/h²=-0.117  log|Δ|/h²=-1.299  marge=-1.416
+zeta3  h=24 Nz=4 m=3  (log dén − log contenu)/h²=+0.144  log|Δ|/h²=-1.511  marge=-1.367
+# statut : OK, durée 12 s
