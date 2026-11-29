@@ -1,0 +1,9 @@
+K_max (Hankel, M = 2K-2) et K_max (mixte, M = K-1), rangs exacts
+s=2 N= 8 | zeta3: Hankel   9  mixte   9 | z3pi3: Hankel   3  mixte   3 | catalan: Hankel   2  mixte   3
+s=2 N=12 | zeta3: Hankel  13  mixte  13 | z3pi3: Hankel   4  mixte   5 | catalan: Hankel   3  mixte   5
+s=2 N=16 | zeta3: Hankel  17  mixte  17 | z3pi3: Hankel   5  mixte   6 | catalan: Hankel   4  mixte   6
+s=2 N=20 | zeta3: Hankel  21  mixte  21 | z3pi3: Hankel   6  mixte   8 | catalan: Hankel   5  mixte   8
+s=3 N= 8 | zeta3: Hankel   9  mixte   9 | z3pi3: Hankel   3  mixte   3 | catalan: Hankel   2  mixte   3
+s=3 N=12 | zeta3: Hankel  13  mixte  13 | z3pi3: Hankel   4  mixte   5 | catalan: Hankel   3  mixte   5
+s=3 N=16 | zeta3: Hankel  17  mixte  17 | z3pi3: Hankel   5  mixte   7 | catalan: Hankel   4  mixte   7
+s=3 N=20 | zeta3: Hankel  21  mixte  21 | z3pi3: Hankel   6  mixte   9 | catalan: Hankel   5  mixte   9

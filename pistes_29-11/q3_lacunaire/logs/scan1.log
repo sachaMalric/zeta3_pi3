@@ -1,0 +1,30 @@
+tordu  s=2 r=2 n= 11 N= 22 L=  5: log(D/g)/N=+3.593  log|E_brut|/N=-0.814  Phi/N=+2.779
+tordu  s=2 r=2 n= 21 N= 42 L= 10: log(D/g)/N=+3.811  log|E_brut|/N=-0.720  Phi/N=+3.092
+tordu  s=2 r=2 n= 31 N= 62 L= 15: log(D/g)/N=+3.905  log|E_brut|/N=-0.693  Phi/N=+3.212
+tordu  s=2 r=2 n= 41 N= 82 L= 20: log(D/g)/N=+3.763  log|E_brut|/N=-0.652  Phi/N=+3.112
+tordu  s=2 r=2 n= 61 N=122 L= 30: log(D/g)/N=+3.922  log|E_brut|/N=-0.630  Phi/N=+3.292
+tordu  s=3 r=2 n= 11 N= 22 L=  8: log(D/g)/N=+4.268  log|E_brut|/N=-1.001  Phi/N=+3.267
+tordu  s=3 r=2 n= 21 N= 42 L= 15: log(D/g)/N=+4.674  log|E_brut|/N=-1.059  Phi/N=+3.615
+tordu  s=3 r=2 n= 31 N= 62 L= 23: log(D/g)/N=+4.807  log|E_brut|/N=-0.864  Phi/N=+3.943
+tordu  s=3 r=2 n= 41 N= 82 L= 30: log(D/g)/N=+4.756  log|E_brut|/N=-0.917  Phi/N=+3.840
+tordu  s=3 r=2 n= 61 N=122 L= 45: log(D/g)/N=+4.774  log|E_brut|/N=-0.863  Phi/N=+3.911
+tordu  s=3 r=3 n= 11 N= 22 L=  5: log(D/g)/N=+4.984  log|E_brut|/N=-1.230  Phi/N=+3.754
+tordu  s=3 r=3 n= 21 N= 42 L= 10: log(D/g)/N=+5.296  log|E_brut|/N=-1.013  Phi/N=+4.283
+tordu  s=3 r=3 n= 31 N= 62 L= 15: log(D/g)/N=+5.222  log|E_brut|/N=-0.917  Phi/N=+4.305
+tordu  s=3 r=3 n= 41 N= 82 L= 20: log(D/g)/N=+5.219  log|E_brut|/N=-0.871  Phi/N=+4.348
+tordu  s=3 r=3 n= 61 N=122 L= 30: log(D/g)/N=+5.391  log|E_brut|/N=-0.819  Phi/N=+4.572
+zeta3  s=2 r=2 N= 10 L= 10: log(D/g)/N=+2.101  log|E_brut|/N=-3.834  Phi/N=-1.733
+zeta3  s=2 r=2 N= 20 L= 20: log(D/g)/N=+2.434  log|E_brut|/N=-3.729  Phi/N=-1.296
+zeta3  s=2 r=2 N= 30 L= 30: log(D/g)/N=+2.531  log|E_brut|/N=-3.681  Phi/N=-1.150
+zeta3  s=2 r=2 N= 40 L= 40: log(D/g)/N=+2.614  log|E_brut|/N=-3.653  Phi/N=-1.039
+zeta3  s=2 r=2 N= 60 L= 60: log(D/g)/N=+2.759  log|E_brut|/N=-3.620  Phi/N=-0.862
+zeta3 s=3 r=2 n=10: parasites [4]
+zeta3 s=3 r=2 n=20: parasites [4]
+zeta3 s=3 r=2 n=30: parasites [4]
+zeta3 s=3 r=2 n=40: parasites [4]
+zeta3 s=3 r=2 n=60: parasites [4]
+zeta3 s=3 r=3 n=10: parasites [4]
+zeta3 s=3 r=3 n=20: parasites [4]
+zeta3 s=3 r=3 n=30: parasites [4]
+zeta3 s=3 r=3 n=40: parasites [4]
+zeta3 s=3 r=3 n=60: parasites [4]

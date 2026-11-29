@@ -1,0 +1,14 @@
+nZ = nQ = m nœuds de chaque sorte ; E = nombre de moments contraints
+ m |  Hankel : plus grand h avec un couple b≠0 (E=2h-1) |  mixte : plus grand h avec dim(image b) >= h (E=h)
+ 1 | Hankel h_max =  1 (borne Th. 5.2 : 1) | mixte h_max =  1
+ 2 | Hankel h_max =  2 (borne Th. 5.2 : 2) | mixte h_max =  2
+ 3 | Hankel h_max =  3 (borne Th. 5.2 : 3) | mixte h_max =  3
+ 4 | Hankel h_max =  4 (borne Th. 5.2 : 4) | mixte h_max =  4
+ 5 | Hankel h_max =  5 (borne Th. 5.2 : 5) | mixte h_max =  5
+ 6 | Hankel h_max =  6 (borne Th. 5.2 : 6) | mixte h_max =  6
+ 7 | Hankel h_max =  7 (borne Th. 5.2 : 7) | mixte h_max =  7
+ 8 | Hankel h_max =  8 (borne Th. 5.2 : 8) | mixte h_max =  8
+ 9 | Hankel h_max =  9 (borne Th. 5.2 : 9) | mixte h_max =  9
+10 | Hankel h_max = 10 (borne Th. 5.2 : 10) | mixte h_max = 10
+11 | Hankel h_max = 11 (borne Th. 5.2 : 11) | mixte h_max = 11
+12 | Hankel h_max = 12 (borne Th. 5.2 : 12) | mixte h_max = 12

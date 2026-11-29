@@ -1,0 +1,36 @@
+s=0   K=16 N=2 r=3 h=14: (log D - log g)/h^2 = +1.137   [reste non factorisé : D False, g False]
+      p<=K                  log D/h^2 =   1.108   log g/h^2 =   0.000   net =  +1.108
+      p=1(4),K<p<=4K        log D/h^2 =   0.029   log g/h^2 =   0.000   net =  +0.029
+      p=3(4),K<p<=4K/3      log D/h^2 =   0.000   log g/h^2 =   0.000   net =  +0.000
+      p=3(4),4K/3<p<=4K     log D/h^2 =   0.000   log g/h^2 =   0.000   net =  +0.000
+      autres                log D/h^2 =   0.000   log g/h^2 =   0.000   net =  +0.000
+s=3/4 K=16 N=2 r=3 h=14: (log D - log g)/h^2 = +4.320   [reste non factorisé : D False, g False]
+      p<=K                  log D/h^2 =   2.245   log g/h^2 =   0.000   net =  +2.245
+      p=1(4),K<p<=4K        log D/h^2 =   2.000   log g/h^2 =   0.000   net =  +2.000
+      p=3(4),K<p<=4K/3      log D/h^2 =   0.075   log g/h^2 =   0.000   net =  +0.075
+      p=3(4),4K/3<p<=4K     log D/h^2 =   0.000   log g/h^2 =   0.000   net =  +0.000
+      autres                log D/h^2 =   0.000   log g/h^2 =   0.000   net =  +0.000
+s=0   K=24 N=4 r=4 h=20: (log D - log g)/h^2 = -0.117   [reste non factorisé : D False, g False]
+      p<=K                  log D/h^2 =   0.742   log g/h^2 =   0.910   net =  -0.168
+      p=1(4),K<p<=4K        log D/h^2 =   0.034   log g/h^2 =   0.000   net =  +0.034
+      p=3(4),K<p<=4K/3      log D/h^2 =   0.017   log g/h^2 =   0.000   net =  +0.017
+      p=3(4),4K/3<p<=4K     log D/h^2 =   0.000   log g/h^2 =   0.000   net =  +0.000
+      autres                log D/h^2 =   0.000   log g/h^2 =   0.000   net =  +0.000
+s=3/4 K=24 N=4 r=4 h=20: (log D - log g)/h^2 = +3.915   [reste non factorisé : D False, g False]
+      p<=K                  log D/h^2 =   2.082   log g/h^2 =   0.192   net =  +1.890
+      p=1(4),K<p<=4K        log D/h^2 =   1.999   log g/h^2 =   0.000   net =  +1.999
+      p=3(4),K<p<=4K/3      log D/h^2 =   0.026   log g/h^2 =   0.000   net =  +0.026
+      p=3(4),4K/3<p<=4K     log D/h^2 =   0.000   log g/h^2 =   0.000   net =  +0.000
+      autres                log D/h^2 =   0.000   log g/h^2 =   0.000   net =  +0.000
+s=0   K=28 N=4 r=4 h=24: (log D - log g)/h^2 = +0.144   [reste non factorisé : D False, g False]
+      p<=K                  log D/h^2 =   0.781   log g/h^2 =   0.719   net =  +0.062
+      p=1(4),K<p<=4K        log D/h^2 =   0.047   log g/h^2 =   0.000   net =  +0.047
+      p=3(4),K<p<=4K/3      log D/h^2 =   0.036   log g/h^2 =   0.000   net =  +0.036
+      p=3(4),4K/3<p<=4K     log D/h^2 =   0.000   log g/h^2 =   0.000   net =  +0.000
+      autres                log D/h^2 =   0.000   log g/h^2 =   0.000   net =  +0.000
+s=3/4 K=28 N=4 r=4 h=24: (log D - log g)/h^2 = +3.931   [reste non factorisé : D False, g False]
+      p<=K                  log D/h^2 =   1.750   log g/h^2 =   0.118   net =  +1.632
+      p=1(4),K<p<=4K        log D/h^2 =   2.162   log g/h^2 =   0.000   net =  +2.162
+      p=3(4),K<p<=4K/3      log D/h^2 =   0.137   log g/h^2 =   0.000   net =  +0.137
+      p=3(4),4K/3<p<=4K     log D/h^2 =   0.000   log g/h^2 =   0.000   net =  +0.000
+      autres                log D/h^2 =   0.000   log g/h^2 =   0.000   net =  +0.000

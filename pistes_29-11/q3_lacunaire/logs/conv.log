@@ -1,0 +1,5 @@
+n=31 N=62 L=15: Phi/N=+3.2118  log(D/g)/N=+3.9049  log|E_raw|/N=-0.6931  (0s)
+n=61 N=122 L=30: Phi/N=+3.2917  log(D/g)/N=+3.9219  log|E_raw|/N=-0.6302  (0s)
+n=91 N=182 L=45: Phi/N=+3.3358  log(D/g)/N=+3.9390  log|E_raw|/N=-0.6032  (0s)
+n=121 N=242 L=60: Phi/N=+3.4002  log(D/g)/N=+3.9896  log|E_raw|/N=-0.5894  (0s)
+n=181 N=362 L=90: Phi/N=+3.3361  log(D/g)/N=+3.9117  log|E_raw|/N=-0.5755  (0s)

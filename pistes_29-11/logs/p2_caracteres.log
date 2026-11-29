@@ -1,0 +1,52 @@
+(1) identité zeta(3,x) - zeta(3,1-x) = pi^3 cos(pi x)/sin(pi x)^3
+   x=1/4: écart = -4.9784e-60
+   x=1/3: écart = 0.0
+   x=1/6: écart = -3.9827e-59
+   x=1/5: écart = -3.9827e-59
+   x=2/7: écart = -9.9568e-60
+   x=1/12: écart = 4.7793e-58
+   x=5/12: écart = -2.4892e-60
+   x=3/8: écart = -2.4892e-60
+(2) moyenne galoisienne y(a/f) = (1/phi(2f)) sum_c chi_{-4}(c) g(c a/f), c dans (Z/2f)^*
+   f= 2: composantes rationnelles non nulles -> aucune
+   f= 3: composantes rationnelles non nulles -> aucune
+   f= 4: composantes rationnelles non nulles -> 1:2, 3:-(2)
+   f= 5: composantes rationnelles non nulles -> aucune
+   f= 6: composantes rationnelles non nulles -> aucune
+   f= 7: composantes rationnelles non nulles -> aucune
+   f= 8: composantes rationnelles non nulles -> 1:8, 2:2, 3:-(8), 5:8, 6:-(2), 7:-(8)
+   f= 9: composantes rationnelles non nulles -> aucune
+   f=10: composantes rationnelles non nulles -> aucune
+   f=11: composantes rationnelles non nulles -> aucune
+   f=12: composantes rationnelles non nulles -> 1:28, 3:2, 5:28, 7:-(28), 9:-(2), 11:-(28)
+   f=13: composantes rationnelles non nulles -> aucune
+   f=14: composantes rationnelles non nulles -> aucune
+   f=15: composantes rationnelles non nulles -> aucune
+   f=16: composantes rationnelles non nulles -> 1:32, 2:8, 3:-(32), 4:2, 5:32, 6:-(8), 7:-(32), 9:32, 10:8, 11:-(32), 12:-(2), 13:32, 14:-(8), 15:-(32)
+   f=17: composantes rationnelles non nulles -> aucune
+   f=18: composantes rationnelles non nulles -> aucune
+   f=19: composantes rationnelles non nulles -> aucune
+   f=20: composantes rationnelles non nulles -> 1:62, 3:-(62), 5:2, 7:-(62), 9:62, 11:-(62), 13:62, 15:-(2), 17:62, 19:-(62)
+   f=21: composantes rationnelles non nulles -> aucune
+   f=22: composantes rationnelles non nulles -> aucune
+   f=23: composantes rationnelles non nulles -> aucune
+   f=24: composantes rationnelles non nulles -> 1:112, 2:28, 3:8, 5:112, 6:2, 7:-(112), 9:-(8), 10:28, 11:-(112), 13:112, 14:-(28), 15:8, 17:112, 18:-(2), 19:-(112), 21:-(8), 22:-(28), 23:-(112)
+   désaccords avec « non nul ssi 4 | f' » : 0
+(3) PSLQ : relation 1 = sum c_a g(a/f), 1 <= a < f/2, pgcd(a,f)=1 ?
+   f= 3 (1 nœuds) : relation None
+   f= 5 (2 nœuds) : relation None
+   f= 6 (1 nœuds) : relation None
+   f= 7 (3 nœuds) : relation None
+   f= 9 (3 nœuds) : relation None
+   f=10 (2 nœuds) : relation None
+   f=15 (4 nœuds) : relation None
+   f= 4 (1 nœuds) : relation [-2, 1]
+   f= 8 (2 nœuds) : relation [-16, 1, -1]
+   f=12 (2 nœuds) : relation [-56, 1, 1]
+(4) coût naturel d'une classe j + 1/f' (4 | f') : log ppcm{f' v + 1 : v < J}/J
+   f'= 4: formule c(f')=2.6667 ; mesuré J=20000 : 2.6620
+   f'= 8: formule c(f')=3.3524 ; mesuré J=20000 : 3.3523
+   f'=12: formule c(f')=4.3013 ; mesuré J=20000 : 4.2977
+   f'=16: formule c(f')=4.0436 ; mesuré J=20000 : 4.0357
+   f'=20: formule c(f')=4.6665 ; mesuré J=20000 : 4.6614
+   f'=24: formule c(f')=4.9969 ; mesuré J=20000 : 5.0029
