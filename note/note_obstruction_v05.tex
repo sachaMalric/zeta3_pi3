@@ -1,0 +1,437 @@
+\documentclass[11pt,a4paper]{amsart}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[french]{babel}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage[margin=2.6cm]{geometry}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+
+\numberwithin{equation}{section}
+\usepackage{etoolbox}
+% Espacement plus large autour des énoncés et des preuves
+\makeatletter
+\def\thm@space@setup{\thm@preskip=1.6\baselineskip plus 0.3\baselineskip \thm@postskip=1.2\baselineskip plus 0.2\baselineskip}
+\makeatother
+\BeforeBeginEnvironment{proof}{\vspace{0.3\baselineskip}}
+\AfterEndEnvironment{proof}{\vspace{0.6\baselineskip}}
+\newtheorem{theoreme}{Théorème}[section]
+\newtheorem{lemme}[theoreme]{Lemme}
+\newtheorem{proposition}[theoreme]{Proposition}
+\newtheorem{corollaire}[theoreme]{Corollaire}
+\newtheorem{theoremeL}{Théorème}
+\renewcommand{\thetheoremeL}{\Alph{theoremeL}}
+\newtheorem{resultatL}[theoremeL]{Résultat}
+\theoremstyle{definition}
+\newtheorem{definition}[theoreme]{Définition}
+\newtheorem{observation}[theoreme]{Observation}
+\newtheorem{question}{Question}
+\theoremstyle{remark}
+\newtheorem{remarque}[theoreme]{Remarque}
+
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\CN}{\mathcal{C}_N}
+\newcommand{\Li}{\operatorname{Li}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\PP}{\operatorname{PP}}
+\newcommand{\encadre}[1]{\par\medskip\noindent\fcolorbox{blue!50!black}{blue!3}{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{#1}}\par\medskip}
+
+\title[Deux obstructions de comptage pour $\zeta(3)/\pi^3$]{Deux obstructions de comptage pour les approximations simultanées de $\zeta(3)$ et $\pi^3$ à coefficient commun}
+\author{Sacha}
+
+\begin{document}
+\maketitle
+
+\section*{En trois phrases}
+\textbf{La question.} Les déterminants de Hankel ont donné en 2026 l'irrationalité de $\zeta(5)$ (Fauzan) et l'indépendance linéaire de $1,\zeta(3),\zeta(4)$ (Lai) ; pourquoi la même méthode ne s'adapte-t-elle pas à $\zeta(3)/\pi^3$, dont l'irrationalité est ouverte ?
+
+\textbf{Le résultat.} Nous démontrons qu'exiger des approximations de $\zeta(3)$ et de $\pi^3$ à coefficient commun, via le trilogarithme au point $i$, divise le budget de paramètres : un déterminant de taille au plus $N/4+O(1)$ au lieu d'environ $N$, et au moins $2h$ nœuds au lieu de $h$ dans la classe de Fauzan.
+
+\textbf{La portée.} La constante de Catalan, annoncée irrationnelle en 2026 par une autre méthode, subit exactement la même borne : l'obstruction mesure une limite de la méthode, pas une difficulté propre à $\zeta(3)/\pi^3$, et elle indique où chercher autrement.
+
+\encadre{%
+\begin{theoremeL}[énoncé principal]\label{thmA}
+Soient $s\ge2$, $N\ge1$ et $\CN^s$ l'espace des fractions $F(t)=\sum_{p=0}^{N}\sum_{r=1}^{s}c_{p,r}(t+p)^{-r}$, $c_{p,r}\in\Q$. Supposons que $F\neq0$, que $F=O(t^{-M-2})$ et que, pour tout moment $P=t^e$ avec $e\le M$, la somme
+\[
+E_F(P)=\sum_{m\ge1}i^m\bigl(\Pi[FP]\bigr)'(m)
+\]
+ne fasse intervenir aucun $\Li_k(i)$, $k\neq3$, et un coefficient réel devant $\Li_3(i)$, de sorte qu'elle fournisse deux formes en $\{1,\zeta(3)\}$ et $\{1,\pi^3\}$ à coefficient commun. Alors $M\le N/2+O(1)$. En particulier, un déterminant de Hankel de taille $K$ bâti sur ces moments vérifie
+\[
+K\le \frac N4+O(1)\qquad\text{quel que soit } s,
+\]
+alors que, dans la même classe, $\zeta(3)$ seul autorise $K$ jusqu'à $N+O(1)$.
+\end{theoremeL}
+La forme précise (rang exact du système, seuils $m_\pm$) est le théorème~\ref{thm:general}.}
+
+\subsection*{Résultats secondaires}
+\begin{enumerate}
+\item \textbf{Catalan (proposition~\ref{prop:catalan}, \S\ref{sec:catalan}).} Dans la même classe, la constante de Catalan subit la même borne $K\le N/4+O(1)$. C'est le test central de la note : il montre ce que la méthode ne peut pas voir.
+\item \textbf{Classe de Fauzan (théorème~\ref{thm:fauzan}, proposition~\ref{prop:atteinte}).} Avec la mesure positive de Fauzan--Prévost et des nœuds entiers ou en quarts, un déterminant de taille $h$ à coefficient commun exige au moins $2h$ pôles ; la borne est atteinte pour tout $h$.
+\item \textbf{Réseau des quarts (lemme~\ref{lem:quarts}).} Les dénominateurs naturels sur $\Z+\tfrac14$ croissent comme $e^{(8/3)J}$ au lieu de $e^{J}$.
+\end{enumerate}
+
+\subsection*{Ce que la note ne démontre pas}
+Elle ne démontre ni l'irrationalité de $\zeta(3)/\pi^3$, ni l'échec de toute construction par déterminants. Ses théorèmes bornent un \emph{nombre de paramètres} dans deux classes précises ; le passage \og peu de paramètres $\Rightarrow$ formes insuffisamment petites \fg{} n'est pas démontré. Pour les moments symétriques, la borne n'est qu'observée (observation~\ref{obs:sym}). Le lemme~\ref{lem:quarts} est une borne supérieure. Les mesures numériques (annexe~\ref{sec:num}) portent sur des familles en nombre fini ; certaines marges y sont certifiées par arithmétique d'intervalles, ce qui prouve l'échec de ces constructions particulières et de rien d'autre.
+
+\section{Contexte et état de l'art}
+
+\subsection{Le problème}
+Apéry a démontré en 1979 l'irrationalité de $\zeta(3)$ \cite{Apery}, et $\pi^3$ est transcendant. On ne sait pas si leur quotient est rationnel. Lai rappelle en octobre 2026 que \og the irrationality of $\zeta(3)/\pi^3$ remains open \fg{} \cite{Lai} ; il note que l'irrationalité de $\zeta(3)/\pi^2$ découle de l'indépendance linéaire de $1,\zeta(2),\zeta(3)$ \cite{Tang} et déduit de son propre théorème celle de $\zeta(3)/\pi^4$. Le lien entre les deux constantes passe par le trilogarithme au point $i$ :
+\begin{equation}\label{eq:li3}
+\Li_3(i)=\sum_{m\ge1}\frac{i^m}{m^3}=-\frac{3}{32}\,\zeta(3)+\frac{i\,\pi^3}{32}.
+\end{equation}
+
+\subsection{Méthodes de référence}
+Les constructions de formes linéaires en valeurs de zêta remontent à Apéry, Beukers et Ball--Rivoal \cite{Apery,Beukers,BallRivoal}. Zudilin a formulé un critère d'irrationalité par déterminants de Hankel issus d'une représentation de moments positive \cite{ZudilinDet}. En 2026, Fauzan a obtenu par cette voie l'irrationalité de $\zeta(5)$ \cite{Fauzan,Romik,Persiflage}, Lai l'indépendance linéaire de $1,\zeta(3),\zeta(4)$ \cite{Lai}, et Fischler, Lai, Sprang et Zudilin une proportion de valeurs $\zeta(s)$ impaires irrationnelles \cite{FLSZ}. Pour la constante de Catalan $G$, une preuve d'irrationalité annoncée par OpenAI \cite{OpenAI}, accompagnée d'une formalisation Lean, utilise un déterminant mixte qui n'est pas de Hankel (une tentative antérieure \cite{Sun} a été jugée incomplète \cite{Wachs}). Ces travaux de 2026 sont des prépublications récentes. Les approximations simultanées de deux constantes ont été étudiées par Dauguet et Zudilin pour $\zeta(2)$ et $\zeta(3)$ \cite{DauguetZudilin}.
+
+\subsection{Plan}
+La section~\ref{sec:cadre} fixe le cadre, la section~\ref{sec:principal} démontre le théorème~\ref{thmA}, la section~\ref{sec:catalan} le confronte à Catalan, la section~\ref{sec:fauzan} traite la classe de Fauzan et le réseau des quarts, et la section~\ref{sec:questions} pose les questions ouvertes. Les annexes regroupent les vérifications numériques et la reproductibilité.
+
+\section{Cadre}\label{sec:cadre}
+
+\subsection{Réduction}
+\begin{lemme}\label{lem:reduction}
+Soient $q_n,p_n,p'_n\in\Z$ tels que $L_n=q_n\zeta(3)-p_n\to0$ et $M_n=q_n\pi^3-p'_n\to0$, et $\Delta_n=p_np'_{n+1}-p_{n+1}p'_n\neq0$ pour une infinité de $n$. Alors $\zeta(3)/\pi^3\notin\Q$.
+\end{lemme}
+\begin{proof}
+Si $\zeta(3)=(a/b)\pi^3$, alors $bL_n-aM_n=ap'_n-bp_n$ est un entier qui tend vers $0$, donc nul pour $n$ grand. Alors $(p_n,p'_n)$ et $(p_{n+1},p'_{n+1})$ sont tous deux proportionnels à $(b,a)\neq(0,0)$, d'où $\Delta_n=0$.
+\end{proof}
+Le lemme est un critère : la note ne construit aucune suite qui le satisfait. Avec des coefficients rationnels de dénominateur commun $D_n$, on mesure une construction par $\Phi=\log D_n+\log\max(|L_n|,|M_n|)$ ; il faut $\Phi\to-\infty$.
+
+\subsection{Coefficient commun et normalisation}\label{subsec:coef}
+Si une forme complexe contient $C\cdot\Li_3(i)$ avec $C$ \emph{réel}, alors par \eqref{eq:li3}
+\[
+\operatorname{Re}\bigl(C\Li_3(i)\bigr)=-3\,\frac{C}{32}\,\zeta(3),\qquad \operatorname{Im}\bigl(C\Li_3(i)\bigr)=\frac{C}{32}\,\pi^3 .
+\]
+Les coefficients de $\zeta(3)$ et de $\pi^3$ sont donc dans le rapport $-3$. Dans toute la suite, \og coefficient commun \fg{} signifie : si $E=\alpha+i\beta+C\Li_3(i)$ avec $\alpha,\beta\in\Q$ et $q=C/32\in\Q$, alors
+\[
+-\tfrac13\operatorname{Re}E=-\tfrac{\alpha}{3}+q\,\zeta(3),\qquad \operatorname{Im}E=\beta+q\,\pi^3
+\]
+ont le même coefficient $q$. Sous l'hypothèse $\zeta(3)=r\pi^3$, la combinaison $\operatorname{Re}E+3r\operatorname{Im}E=\alpha+3r\beta$ est rationnelle : c'est la \og fonctionnelle d'hypothèse \fg, affine en $r$.
+
+\subsection{La classe \texorpdfstring{$\CN^s$}{CN}}
+Pour $s\ge2$ et $N\ge1$, $\CN^s$ est l'espace des fractions
+\[
+F(t)=\sum_{p=0}^{N}\sum_{r=1}^{s}\frac{c_{p,r}}{(t+p)^r},\qquad c_{p,r}\in\Q .
+\]
+Ici $N$ est la \emph{borne des indices} : la grille comporte $N+1$ emplacements de pôles $0,-1,\dots,-N$, dont certains peuvent être inoccupés. On note $n_c$ le nombre d'indices $p\in\{0,\dots,N\}$ avec $p\equiv c\pmod4$, $n_e=n_0+n_2$ et $n_o=n_1+n_3$. Pour $P\in\Q[t]$, $[FP]_{p,j}$ désigne le coefficient de $(t+p)^{-j}$ dans la partie polaire de $FP$ en $-p$, soit $[FP]_{p,j}=\sum_{r\ge j}c_{p,r}P^{(r-j)}(-p)/(r-j)!$, et
+\[
+E_F(P)=\sum_{m\ge1}i^m\bigl(\Pi[FP]\bigr)'(m),
+\]
+où $\Pi$ est la projection sur les parties polaires. Comme $\sum_{m\ge1}i^m(m+p)^{-k}=(-i)^p\bigl(\Li_k(i)-\sum_{u\le p}i^uu^{-k}\bigr)$,
+\begin{equation}\label{eq:coef}
+E_F(P)=-\sum_{k=2}^{s+1}(k-1)\Bigl[\sum_{p=0}^{N}(-i)^p[FP]_{p,k-1}\Bigr]\Li_k(i)+\rho_F(P),\qquad \rho_F(P)\in\Q(i).
+\end{equation}
+On pose $\varepsilon_p=(-1)^{p/2}$ si $p$ est pair et $\varepsilon_p=(-1)^{(p-1)/2}$ si $p$ est impair, de sorte que $(-i)^p=\varepsilon_p$ ($p$ pair) ou $-i\varepsilon_p$ ($p$ impair) ; $\varepsilon_p$ ne dépend que de $p\bmod4$ ($+1$ pour $0,1$ ; $-1$ pour $2,3$).
+
+\begin{definition}\label{def:adm}
+$F$ est \emph{admissible jusqu'au degré $M$} si, pour tout $P$ de degré $\le M$, les coefficients de $\Li_k(i)$, $k\ne3$, sont nuls et celui de $\Li_3(i)$ est réel, c'est-à-dire
+\[
+\textstyle\sum_{p\text{ pair}}\varepsilon_p[FP]_{p,k-1}=\sum_{p\text{ impair}}\varepsilon_p[FP]_{p,k-1}=0\ (k\ne3),\qquad \sum_{p\text{ impair}}\varepsilon_p[FP]_{p,2}=0 .
+\]
+$F$ est \emph{décroissante jusqu'au degré $M$} si $F=O(t^{-M-2})$, c'est-à-dire $\sum_p[FP]_{p,1}=0$ pour $\deg P\le M$.
+\end{definition}
+Les $\Li_k(i)$, $k\ne3$, sont des parasites : par exemple $\Li_2(i)=-\pi^2/48+iG$. Par \S\ref{subsec:coef}, une $F$ admissible donne, pour chaque $P$, deux formes en $\{1,\zeta(3)\}$ et $\{1,\pi^3\}$ à coefficient commun. Un déterminant de Hankel de taille $K$ sur les moments $P=t^e$, $e\le2K-2$, demande exactement ces propriétés avec $M=2K-2$ ; c'est le schéma de Lai et de Fauzan transposé à la pondération $i^m$.
+
+
+\section{Preuve du théorème principal}\label{sec:principal}
+
+\subsection{Pôles doubles}
+Pour $s=2$, on note $\PP_p(F)$ la partie polaire en $-p$ et $a_p=c_{p,2}$, $\alpha_p=c_{p,1}$.
+\begin{proposition}[caractérisation]\label{prop:carac}
+$F\in\CN^2$ est admissible jusqu'au degré $M$ si et seulement si
+$G_e=\sum_{p\text{ pair}}\varepsilon_p\PP_p(F)$, $G_o=\sum_{p\text{ impair}}\varepsilon_p\PP_p(F)$ et $D_o=\sum_{p\text{ impair}}\varepsilon_p a_p/(t+p)$ sont $O(t^{-M-2})$.
+\end{proposition}
+\begin{proof}
+Pour une fraction $R$ à pôles simples ou doubles, $\sum_{p}\Res_{-p}(R\,P)=-\Res_\infty(RP)$, et $\Res_\infty(RP)=0$ pour tout $P$ de degré $\le M$ si et seulement si les coefficients de $t^{-1},\dots,t^{-M-1}$ du développement de $R$ à l'infini sont nuls, c'est-à-dire $R=O(t^{-M-2})$. Le coefficient de $\Li_2(i)$ est nul pour tout $P$ réel si et seulement si $\sum_{p\text{ pair}}\varepsilon_p\Res_{-p}(FP)=-\Res_\infty(G_eP)$ et la somme analogue sur les $p$ impairs, égale à $-\Res_\infty(G_oP)$, sont nulles. La partie imaginaire du coefficient de $\Li_3(i)$ vaut $2\sum_{p\text{ impair}}\varepsilon_pa_pP(-p)=-2\Res_\infty(D_oP)$.
+\end{proof}
+\begin{proposition}[dimension]\label{prop:dim}
+$\dim\{F\in\CN^2\text{ admissible jusqu'au degré }M\}=\max(0,2n_e-M-1)+2\max(0,n_o-M-1)$.
+\end{proposition}
+\begin{proof}
+\emph{Partie paire.} Avec $Q_e=\prod_{p\text{ pair}}(t+p)$, l'application qui envoie les $2n_e$ coefficients $(a_p,\alpha_p)_{p\text{ pair}}$ sur le numérateur $\mathrm{Num}_e=G_eQ_e^2$ est une bijection sur les polynômes de degré $\le2n_e-1$ (décomposition en éléments simples). $G_e=O(t^{-M-2})$ équivaut à $\deg\mathrm{Num}_e\le2n_e-M-2$, ce qui laisse $\max(0,2n_e-M-1)$ paramètres.
+\emph{Partie impaire.} De même $D_o=R/Q_o$, $Q_o=\prod_{p\text{ impair}}(t+p)$, avec $(a_p)_{p\text{ impair}}\leftrightarrow R$ de degré $\le n_o-1$ ; la condition impose $\deg R\le n_o-M-2$. Enfin $G_o=\sum\varepsilon_p\alpha_p/(t+p)+\sum\varepsilon_pa_p/(t+p)^2$ ; le second terme vaut $-D_o'$, qui est $O(t^{-M-3})$ dès que $D_o=O(t^{-M-2})$. La condition sur $G_o$ porte donc seulement sur $\sum\varepsilon_p\alpha_p/(t+p)$, qui donne encore $\max(0,n_o-M-1)$ paramètres.
+\end{proof}
+
+\subsection{Pôles d'ordre quelconque}
+\begin{theoreme}[forme précise du théorème~\ref{thmA}]\label{thm:general}
+Soient $s\ge2$ et
+\[m_-=\min(2n_0,2n_2,n_o),\qquad m_+=\max(2n_0,2n_2,n_o).\]
+Les conditions \og admissible et décroissante jusqu'au degré $M$ \fg{} forment $2s(M+1)$ équations linéaires sur les $s(N+1)$ coefficients $c_{p,r}$.
+\begin{enumerate}
+\item Si $M+1\le m_-$, elles sont linéairement indépendantes : l'espace des solutions est de dimension $s(N+1)-2s(M+1)$.
+\item Si $M+1\ge m_+$, l'espace des solutions est réduit à $\{0\}$.
+\end{enumerate}
+Comme $m_\pm=N/2+O(1)$, une $F$ non nulle impose $M\le N/2+O(1)$ ; pour les moments $t^e$, $e\le2K-2$, cela donne $K\le N/4+O(1)$, quel que soit $s$.
+\end{theoreme}
+
+\begin{proof}
+\emph{Familles de conditions.} Chaque condition est linéaire en $P$. Les équations se regroupent donc en $2s$ familles, chacune indexée par un polynôme de degré $\le M$ : la décroissance (polynôme $P_{\rm dec}$, niveau $j=1$, poids $1$) ; pour $k\in\{2,4,5,\dots,s+1\}$, deux familles $P_k^e$, $P_k^o$ (niveau $j=k-1$, poids $\varepsilon_p$ restreint aux $p$ pairs, resp.\ impairs) ; pour $k=3$, une famille $P_3^o$ (niveau $2$, $p$ impairs). Cela fait $1+2(s-1)+1=2s$ familles, soit $2s(M+1)$ équations. Une combinaison linéaire quelconque des équations est décrite par un $2s$-uplet de polynômes, et son coefficient en face de $c_{p,r}$ vaut, avec $c=p\bmod4$,
+\begin{equation}\label{eq:psi}
+\begin{gathered}
+\Psi_{p,r}=\sum_{j=1}^{r}\frac{Q_{c,j}^{(r-j)}(-p)}{(r-j)!},\qquad
+Q_{c,1}=P_{\rm dec}+\varepsilon_cP_2^{\pi(c)},\\
+Q_{c,2}=\begin{cases}\varepsilon_cP_3^{o}&c\text{ impair},\\0&c\text{ pair},\end{cases}\qquad
+Q_{c,j}=\varepsilon_cP_{j+1}^{\pi(c)}\ (j\ge3),
+\end{gathered}
+\end{equation}
+où $\pi(c)\in\{e,o\}$ est la parité de $c$. Le rang du système est le rang de l'application linéaire $\Psi$ des $2s$-uplets vers $\Q^{s(N+1)}$. L'indépendance équivaut à l'injectivité de $\Psi$, et la nullité de l'espace des solutions à sa surjectivité. La structure est triangulaire en $r$ : $\Psi_{p,r}$ ne fait intervenir $Q_{c,r}$ que par sa valeur en $-p$, et les $Q_{c,j}$, $j<r$, par leurs dérivées.
+
+\emph{Injectivité si $M+1\le m_-$.} Supposons $\Psi_{p,r}=0$ pour tous $p,r$.
+(a) Classes paires, $r=1,2$ : puisque $Q_{c,2}=0$ pour $c$ pair, on a $H_0(-p)=H_0'(-p)=0$ pour $p\equiv0$, avec $H_0=Q_{0,1}=P_{\rm dec}+P_2^e$. C'est $2n_0\ge M+1$ conditions d'Hermite sur un polynôme de degré $\le M$, donc $H_0=0$. De même $H_2=Q_{2,1}=P_{\rm dec}-P_2^e=0$. D'où $P_{\rm dec}=P_2^e=0$.
+(b) Classes impaires, $r=1$ : $Q_{c,1}(-p)=\pm P_2^o(-p)=0$ pour les $n_o\ge M+1$ indices impairs, donc $P_2^o=0$. Puis $r=2$ : $\Psi_{p,2}=Q_{c,1}'(-p)+\varepsilon_cP_3^o(-p)=\varepsilon_cP_3^o(-p)=0$, donc $P_3^o=0$.
+(c) Pour $r=3,\dots,s$, par récurrence : les $Q_{c,j}$, $j<r$, sont nuls, donc $\Psi_{p,r}=\varepsilon_cP_{r+1}^{\pi(c)}(-p)=0$. Sur les $n_e\ge\min(2n_0,2n_2)\ge M+1$ indices pairs, $P_{r+1}^e=0$ ; sur les $n_o\ge M+1$ indices impairs, $P_{r+1}^o=0$.
+Tous les polynômes sont nuls : $\Psi$ est injective.
+
+\emph{Surjectivité si $M+1\ge m_+$.} Soit $(y_{p,r})$ une cible quelconque. On construit les polynômes dans l'ordre $r=1,2,\dots,s$.
+(a) Classes paires, $r=1,2$ : on veut $H_0(-p)=y_{p,1}$ et $H_0'(-p)=y_{p,2}$ pour $p\equiv0$. Ce sont $2n_0\le M+1$ conditions d'Hermite en des points distincts : il existe $H_0$ de degré $\le2n_0-1\le M$ qui les satisfait. De même pour $H_2$ sur la classe $2$. On pose $P_{\rm dec}=(H_0+H_2)/2$ et $P_2^e=(H_0-H_2)/2$.
+(b) Classes impaires, $r=1$ : $P_{\rm dec}$ étant fixé, on veut $\varepsilon_cP_2^o(-p)=y_{p,1}-P_{\rm dec}(-p)$ pour les $n_o\le M+1$ indices impairs : interpolation de Lagrange. Puis $r=2$ : $Q_{c,1}$ est fixé, on veut $\varepsilon_cP_3^o(-p)=y_{p,2}-Q_{c,1}'(-p)$ : Lagrange en $n_o$ points.
+(c) Pour $r=3,\dots,s$ : les $Q_{c,j}$, $j<r$, sont fixés et l'équation $\Psi_{p,r}=y_{p,r}$ prescrit la valeur de $P_{r+1}^{\pi(c)}$ en $-p$. Sur les indices pairs, ce sont $n_e\le2\max(n_0,n_2)\le M+1$ valeurs ; sur les impairs, $n_o\le M+1$ valeurs : interpolation de Lagrange.
+À chaque étape le nombre de conditions est $\le M+1$, donc la cible est atteinte : $\Psi$ est surjective et l'espace des solutions est nul.
+\end{proof}
+
+\begin{corollaire}\label{cor:plafond}
+(a) Si $s=2$ et $M\ge n_o-1$, toute $F$ admissible jusqu'au degré $M$ a ses pôles sur $2\Z$ (proposition~\ref{prop:dim}). (b) Dans la preuve de Lai pour $1,\zeta(3),\zeta(4)$ \cite{Lai}, les pôles occupent $N=6n$ emplacements et le déterminant a la taille $K=3n=N/2$. Dans $\CN^s$, aucune $F$ non nulle n'est admissible et décroissante pour les moments $t^e$ avec $K\approx N/2$.
+\end{corollaire}
+Ce corollaire ne dit pas que la méthode de Lai est inapplicable à $\zeta(3)/\pi^3$ en général : il dit que le même rapport entre taille du déterminant et nombre d'emplacements de pôles est impossible dans la classe pondérée étudiée.
+
+\begin{remarque}[vérification]
+La formule de dimension a été recalculée en arithmétique rationnelle exacte dans $159$ cas ($s\in\{2,3,4\}$, $N\in\{8,11,14,17,21,26\}$, tous les $M$ hors de la zone $m_-<M+1<m_+$) ; tous concordent.
+\end{remarque}
+
+\subsection{Portée : moments symétriques}
+Les familles symétriques ($F(-N-t)=\sigma F(t)$, $\sigma=\pm1$) n'utilisent que les moments $P=(t+N/2)^{2j}$, $j\le L$ ($K=L/2+1$). Le théorème~\ref{thm:general}, qui suppose tous les moments $t^e$, ne s'y applique pas.
+\begin{observation}\label{obs:sym}
+Pour les moments symétriques, une borne analogue est observée dans les cas calculés : dans les $78$ cas traités exactement ($s\in\{2,3,4\}$, $N\in\{14,16,\dots,40\}$ pair, $\sigma=\pm1$), toute $F$ admissible et décroissante ayant un pôle impair vérifie $L\le n_o-2$, donc $K\le N/4+O(1)$ ; au-delà ne survivent que des $F$ à pôles sur $2\Z$.
+\end{observation}
+Nous savons démontrer cette borne lorsque la fonctionnelle impaire de niveau~1 est active (interpolation d'Hermite en $n_o/2$ valeurs de $(t+N/2)^2$) ; elle reste à établir dans le cas où seul le niveau~2 est actif. Le théorème ne couvre pas non plus les déterminants mixtes, ni d'autres pondérations, ni des sommes multiples.
+
+
+\section{Le test de Catalan : ce que la méthode ne voit pas}\label{sec:catalan}
+Une obstruction crédible ne doit pas interdire de preuve existante. Nous appliquons donc le même comptage à deux autres cibles, dans la même classe $\CN^s$ : $\zeta(3)$ seul, dont l'irrationalité est classique, et $G$, annoncée irrationnelle en 2026.
+
+\subsection{\texorpdfstring{$\zeta(3)$}{zeta(3)} seul : la méthode passe}
+Pour $\sum_m(FP)'(m)$ sans torsion (cadre d'Apéry, de Ball--Rivoal et de Lai), les seules conditions sont la décroissance, qui tue aussi $\zeta(2)$, et l'annulation des $\zeta(k)$, $k\ge4$ : au plus $(s-1)(M+1)$ équations. L'espace des solutions est donc non nul tant que $(s-1)(M+1)<s(N+1)$ ; pour $s=2$, cela autorise $K$ jusqu'à $N+O(1)$, ce qui contient le régime de Lai. Le calcul exact donne $K_{\max}=25$ pour $N=24$.
+
+\subsection{Catalan : la même borne que \texorpdfstring{$\zeta(3)/\pi^3$}{zeta(3)/pi3}}
+\begin{proposition}[Catalan]\label{prop:catalan}
+Pour la somme $E_F(P)$, exigeons que $\operatorname{Im}E_F(P)\in\Q+\Q G$ : le coefficient de $\Li_2(i)$ doit être réel et ceux de $\Li_k(i)$, $k\ge3$, nuls, plus la décroissance. Ce sont encore $2s(M+1)$ équations ; elles sont indépendantes si $M+1\le\min(n_e,n_o)$, et l'espace des solutions est nul si $M+1\ge\max(n_e,n_o)$. En particulier $K\le N/4+O(1)$.
+\end{proposition}
+\begin{proof}
+Même dualité que pour le théorème~\ref{thm:general}. Les familles sont $P_{\rm dec}$, $P_2^o$ (niveau 1, impairs) et $P_k^e,P_k^o$ pour $3\le k\le s+1$ (niveau $k-1$). Ainsi $Q_{c,1}=P_{\rm dec}$ pour $c$ pair, $Q_{c,1}=P_{\rm dec}+\varepsilon_cP_2^o$ pour $c$ impair, et $Q_{c,j}=\varepsilon_cP_{j+1}^{\pi(c)}$ pour $j\ge2$. Injectivité : $r=1$ sur les $n_e\ge M+1$ indices pairs donne $P_{\rm dec}=0$ ; sur les impairs, $P_2^o=0$ ; puis, pour $r\ge2$, $P_{r+1}^e$ et $P_{r+1}^o$ s'annulent en $n_e$, resp.\ $n_o$, points. Surjectivité : on prescrit dans le même ordre des valeurs en $n_e\le M+1$ ou $n_o\le M+1$ points (Lagrange).
+\end{proof}
+Le calcul exact confirme la formule ($K_{\max}=3,4,6$ pour $N=12,17,24$), et nous avons contrôlé, avec un moteur de calcul indépendant des formules ci-dessus, que $\operatorname{Im}E_F(P)\in\Q+\Q G$ pour des $F$ prises au hasard dans le noyau.
+
+\subsection{Lecture : pourquoi la borne est commune}
+Les deux preuves ont la même structure. Dès que la cible sépare parties réelle et imaginaire des $\Li_k(i)$, les conditions se répartissent selon la classe de $p$ modulo~$2$ ou~$4$, et chaque famille de conditions doit être satisfaite \emph{séparément} sur une classe qui ne contient qu'environ $N/2$ emplacements de pôles. C'est ce dédoublement, et non la nature de la constante visée, qui divise par deux le nombre de moments admissibles, puis par quatre la taille du déterminant par rapport à $\zeta(3)$ seul. Le comptage ne voit que la pondération $i^m$ ; il ne distingue pas $\zeta(3)/\pi^3$ de $G$.
+
+\subsection{Ce que fait la preuve de Catalan}
+La preuve annoncée pour $G$ \cite{OpenAI} échappe à la borne parce qu'elle quitte la classe sur plusieurs points à la fois :
+\begin{center}
+\small\begin{tabular}{lll}
+\toprule
+Ingrédient & Classe $\CN^s$ & Preuve pour $G$ \cite{OpenAI}\\
+\midrule
+Représentation & sommes $\sum_m i^m(FP)'(m)$ & intégrales doubles de type Beukers\\
+Contraintes & conditions de moments globales & contact de Taylor imposé ligne par ligne\\
+Déterminant & Hankel sur les moments $t^e$ & déterminant mixte entre deux noyaux\\
+Non-annulation & non étudiée ici & argument arithmétique dédié\\
+\bottomrule
+\end{tabular}
+\end{center}
+Nous ne savons pas lequel de ces ingrédients est décisif ; c'est la question~\ref{q:mixte}. La preuve de Fauzan pour $\zeta(5)$ sort aussi de $\CN^s$ (mesure positive, une seule constante), ce qui motive la section~\ref{sec:fauzan}.
+
+\subsection{Conséquence méthodologique}
+Toute obstruction proposée pour $\zeta(3)/\pi^3$ devrait passer le même test : si elle s'applique aussi à $G$, elle décrit une méthode, pas le nombre. Le théorème~\ref{thmA} ne passe pas ce test, et c'est sa limite principale ; il dit en revanche avec précision ce qu'une construction pour $\zeta(3)/\pi^3$ doit faire de plus que les sommes pondérées par $i^m$.
+
+\begin{remarque}[constructions dépendant de l'hypothèse]\label{rem:r}
+Dans une preuve par l'absurde, la construction peut dépendre de la valeur supposée $r$. Il suffit alors que $\operatorname{Re}E_F(P)$ soit rationnel sous l'hypothèse, et la condition sur $\Li_3(i)$ devient $\sum_{p\text{ impair}}\varepsilon_p[FP]_{p,2}-3r\sum_{p\text{ pair}}\varepsilon_p[FP]_{p,2}=0$. Le nombre d'équations est inchangé et, pour $r=0$, on retrouve le théorème~\ref{thm:general}. La matrice dépendant polynomialement de $r$, son rang ne peut chuter que sur un ensemble fini : la conclusion vaut pour tout $r$ hors d'un ensemble fini dépendant de $(N,M)$. Elle a été vérifiée exactement pour $r\in\{1,\tfrac17,-\tfrac53,\tfrac{22}{3}\}$ ($266$ cas sur $266$). Par ailleurs, une dépendance en $r=u/v$ de degré total $d$ dans les entrées fait perdre un facteur $v^d$ à la borne arithmétique ; les constructions utiles doivent donc dépendre de $r$ de façon affine, comme la fonctionnelle d'hypothèse du \S\ref{subsec:coef}.
+\end{remarque}
+
+\section{La classe de Fauzan avec nœuds en quarts}\label{sec:fauzan}
+
+\subsection{La mesure}
+Soit $f(y)=1/(e^{2\pi y}-1)$ et $w(y)=y^3f''(y)=4\pi^2y^3\sum_{l\ge1}l^2e^{-2\pi ly}>0$ pour $y>0$. Pour une fraction $R$ sans pôle sur $[0,\infty)$, on pose
+\[
+\mu(R)=\int_0^\infty R(y^2)\,w(y)\,dy .
+\]
+C'est la mesure de poids $3$ utilisée par Fauzan \cite{Fauzan,Persiflage}, dans la lignée de Prévost \cite{Prevost,PrevostHurwitz,PrevostRivoal} ; elle est positive.
+\begin{lemme}\label{lem:mesure}
+(a) $\mu(t^e)=(-1)^eB_{2e+2}\,(2e+3)/2\in\Q$ pour $e\ge0$. (b) Pour $a>0$, $\mu\bigl(1/(t+a^2)\bigr)=a^2\zeta(3,a)-\frac1{2a}-\frac12$.
+\end{lemme}
+\begin{proof}
+On intègre deux fois par parties : pour $g$ régulière sur $[0,\infty)$ avec $g(y)=O(y^3)$ en $0$ et à croissance polynomiale, $\int_0^\infty gf''=\int_0^\infty g''f$, les termes de bord étant nuls car $f(y)\sim1/(2\pi y)$ en $0$ et $f$ décroît exponentiellement.
+(a) Avec $g=y^{2e+3}$ : $\mu(t^e)=(2e+3)(2e+2)\int_0^\infty y^{2e+1}f(y)\,dy$, et $\int_0^\infty y^{2n-1}f(y)\,dy=(-1)^{n+1}B_{2n}/(4n)$ ; on prend $n=e+1$.
+(b) Avec $g=y^3/(y^2+a^2)$, un calcul direct donne $g''(y)=2a^2(3a^2y-y^3)/(a^2+y^2)^3$. La formule de Hermite \cite[\S13.2]{WW} pour $s=3$ s'écrit, puisque $\sin(3\arctan(y/a))=(3a^2y-y^3)/(a^2+y^2)^{3/2}$,
+\[
+\zeta(3,a)=\frac{1}{2a^3}+\frac{1}{2a^2}+2\int_0^\infty\frac{3a^2y-y^3}{(a^2+y^2)^3}f(y)\,dy .
+\]
+Donc $\mu(1/(t+a^2))=a^2\bigl(\zeta(3,a)-\frac1{2a^3}-\frac1{2a^2}\bigr)$.
+\end{proof}
+Les nœuds entiers donnent $\zeta(3)$ à un rationnel près ; les nœuds $a\in\Z+\tfrac14$ et $a\in\Z+\tfrac34$ donnent
+\[
+\zeta(3,\tfrac14)=28\zeta(3)+\pi^3,\qquad \zeta(3,\tfrac34)=28\zeta(3)-\pi^3
+\]
+(somme et différence : $64\cdot\frac78\zeta(3)$ et $64\beta(3)=2\pi^3$). Pour $W$ rationnelle à pôles simples en $x_a=-a^2$, $a\in A$, et $\varrho_a=a^2\Res_{x_a}W$, on a donc $\mu(t^eW)\in\Q+\alpha_e\zeta(3)+\beta_e\pi^3$ avec
+\[
+\alpha_e=\sum_{a\in A}T_a\varrho_ax_a^e,\qquad \beta_e=\sum_{a\in A}S_a\varrho_ax_a^e,
+\]
+où $(T_a,S_a)=(1,0)$ si $a\in\Z$, $(28,1)$ si $a\in\Z+\tfrac14$, $(28,-1)$ si $a\in\Z+\tfrac34$. Chez Fauzan (nœuds entiers, une constante) il n'y a aucune condition et la taille $h$ du déterminant égale le nombre de pôles.
+
+\subsection{Le schéma à coefficient commun}
+Le schéma affine en $r$ du \S\ref{subsec:coef} demande deux poids $W_1,W_2$ tels que, pour $0\le e\le2h-2$,
+\[
+\mu(t^eW_1)=a_e+b_e\,\zeta(3),\qquad \mu(t^eW_2)=a'_e+b_e\,\pi^3 .
+\]
+Alors $P(X)=\det[a_{i+j}-Xa'_{i+j}]_{0\le i,j<h}\in\Q[X]$ est de degré $\le h$, et l'identité \emph{algébrique} $P(\rho)=\det[\mu(t^{i+j}(W_1-\rho W_2))]$, $\rho=\zeta(3)/\pi^3$, place exactement dans la situation de Fauzan, avec le nombre $\rho$.
+
+\begin{theoreme}\label{thm:fauzan}
+Si $(W_1,W_2)$ réalise ce schéma avec $(b_e)_{e\le2h-2}$ non identiquement nul, alors $W_2$ a au moins $2h$ pôles. En particulier $h\le|A|/2$.
+\end{theoreme}
+\begin{proof}
+Soit $\varrho_a=a^2\Res_{x_a}W_2$. L'absence de $\zeta(3)$ dans $W_2$ s'écrit $\sum_aT_a\varrho_ax_a^e=0$ pour $e\le2h-2$, et $b_e=\sum_aS_a\varrho_ax_a^e$. Si $b\not\equiv0$, alors $\varrho\ne0$, donc la mesure discrète $\sum_aT_a\varrho_a\delta_{x_a}$ est non nulle ($T_a\ne0$) et orthogonale aux polynômes de degré $\le2h-2$. Si son support avait au plus $2h-1$ points, distincts, l'inversibilité de la matrice de Vandermonde la forcerait à être nulle.
+\end{proof}
+
+\begin{proposition}[la borne est atteinte]\label{prop:atteinte}
+Pour tout $h\ge1$, soit $A=A_\Z\cup A_{1/4}$ formé de $h$ entiers positifs et de $h$ éléments positifs de $\Z+\frac14$, et $\pi_a=\prod_{b\in A,\,b\ne a}(x_a-x_b)$. Les poids $W_i=\sum_{a\in A}(\varrho^{(i)}_a/a^2)/(t-x_a)$ avec
+\[
+\varrho^{(2)}_a=\frac{1}{T_a\pi_a}\ (a\in A),\qquad \varrho^{(1)}_a=-\frac{1}{28\,\pi_a}\ (a\in A_\Z),\quad \varrho^{(1)}_a=0\ (a\in A_{1/4})
+\]
+réalisent le schéma avec $b\not\equiv0$ et $2h$ pôles.
+\end{proposition}
+\begin{proof}
+On utilise l'identité classique $\sum_{a\in A}x_a^e/\pi_a=0$ pour $0\le e\le|A|-2=2h-2$. Pas de $\pi^3$ dans $W_1$ : $\sum S_a\varrho^{(1)}_ax_a^e=0$ car $S_a=0$ sur $A_\Z$ et $\varrho^{(1)}=0$ sur $A_{1/4}$. Pas de $\zeta(3)$ dans $W_2$ : $\sum T_a\varrho^{(2)}_ax_a^e=\sum x_a^e/\pi_a=0$. Coefficient commun : $\sum T_a\varrho^{(1)}_ax_a^e-\sum S_a\varrho^{(2)}_ax_a^e=-\frac1{28}\sum_{a\in A}x_a^e/\pi_a=0$. Enfin $b_e=\frac1{28}\sum_{a\in A_{1/4}}x_a^e/\pi_a$ ; si tous les $b_e$, $e\le2h-2$, étaient nuls, une mesure non nulle portée par $h$ points serait orthogonale aux polynômes de degré $\le2h-2\ge h-1$, ce qui est impossible.
+\end{proof}
+Cette construction ne règle aucun paramètre de petitesse ; un test numérique (annexe~\ref{sec:num}) montre qu'elle échoue nettement. Le théorème~\ref{thm:fauzan} ne dit rien des constructions qui utiliseraient plus de $2h$ nœuds pour régler la petitesse.
+
+
+\subsection{Le coût arithmétique du réseau des quarts}\label{sec:quarts}
+\begin{lemme}\label{lem:quarts}
+Soit $L_J=\operatorname{ppcm}\{4v+1:0\le v<J\}$, qui contient les dénominateurs des sommes $\sum_{v<J}(v+\tfrac14)^{-s}=4^s\sum_{v<J}(4v+1)^{-s}$.
+\begin{enumerate}
+\item $L_J=\prod_{p\text{ impair}}p^{k_p}$, où $k_p$ est le plus grand $k$ tel que $c(p^k)\,p^k\le4J-3$, avec $c(q)=1$ si $q\equiv1\pmod4$ et $c(q)=3$ sinon.
+\item $\log L_J=\tfrac83J+o(J)$.
+\item Le ppcm des $4a$ pour $a\in\Z\cup(\Z+\tfrac14)\cup(\Z+\tfrac34)$, $0<a\le J$, a un logarithme $4J+o(J)$, contre $\log d_J=J+o(J)$ pour les seuls entiers.
+\end{enumerate}
+\end{lemme}
+\begin{proof}
+(1) $p^k$ divise un entier $4v+1\le4J-3$ si et seulement si un multiple $mp^k\equiv1\pmod4$ est $\le4J-3$ ; le plus petit tel $m$ vaut $1$ si $p^k\equiv1\pmod4$ et $3$ sinon. (2) Par le théorème des nombres premiers dans les progressions arithmétiques, $\log L_J=\sum_{p\equiv1\,(4),\,p\le4J}\log p+\sum_{p\equiv3\,(4),\,3p\le4J}\log p+O(\sqrt J\log J)=2J+\tfrac23J+o(J)$. (3) Tout entier impair $\le4J$ s'écrit $4a$ avec $a$ dans l'un des réseaux.
+\end{proof}
+Ce lemme quantifie un coût \emph{naturel} : il ne prouve pas que toute forme sur les quarts le subit, car des compensations entre nœuds restent possibles (phénomène du type du lemme de Zudilin). Les mesures exactes disponibles (annexe~\ref{sec:num}) sont cohérentes avec ce surcoût.
+
+
+\section{Questions ouvertes}\label{sec:questions}
+Nous les classons de la plus prometteuse à la plus technique. Pour chacune, nous indiquons ce qui y répondrait.
+
+\begin{question}[déterminant mixte]\label{q:mixte}
+Le comptage du théorème~\ref{thmA} survit-il à un déterminant mixte à la manière de \cite{OpenAI}, avec un noyau sur $\Z$ pour $\zeta(3)$ et un noyau tordu par $\chi_{-4}$ pour $\beta(3)=\pi^3/32$, et un contact de Taylor imposé ligne par ligne ? \emph{Réponse attendue :} soit un comptage analogue qui borne la taille du déterminant mixte, soit une construction explicite qui dépasse $N/4$. Nous ne l'avons pas tenté.
+\end{question}
+
+\begin{question}[autres nœuds]
+Les nœuds $a\in\Z\pm\frac14$ sont-ils le seul choix raisonnable ? Les nœuds $a\in\Z+\frac13$ et $\Z+\frac23$ donnent
+\[
+\zeta(3,\tfrac13)+\zeta(3,\tfrac23)=26\,\zeta(3),\qquad \zeta(3,\tfrac13)-\zeta(3,\tfrac23)=27\,L(3,\chi_{-3})=\frac{4\pi^3}{3\sqrt3},
+\]
+donc $\pi^3$ apparaît avec le facteur irrationnel $1/\sqrt3$. \emph{Réponse attendue :} un réseau de nœuds produisant $\pi^3$ à coefficient rationnel avec un coût de dénominateurs inférieur à $e^{(8/3)J}$, ou une raison générale pour laquelle le caractère $\chi_{-4}$ est imposé.
+\end{question}
+
+\begin{question}[du budget à la petitesse]
+Démontrer le passage \og budget de paramètres $\Rightarrow\Phi>0$ \fg{}, au moins dans le cas lacunaire du corollaire~\ref{cor:plafond}, où l'asymptotique et l'arithmétique sont classiques (problème d'équilibre \cite{Carreira,Brown}). \emph{Réponse attendue :} une borne inférieure de $\Phi/N$ pour toutes les $F$ admissibles de la classe.
+\end{question}
+
+\begin{question}[moments symétriques]
+Démontrer l'observation~\ref{obs:sym} dans le cas où seul le niveau~2 est actif. \emph{Réponse attendue :} une interpolation d'Hermite adaptée à ce niveau, qui étendrait le théorème~\ref{thmA} aux familles symétriques.
+\end{question}
+
+\begin{question}[dénominateurs sur les quarts]
+Obtenir une borne \emph{inférieure} de dénominateurs sur le réseau des quarts, ou exhiber des compensations entre nœuds du type du lemme de Zudilin. \emph{Réponse attendue :} un énoncé qui fasse du lemme~\ref{lem:quarts} une égalité, ou qui le contredise.
+\end{question}
+
+\appendix
+\section{Vérifications numériques}\label{sec:num}
+\emph{Statut.} Les rangs, les noyaux, les coefficients des polynômes, leurs dénominateurs et leurs contenus sont calculés exactement sur $\Q$. Les valeurs aux constantes réelles sont des évaluations numériques en haute précision, sauf la dernière colonne du tableau~\ref{tab:fauzan}, où la marge est \emph{encadrée rigoureusement} par arithmétique d'intervalles de bout en bout : $\pi$ par la constante d'intervalle de \texttt{mpmath}, $\zeta(3)$ par la série alternée $\frac52\sum(-1)^{n+1}/(n^3\binom{2n}{n})$, évaluation de Horner et logarithme calculés en intervalles, puis bornes décimales arrondies vers l'extérieur (le signe de la marge est donc démontré). Les deux colonnes précédentes sont des valeurs flottantes indicatives. Aucune positivité de poids n'est revendiquée. Ces résultats portent sur un nombre fini de familles et de paramètres et ne démontrent aucune impossibilité générale.
+
+\emph{Marge.} Pour un polynôme $P\in\Q[X]$ de degré $h$ et un nombre $\xi$, la marge est $\bigl(\log\mathrm{den}(P)-\log\mathrm{cont}(P)+\log|P(\xi)|\bigr)/h^2$ ; une marge négative est nécessaire pour une preuve.
+
+\begin{table}[h]
+\centering
+\small\begin{tabular}{lcccc}
+\toprule
+Construction & $h$ & dénominateurs$/h^2$ & $\log|P(\xi)|/h^2$ & marge$/h^2$ (certifiée)\\
+\midrule
+Fauzan pour $\zeta(3)$ (contrôle) & $20$ & $-0{,}117$ & $-1{,}299$ & $[-1{,}4161;\,-1{,}4160]$\\
+Fauzan pour $\zeta(3)$ (contrôle) & $24$ & $+0{,}144$ & $-1{,}511$ & $[-1{,}3671;\,-1{,}3670]$\\
+Prop.~\ref{prop:atteinte} par noyau, sans zéros & $16$ & $+4{,}987$ & $+1{,}263$ & $[6{,}2490;\,6{,}2491]$\\
+Prop.~\ref{prop:atteinte} par noyau, sans zéros & $24$ & $+4{,}215$ & $+2{,}044$ & $[6{,}2582;\,6{,}2583]$\\
+avec zéros triples de Fauzan & $20$ & $+8{,}214$ & $+3{,}928$ & $[12{,}1424;\,12{,}1425]$\\
+\bottomrule
+\end{tabular}
+\caption{Classe de Fauzan (marge : intervalle certifié, bornes arrondies vers l'extérieur) : $\xi=\zeta(3)$ pour le contrôle, $\xi=\zeta(3)/\pi^3$ sinon. La ligne \og avec zéros \fg{} multiplie les poids par $\prod_{a\le4}(t+a^2)^3$ avant de résoudre les conditions.}
+\label{tab:fauzan}
+\end{table}
+
+Un test distinct, avec un seul réseau de quarts, vise $\zeta(3,\tfrac14)=28\zeta(3)+\pi^3$ (dont l'irrationalité n'impliquerait pas celle de $\zeta(3)/\pi^3$) : même décroissance que les nœuds entiers ($-1{,}29\,h^2$ contre $-1{,}30\,h^2$), environ $+4\,h^2$ de dénominateurs en plus, marge $+1{,}4$ à $+2{,}9\,h^2$ jusqu'à $h=40$. Litsey \cite{Litsey} observe numériquement, hors de sa preuve formelle, un écart d'environ $-2{,}3$ pour \og $27\zeta(3)\pm\pi^3$ \fg.
+
+\emph{Classe $\CN$ (évaluations numériques non certifiées).} Neuf familles de constructions donnent des formes exactes en $\{1,\zeta(3)\}$ et $\{1,\pi^3\}$ à coefficient commun ; $N$ est la borne des indices de pôles et $\Phi/N$ est mesuré pour une forme seule ($K=1$).
+\begin{center}
+\begin{tabular}{lcc}
+\toprule
+Famille & $\Phi/N$ ($K=1$) & Hankel\\
+\midrule
+Apéry--Ball pour $\zeta(3)$ (contrôle) & $-1{,}25$ & $-1{,}07\,N^2$, réussit\\
+Apéry sans zéros pour $\zeta(3)$ (contrôle) & $+1{,}94$ & $-0{,}99\,N^2$, réussit\\
+Q2 (pôles $0..N$, correcteur) & $+2{,}25$ ($N=20$), $+2{,}40$ ($N=30$) & pire qu'en $K=1$\\
+L ($s=4$, pôles sur $4\Z$) & $+2{,}6$ à $+2{,}8$ & pire qu'en $K=1$\\
+Q (correcteur, sans zéros) & $+2{,}9$ à $+3{,}1$ & pire qu'en $K=1$\\
+B (pôles sur $4\Z$) & $+3{,}4$ & $\Phi$ croît avec $K$\\
+D (pôles sur $2\Z$) & $+3{,}9$ & $\Phi$ croît avec $K$\\
+C, W, A & $+5{,}3$ ; $+5{,}8$ à $+6{,}8$ ; $+7{,}9$ & pire ou non testé\\
+\bottomrule
+\end{tabular}
+\end{center}
+Aucune famille n'atteint $\Phi<0$ et le déterminant de Hankel n'améliore aucune d'elles, alors qu'il sauve pour $\zeta(3)$ seul une base de $\Phi/N\approx+1{,}9$. Les sélections parmi plusieurs candidats n'utilisent jamais la valeur de $\zeta(3)/\pi^3$, et $\Delta_n\ne0$ est vérifié exactement pour toutes les paires testées. Le détail figure dans le dépôt (\texttt{README.md}, \texttt{logs/}).
+
+\section{Reproductibilité}\label{sec:repro}
+Le dépôt \url{https://github.com/sachaMalric/zeta3_pi3} contient les scripts et les journaux ; \texttt{python run\_all.py} les régénère. Dépendances : Python~3, \texttt{sympy}, \texttt{mpmath}, \texttt{python-flint}, et \texttt{fpylll} pour quatre scripts des familles de l'annexe~\ref{sec:num}.
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+Énoncé & Script\\
+\midrule
+Propositions \ref{prop:carac}, \ref{prop:dim} & \texttt{obstruction\_check.py}\\
+Théorème \ref{thm:general}, observation \ref{obs:sym} & \texttt{obstruction\_general.py}, \texttt{th8\_etendu.py}\\
+Proposition \ref{prop:catalan}, remarque \ref{rem:r} & \texttt{calibrage.py}\\
+Théorème \ref{thm:fauzan}, proposition \ref{prop:atteinte}, tableau \ref{tab:fauzan} & \texttt{fauzan\_paire.py}, \texttt{certif.py}\\
+Lemme \ref{lem:quarts} & \texttt{o2\_quarts.py}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{thebibliography}{99}
+\bibitem{Apery} R.~Apéry, \emph{Irrationalité de $\zeta2$ et $\zeta3$}, Astérisque 61 (1979), 11--13.
+\bibitem{BallRivoal} K.~Ball, T.~Rivoal, \emph{Irrationalité d'une infinité de valeurs de la fonction zêta aux entiers impairs}, Invent. Math. 146 (2001), 193--207.
+\bibitem{Beukers} F.~Beukers, \emph{A note on the irrationality of $\zeta(2)$ and $\zeta(3)$}, Bull. London Math. Soc. 11 (1979), 268--272.
+\bibitem{Brown} F.~Brown, \emph{Mellin transforms, transfinite diameter and rational approximations of integrals}, prépublication, arXiv:2604.20741 (23 avril 2026). Pas de publication en revue connue au 29 novembre 2026.
+\bibitem{Carreira} M.~Carreira, \emph{General designs for Catalan's constant}, dépôt GitHub \texttt{MarcosCarreira/catalan-designs} (2026).
+\bibitem{DauguetZudilin} S.~Dauguet, W.~Zudilin, \emph{On simultaneous diophantine approximations to $\zeta(2)$ and $\zeta(3)$}, arXiv:1401.5322 (2014).
+\bibitem{Fauzan} A.~Fauzan, \emph{$\zeta(5)$ is irrational}, prépublication, version~1, 17 septembre 2026, Zenodo, \href{https://doi.org/10.5281/zenodo.22826419}{doi:10.5281/zenodo.22826419}. Les résultats utilisés ici (mesure de poids~3, schéma de Hankel) se lisent aussi dans \cite{Persiflage} et dans la formalisation \cite{Romik}.
+\bibitem{FLSZ} S.~Fischler, L.~Lai, J.~Sprang, W.~Zudilin, \emph{Many more odd zeta values are irrational}, arXiv:2611.16156 (2026).
+\bibitem{Lai} L.~Lai, \emph{The linear independence of $1$, $\zeta(3)$, and $\zeta(4)$}, arXiv:2610.06838 (2026).
+\bibitem{Litsey} S.~Litsey, \emph{Irrationality measures from Löwner determinants}, hexagonmath.org, 2610.00401v3 (2026), \S12.1 (observations numériques).
+\bibitem{OpenAI} OpenAI, \emph{Catalan's constant is irrational}, prépublication du 24 septembre 2026 et formalisation Lean, dépôt GitHub \texttt{openai/math}.
+\bibitem{Persiflage} Persiflage, \emph{$\zeta(5)$ is irrational}, blog \emph{Galois Representations}, 24 septembre 2026.
+\bibitem{Prevost} M.~Prévost, \emph{A new proof of the irrationality of $\zeta(2)$ and $\zeta(3)$ using Padé approximants}, J. Comput. Appl. Math. 67 (1996), 219--235.
+\bibitem{PrevostHurwitz} M.~Prévost, \emph{Remainder Padé approximants for the Hurwitz zeta function}, Results Math. 74 (2019), article~51, arXiv:1709.05389.
+\bibitem{PrevostRivoal} M.~Prévost, T.~Rivoal, \emph{Diagonal convergence of the remainder Padé approximants for the Hurwitz zeta function}, J. Number Theory 222 (2021), 346--361.
+\bibitem{Romik} D.~Romik, \emph{$\zeta(5)$ is irrational: a Lean~4 formalization of A.~Fauzan's proof}, dépôt GitHub \texttt{danromik/zeta5-irrationality} (2026).
+\bibitem{Sun} Z.-W.~Sun, \emph{Catalan's constant is irrational}, arXiv:2609.04176 (math.GM).
+\bibitem{Tang} Q.~Tang, \emph{Linear independence of $1$, $\zeta(2)$, $\zeta(3)$}, formalisation Lean, dépôt GitHub \texttt{dtq1997/zeta2-zeta3-linear-independence} (2026).
+\bibitem{Wachs} D.~Wachs, \emph{A note on a recent claimed proof of the irrationality of Catalan's constant}, arXiv:2609.22339 (2026).
+\bibitem{WW} E.~T.~Whittaker, G.~N.~Watson, \emph{A Course of Modern Analysis}, Cambridge University Press, chapitre~13.
+\bibitem{ZudilinDet} W.~Zudilin, \emph{A determinantal approach to irrationality}, Constr. Approx. 45 (2017), 301--310.
+\end{thebibliography}
+
+\end{document}
