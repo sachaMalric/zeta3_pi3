@@ -1,0 +1,5 @@
+s=2 r=2 N=122: 12 premiers dans ]N/2,N] ; valuation maximale s+1 ; critère exact dans 12/12 cas ; p ne divise pas T_p : 12/12
+s=2 r=2 N=242: 23 premiers dans ]N/2,N] ; valuation maximale s+1 ; critère exact dans 23/23 cas ; p ne divise pas T_p : 23/23
+s=2 r=2 N=362: 30 premiers dans ]N/2,N] ; valuation maximale s+1 ; critère exact dans 30/30 cas ; p ne divise pas T_p : 30/30
+s=3 r=2 N=122: 12 premiers dans ]N/2,N] ; valuation maximale s+1 ; critère exact dans 12/12 cas ; p ne divise pas T_p : 9/12
+s=3 r=3 N=182: 18 premiers dans ]N/2,N] ; valuation maximale s+1 ; critère exact dans 18/18 cas ; p ne divise pas T_p : 16/18

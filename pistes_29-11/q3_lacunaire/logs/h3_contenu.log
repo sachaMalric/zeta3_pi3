@@ -1,0 +1,48 @@
+G = pgcd(num q, num re/3, num im) :
+   N=  22 : G = 1
+   N=  30 : G = 1
+   N=  38 : G = 1
+   N=  46 : G = 1
+   N=  54 : G = 1
+   N=  62 : G = 1
+   N=  70 : G = 1
+   N=  78 : G = 1
+   N=  86 : G = 1
+   N=  94 : G = 1
+   N= 102 : G = 1
+   N= 110 : G = 1
+   N= 118 : G = 1
+   N= 126 : G = 1
+   N= 134 : G = 1
+   N= 142 : G = 1
+   N= 150 : G = 1
+   N= 158 : G = 1
+   N= 166 : G = 1
+   N= 174 : G = 1
+   N= 182 : G = 1
+   N= 190 : G = 1
+   N= 198 : G = 1
+   N= 202 : G = 1
+   N= 222 : G = 1
+   N= 242 : G = 1
+   N= 262 : G = 1
+   N= 282 : G = 1
+   N= 302 : G = 1
+   N= 322 : G = 1
+   N= 342 : G = 1
+   N= 362 : G = 1
+   N= 382 : G = 1
+
+T(L) : plus grand facteur premier (une forme close n'aurait que des facteurs <= ~8L)
+   L= 1 : signe -, plus grand facteur premier 313
+   L= 2 : signe +, plus grand facteur premier 1613
+   L= 3 : signe -, plus grand facteur premier 77018681
+   L= 4 : signe +, plus grand facteur premier 165611
+   L= 5 : signe -, plus grand facteur premier 29342179
+   L= 6 : signe +, plus grand facteur premier 3639171539603
+   L= 7 : signe -, plus grand facteur premier 14319761
+   L= 8 : signe +, plus grand facteur premier 2519914192247
+   L= 9 : signe -, plus grand facteur premier 59846889599292092986206389
+   L=10 : signe +, plus grand facteur premier 29188927197236451237499
+   L=11 : signe -, plus grand facteur premier 2095776656525402945198182907711
+   L=12 : signe +, plus grand facteur premier 39753847321783831

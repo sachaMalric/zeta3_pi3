@@ -1,0 +1,18 @@
+contrôle Apéry (zeta(3)) : marge = log|P_prim(zeta(3))|
+  N=20 K=1 L=20: log(D/g)/N=+2.43  log|P(X)|/N=-3.73  marge/N=-1.296  marge/(K N)=-1.296  (0s)
+  N=20 K=4 L=17: log(D/g)/N=+12.08  log|P(X)|/N=-16.66  marge/N=-4.580  marge/(K N)=-1.145  (0s)
+  N=30 K=6 L=25: log(D/g)/N=+17.88  log|P(X)|/N=-25.44  marge/N=-7.559  marge/(K N)=-1.260  (0s)
+  N=40 K=8 L=33: log(D/g)/N=+24.06  log|P(X)|/N=-29.92  marge/N=-5.854  marge/(K N)=-0.732  (0s)
+tordu lacunaire (zeta(3)/pi^3), moments pairs en u
+  s=2 r=2 N=42 K=1 L=10: log(D/g)/N=+3.81  log|P(X)|/N=-0.77  marge/N=+3.046  marge/(K N)=+3.046  (0s)
+  s=2 r=2 N=42 K=3 L=8: log(D/g)/N=+10.93  log|P(X)|/N=-3.12  marge/N=+7.811  marge/(K N)=+2.604  (0s)
+  s=2 r=2 N=62 K=4 L=12: log(D/g)/N=+14.88  log|P(X)|/N=-4.12  marge/N=+10.764  marge/(K N)=+2.691  (0s)
+  s=2 r=2 N=82 K=6 L=15: log(D/g)/N=+23.00  log|P(X)|/N=-6.74  marge/N=+16.255  marge/(K N)=+2.709  (0s)
+  s=3 r=2 N=42 K=1 L=15: log(D/g)/N=+4.67  log|P(X)|/N=-1.08  marge/N=+3.595  marge/(K N)=+3.595  (0s)
+  s=3 r=2 N=42 K=3 L=13: log(D/g)/N=+13.77  log|P(X)|/N=-4.17  marge/N=+9.603  marge/(K N)=+3.201  (0s)
+  s=3 r=2 N=62 K=4 L=20: log(D/g)/N=+18.38  log|P(X)|/N=-4.91  marge/N=+13.469  marge/(K N)=+3.367  (0s)
+  s=3 r=2 N=82 K=6 L=25: log(D/g)/N=+27.88  log|P(X)|/N=-8.52  marge/N=+19.357  marge/(K N)=+3.226  (0s)
+  s=3 r=3 N=42 K=1 L=10: log(D/g)/N=+5.30  log|P(X)|/N=-1.03  marge/N=+4.267  marge/(K N)=+4.267  (0s)
+  s=3 r=3 N=42 K=3 L=9: log(D/g)/N=+15.03  log|P(X)|/N=-3.58  marge/N=+11.452  marge/(K N)=+3.817  (0s)
+  s=3 r=3 N=62 K=4 L=13: log(D/g)/N=+20.45  log|P(X)|/N=-5.16  marge/N=+15.290  marge/(K N)=+3.823  (0s)
+  s=3 r=3 N=82 K=6 L=17: log(D/g)/N=+30.20  log|P(X)|/N=-7.66  marge/N=+22.544  marge/(K N)=+3.757  (0s)

@@ -1,0 +1,12 @@
+N=122 L=30: log(D/g)/N = +3.922   (3 log d_N / N = 2.946)
+   p dans [2, 2] : net/N = +0.778
+   p dans [3, 11] : net/N = +0.440
+   p dans [12, 61] : net/N = +1.377
+   p dans [62, 122] : net/N = +1.327   (12/12 premiers avec v_p(D) = 3)
+   p dans [123, 1220] : net/N = +0.000   (0/169 premiers avec v_p(D) = 3)
+N=242 L=60: log(D/g)/N = +3.990   (3 log d_N / N = 3.027)
+   p dans [2, 2] : net/N = +0.753
+   p dans [3, 15] : net/N = +0.329
+   p dans [16, 121] : net/N = +1.426
+   p dans [122, 242] : net/N = +1.482   (23/23 premiers avec v_p(D) = 3)
+   p dans [243, 2420] : net/N = +0.000   (0/306 premiers avec v_p(D) = 3)

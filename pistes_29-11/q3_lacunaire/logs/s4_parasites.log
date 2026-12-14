@@ -1,0 +1,8 @@
+s=2 n=7: parasites non nuls : aucun
+s=2 n=11: parasites non nuls : aucun
+s=3 n=7: parasites non nuls : aucun
+s=3 n=11: parasites non nuls : aucun
+s=4 n=7: parasites non nuls : [5]
+s=4 n=11: parasites non nuls : [5]
+s=5 n=7: parasites non nuls : [5]
+s=5 n=11: parasites non nuls : [5]

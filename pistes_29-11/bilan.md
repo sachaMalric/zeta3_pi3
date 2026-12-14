@@ -163,3 +163,30 @@ Voir [q3_lacunaire/bilan_q3.md](q3_lacunaire/bilan_q3.md).
 
 - **Q3 telle que posée est fausse [démontré].** Par le théorème de Dirichlet, Φ est arbitrairement négatif dès N = 4 si l'on autorise des F construites à partir des approximations de ζ(3) et π³. La question doit être reformulée pour les constructions « sans oracle », c'est-à-dire les designs.
 - **Designs lacunaires [observé, heuristique du col confirmée].** La forme tordue ne décroît que comme e^{−0,54N}, contre e^{−3,5N} pour Apéry, et les dénominateurs valent environ e^{3,9N}. On obtient Φ/N ≈ +3,3 à +4,6 ; le contrôle Apéry donne −0,86 avec le même moteur.
+
+---
+
+## 8. Mise à jour du 29/11, après-midi
+
+- **Note v0.6** (`../note/note_obstruction_v06.tex` et `.pdf`). Nouvelle remarque 6.1 (Dirichlet), question 3 reformulée « sans oracle », renvoi dans l'encadré des limites, ligne ajoutée au tableau de reproductibilité. La v0.5 est intacte.
+- **Q4, démontrée sous forme asymptotique.** Voir [q4_symetrique/bilan_q4.md](q4_symetrique/bilan_q4.md). Dans le cas « niveau 2 seul », toute F ayant un pôle impair vérifie L ≤ N/2 + O(1), donc K ≤ N/4 + O(1), pour tout s. L'observation 3.6 devient un théorème asymptotique, et seule la valeur exacte reste observée. Celle-ci, L_full ≈ s(N+1)/(2(s+1)), est exactement le comptage naïf, à démontrer par l'indépendance des familles.
+- **Q1′ (petitesse d'un déterminant mixte) : non testée, et peu prometteuse.** Sans structure de Gram (mesure positive, Hankel), rien ne force |Δ| à être plus petit que le produit des formes. Un déterminant mixte générique fait alors au mieux K fois le Φ d'une forme seule, qui est déjà positif. Il faudrait une structure particulière (différences finies, comme chez Sun, ou contact de Taylor, comme chez OpenAI), donc une construction nouvelle, pas un test.
+- **Q5 (explication de la perte de contenu sur les quarts) : non faite.** Une piste à vérifier : sur les entiers, les produits ∏(a_j² − a_k²) = ∏(j−k)(j+k) se recombinent en coefficients binomiaux entiers ; sur les quarts, (j−k)(2(j+k)−3)/2 fait apparaître des produits d'impairs en progression, sans cette intégralité.
+
+---
+
+## 9. Mise à jour du 06/12/2026 : Q5 puis Q3
+
+- **Q5** (voir [q5_quarts/bilan_q5.md](q5_quarts/bilan_q5.md)). Le surcoût d'environ 4 h² sur les quarts se répartit ainsi : environ 2 h² de nouveaux premiers p ≡ 1 (4) ; environ 1,1 à 1,3 h² pour p = 2 ; environ 0,5 à 0,7 h² de petits premiers impairs, poste qui diminue avec h. La part 2-adique vient de l'identité a_j² − a_k² = (j−k)(2j+2k−3)/2 [démontré] : environ log 2 · h² asymptotiquement [heuristique confirmée par la mesure], et ce coût ne peut pas être éliminé par un changement d'échelle.
+- **Q3** (voir `q3_lacunaire/bilan_q3.md`, §5). Pour s ≥ 4, Li₅(i) n'est plus tué par l'antisymétrie. Le Hankel sur les designs lacunaires reste à environ +2,6 à +3,8 par K et par N, contre −0,7 à −1,3 pour Apéry. Les dénominateurs valent environ 3,9 N, dont 0,75 N pour p = 2, et tous les premiers de ]N/2, N] apparaissent avec la valuation maximale. Il reste à démontrer la méthode du col et la minoration des dénominateurs.
+- **Q3, suite (06/12).** Le lemme Q3.2 est démontré : pour p dans ]N/2, N], v_p(D) = s+1 si et seulement si p ne divise pas une somme de queue T_p. Il est vérifié dans 95 cas sur 95. La proposition Q3.3 en déduit Φ/N ≥ 3δ/2 − c > 0, sous deux hypothèses : la méthode du col (H1) et une densité suffisante des p qui ne divisent pas T_p (H2). Voir `q3_lacunaire/bilan_q3.md`, §6.
+- **(H2), 06/12.** Forme fermée et réduction de T_p modulo p démontrées ; δ = 1 à une exception près sur 4 044 premiers jusqu’à N = 40 002 [certifié]. (H2) reste non démontrée en général (§7 de `q3_lacunaire/bilan_q3.md`).
+- **(H1) et (H2), 06/12, suite.** (H1) : un seul col compte. Le schéma de preuve est complet, et l'accord avec le calcul exact est total (pente −5/2, phase Im Ψ(w₁), 85 valeurs de N). (H2) est réduite exactement à « p ∤ S(N−p) » pour une suite universelle S, mais elle reste ouverte pour tout N : c'est un problème de grands facteurs premiers. Contournement proposé : la part 2-adique des dénominateurs (≈ 0,75N > 0,54N). Voir `q3_lacunaire/bilan_q3.md`, §8.
+- **Piste 2-adique, 06/12.** Une formule exacte donne −v₂(q) = N + 6 + 4s₂(L) − 2s₂(n) − v₂(T), où T est une somme binomiale entière explicite. On observe v₂(T) ≤ 19 jusqu'à N = 3202, d'où une part 2-adique ≥ 0,692N > 0,54N. (H2) est ainsi remplacée par v₂(T) = o(N), une hypothèse combinatoire bien plus accessible. Lacune trouvée : il faut aussi qu'aucun premier impair ne divise les trois numérateurs (observé, G = 1), et la preuve de Q3.3 l'utilisait implicitement. Voir `q3_lacunaire/bilan_q3.md`, §9.
+- **v₂(T), 06/12, suite.** v₂(T) suit une règle binaire exacte : chaque chiffre de L ajoute +1, +2, 0 ou une valeur négative selon les derniers chiffres (observé pour L < 520). On en tire v₂(T) ≤ 2 log₂ N, égalité pour L = 2^r − 1, ce qui est bien plus que nécessaire. Le mécanisme ressemble à une congruence de type Lucas, qu'on démontrerait par les congruences de Jacobsthal ; la preuve n'est pas faite. Voir `q3_lacunaire/bilan_q3.md`, §10.
+- **Fin de la cascade Q3, 06/12.**
+  - T n'a pas de forme close (grands facteurs premiers). La règle binaire de v₂(T) relève de l'automaticité des diagonales (Rowland–Yassawi), mais une borne uniforme demande une congruence de Lucas raffinée, non faite.
+  - (H3) est de même nature que (H2) ; on vérifie G = 1 jusqu'à N = 382.
+  - Conclusion : l'échec est certifié pour chaque N testé, et asymptotique sous (H1) et des hypothèses arithmétiques explicites.
+
+  Voir `q3_lacunaire/bilan_q3.md`, §11.

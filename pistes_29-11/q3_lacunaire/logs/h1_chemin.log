@@ -1,0 +1,4 @@
+(1) col w1 = (0.2407686931 + 0.1720768695j), Psi(w1) = (-0.5401841277 + 0.6860749172j)
+(2) branche +1 : arrivée w = (0.436201 + 6.00163j)  Re Psi = -9.4233  (décroissance stricte vérifiée, Im Psi conservée : 0.000382)
+(2) branche -1 : arrivée w = (0.187512 - 0.000677172j)  Re Psi = -0.8517  (décroissance stricte vérifiée, Im Psi conservée : -0.785)
+(3) demi-droite Re w = 0.187512, Im w de 0 à -10 : max Re Psi_inf = -0.8298  (< Re Psi(w1) = -0.5402 : True)

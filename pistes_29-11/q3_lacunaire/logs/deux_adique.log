@@ -1,0 +1,36 @@
+1) Formule -v2(q) = N + 6 + 4 s2(L) - 2 s2(n) - v2(T), contrôle contre le moteur exact
+   N=  22: -v2(q) =   25, formule =   25, OK ; pgcd des numérateurs G = 1
+   N=  38: -v2(q) =   43, formule =   43, OK ; pgcd des numérateurs G = 1
+   N=  54: -v2(q) =   57, formule =   57, OK ; pgcd des numérateurs G = 1
+   N=  70: -v2(q) =   75, formule =   75, OK ; pgcd des numérateurs G = 1
+   N=  86: -v2(q) =   88, formule =   88, OK ; pgcd des numérateurs G = 1
+   N= 102: -v2(q) =  108, formule =  108, OK ; pgcd des numérateurs G = 1
+   N= 118: -v2(q) =  121, formule =  121, OK ; pgcd des numérateurs G = 1
+   N= 134: -v2(q) =  139, formule =  139, OK ; pgcd des numérateurs G = 1
+   N= 150: -v2(q) =  154, formule =  154, OK ; pgcd des numérateurs G = 1
+   N= 166: -v2(q) =  171, formule =  171, OK ; pgcd des numérateurs G = 1
+   N= 182: -v2(q) =  184, formule =  184, OK ; pgcd des numérateurs G = 1
+   N= 198: -v2(q) =  204, formule =  204, OK ; pgcd des numérateurs G = 1
+
+2) v2(T) pour N = 62 .. 3202 (n impair), calcul modulo 2^(2m+60)
+   N=   62: m=3, |S|=  4, v2(sigma)=2, v2(T)= 8, -v2(q)=66 (1.0645 N)
+   N=  262: m=0, |S|=  8, v2(sigma)=3, v2(T)= 3, -v2(q)=267 (1.0191 N)
+   N=  462: m=2, |S|= 16, v2(sigma)=4, v2(T)= 8, -v2(q)=468 (1.0130 N)
+   N=  662: m=2, |S|= 48, v2(sigma)=4, v2(T)= 8, -v2(q)=666 (1.0060 N)
+   N=  862: m=5, |S|= 16, v2(sigma)=4, v2(T)=14, -v2(q)=864 (1.0023 N)
+   N= 1062: m=0, |S|= 16, v2(sigma)=4, v2(T)= 4, -v2(q)=1068 (1.0056 N)
+   N= 1262: m=4, |S|= 16, v2(sigma)=4, v2(T)=12, -v2(q)=1266 (1.0032 N)
+   N= 1462: m=5, |S|= 32, v2(sigma)=5, v2(T)=15, -v2(q)=1463 (1.0007 N)
+   N= 1662: m=4, |S|= 16, v2(sigma)=4, v2(T)=12, -v2(q)=1668 (1.0036 N)
+   N= 1862: m=2, |S|= 16, v2(sigma)=4, v2(T)= 8, -v2(q)=1868 (1.0032 N)
+   N= 2062: m=1, |S|=  8, v2(sigma)=3, v2(T)= 5, -v2(q)=2067 (1.0024 N)
+   N= 2262: m=3, |S|= 32, v2(sigma)=5, v2(T)=11, -v2(q)=2265 (1.0013 N)
+   N= 2462: m=2, |S|= 32, v2(sigma)=5, v2(T)= 9, -v2(q)=2469 (1.0028 N)
+   N= 2662: m=1, |S|= 96, v2(sigma)=5, v2(T)= 7, -v2(q)=2669 (1.0026 N)
+   N= 2862: m=3, |S|= 64, v2(sigma)=6, v2(T)=12, -v2(q)=2866 (1.0014 N)
+   N= 3062: m=7, |S|= 16, v2(sigma)=4, v2(T)=18, -v2(q)=3064 (1.0007 N)
+   max v2(T) = 19 ; max v2(T)/N = 0.1290 (il suffirait de < 0,22)
+   min -v2(q)/N = 0.9985 ; donc log(λ_2)/N >= 0.6921 > 0,5402
+   max m = 8
+   v2(T) = 2m + v2(sigma) : 786/786
+   |S| : [(16, 306), (32, 196), (8, 144), (24, 37), (48, 30), (64, 28), (4, 17), (56, 11)]
