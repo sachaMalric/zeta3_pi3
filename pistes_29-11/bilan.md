@@ -62,7 +62,7 @@ En particulier, une combinaison de nœuds de dénominateurs 3, 5, 6, 7, … ne f
 
 **Conséquence pour les tiers.** On a ζ(3,⅓) − ζ(3,⅔) = π³·4/(3√3). Les tiers mènent donc à ζ(3)/(√3·π³), c'est-à-dire à un quotient de L(3,χ₋₃) par ζ(3). C'est un autre problème, qui n'implique pas le nôtre.
 
-### Proposition P2.2 [démontré, avec le même statut que le lemme 6.1]
+### Proposition P2.2 [démontré, avec le même statut que le lemme 5.4 de la note v0.5, lemme 5.5 dans la v0.8]
 Prenons un réseau de nœuds j + r/f′ avec 4 | f′.
 
 (a) **Pas de condition supplémentaire seulement pour f′ = 4.** Les seuls caractères modulo f′ sont 1 et χ₋₄ si et seulement si φ(f′) = 2, donc f′ = 4. Pour tout autre f′, il apparaît :
@@ -71,7 +71,7 @@ Prenons un réseau de nœuds j + r/f′ avec 4 | f′.
 
 Chacun de ces termes impose des conditions linéaires de plus.
 
-(b) **Coût naturel.** Le coût naturel d'une classe j + 1/f′ est log ppcm{f′v + 1 : v < J} = c(f′)·J + o(J), avec c(f′) = (f′/φ(f′))·Σ_{1≤u<f′, (u,f′)=1} 1/u. On a c(4) = 8/3, qui est la valeur du lemme 6.1. Pour tout f′ ≠ 4 divisible par 4, c(f′) > 8/3. Voici l'argument :
+(b) **Coût naturel.** Le coût naturel d'une classe j + 1/f′ est log ppcm{f′v + 1 : v < J} = c(f′)·J + o(J), avec c(f′) = (f′/φ(f′))·Σ_{1≤u<f′, (u,f′)=1} 1/u. On a c(4) = 8/3, qui est la valeur du lemme 5.4 (v0.5 ; lemme 5.5 dans la v0.8). Pour tout f′ ≠ 4 divisible par 4, c(f′) > 8/3. Voici l'argument :
 - si 3 ∤ f′ et 5 ∤ f′, les unités 1, 3, 5 donnent c ≥ 2(1 + 1/3 + 1/5) > 8/3 ;
 - si 5 | f′, alors f′/φ(f′) ≥ 5/2, donc c ≥ (5/2)(4/3) ;
 - si 3 | f′, alors f′/φ(f′) ≥ 3, donc c ≥ 3.
@@ -128,7 +128,7 @@ Le test porte sur le Hankel de Fauzan (fq.py) avec un seul réseau de quarts (ci
 
 Ce qu'on observe :
 
-1. **Aucun premier p ≡ 3 (4) de ]4K/3, 4K] n'apparaît.** C'est conforme au lemme 6.1(1).
+1. **Aucun premier p ≡ 3 (4) de ]4K/3, 4K] n'apparaît.** C'est conforme au lemme 5.4(1) de la v0.5 (lemme 5.5(1) dans la v0.8).
 2. **Les nouveaux premiers p ≡ 1 (4) coûtent environ 2 h², sans aucune compensation** : le contenu y est nul.
 3. **Les petits premiers perdent leur compensation.** Sur les entiers, le contenu enlève environ 0,7 à 0,9 h². Sur les quarts, il n'enlève que 0,1 à 0,2 h².
 

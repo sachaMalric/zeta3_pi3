@@ -200,7 +200,7 @@ Au total, on trouve δ = 1 à une exception près sur 4 044 premiers.
 ### Statut
 - **(H2) n'est pas démontrée.** Elle est très largement vérifiée : δ = 1 jusqu'à N = 40 002. Le comportement observé est celui d'un modèle aléatoire, où p diviserait T_p avec probabilité 1/p. Ce modèle prédit Σ_{p∈]N/2,N]} 1/p ≈ log 2/log N diviseurs, donc δ → 1.
 - **Ce qu'il faudrait pour une preuve.** Une identité qui ferme la somme de la fenêtre, par exemple par une hypergéométrique terminante modulo p ou une congruence de type Lucas. Je n'en ai pas trouvé.
-- **Conséquence.** Sous (H1) seule, la proposition Q3.3 donne Φ/N ≥ +0,96 pour tous les N tels que δ(N) ≥ 0,36. C'est le cas de tous les N pairs de la forme 2n, n impair, testés jusqu'à 40 002 dans ce tableau, mais ce n'est pas une démonstration pour tout N.
+- **Conséquence.** Sous (H1) seule, la proposition Q3.3 donne Φ/N ≥ 3δ(N)/2 − 0,54 + o(1), qui est > 0 dès que δ(N) > 0,36 et vaut ≈ +0,96 quand δ(N) = 1. C'est le cas de tous les N pairs de la forme 2n, n impair, testés jusqu'à 40 002 dans ce tableau, mais ce n'est pas une démonstration pour tout N. **[Correction 15/12]** L'ancienne phrase disait « Φ/N ≥ +0,96 pour tous les N tels que δ(N) ≥ 0,36 », ce qui confondait les deux seuils. Voir aussi la lacune (H3) du §9, qui s'applique ici.
 
 ---
 
@@ -250,7 +250,7 @@ où ℓ = (m−2)/4 et c_k = (m−2k+1)/2. Donc p divise T_p si et seulement si 
 
 **Statut de (H2).**
 - Démontré : la réduction p | T_p ⇔ p | S(N−p).
-- Observé : δ ≥ 0,9986 jusqu'à N = 40 002 ; heuristiquement δ → 1, avec environ log 2/log N mauvais premiers attendus.
+- Observé : δ_N ≥ 0,986 pour chacun des N testés jusqu'à 40 002 (minimum 72/73 pour N = 1 002), et un seul mauvais premier sur 4 044 au total ; heuristiquement δ → 1, avec environ log 2/log N mauvais premiers attendus. **[Correction 15/12 : la version précédente indiquait δ ≥ 0,9986, ce qui ne vaut que pour la proportion globale.]**
 - **Non démontrable avec les outils actuels** sous la forme « pour tout N ».
 
 ### Conclusion en cascade pour Q3 (design lacunaire s = 2)
@@ -262,7 +262,7 @@ où ℓ = (m−2)/4 et c_k = (m−2k+1)/2. Donc p divise T_p si et seulement si 
 | (H2) réduite à S(m), suite universelle | réduction démontrée |
 | (H2) elle-même, pour tout N | ouverte : problème de divisibilité arithmétique, pas un manque de calcul |
 | Φ_N/N ≥ 3δ_N/2 − 0,54 | démontré, une fois (H1) rédigée |
-| Φ_N > 0, c'est-à-dire échec du design | certifié pour chaque N jusqu'à 40 002 où δ_N > 0,36 (tous les N testés) ; asymptotiquement conditionnel à (H2) |
+| Φ_N > 0, c'est-à-dire échec du design | certifié par le calcul exact complet pour N ≤ 382 (§11) ; pour les N testés jusqu'à 40 002, seulement sous (H1) et (H3) ; asymptotiquement conditionnel à (H2) **[Correction 15/12 : l'ancienne ligne disait « certifié jusqu'à 40 002 » sans mentionner (H1) ni (H3)]** |
 
 **Réponse.** On ne peut pas aller plus loin sans un résultat nouveau sur la divisibilité de S(m). Il existe une façon de contourner (H2) : minorer les dénominateurs par une autre source que les grands premiers, par exemple la part 2-adique (≈ 0,75N mesurés, ce qui suffirait seul puisque 0,75 > 0,54). Cela demande de comprendre la valuation 2-adique de C = Σ ε_q c_{q,2}, que je n'ai pas encore attaquée. C'est la prochaine question de la cascade, et la plus prometteuse.
 

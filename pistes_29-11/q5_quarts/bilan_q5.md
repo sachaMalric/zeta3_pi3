@@ -15,7 +15,7 @@ Le surcoût d'environ 4 h² se décompose en trois parts. Les deux premières so
 |---|---|---|
 | p = 2 | +1,32 h² (h = 20) ; +1,11 h² (h = 24) | la plus grosse part des petits premiers |
 | p impairs ≤ K | +0,74 h² ; +0,46 h² | 3, 5 et 7 surtout, parce que le contenu disparaît ; ce poste diminue quand h croît |
-| premiers p ≡ 1 (4), K < p ≤ 4K | ≈ +2 h² | coût naturel du lemme 6.1, aucune compensation |
+| premiers p ≡ 1 (4), K < p ≤ 4K | ≈ +2 h² | coût naturel du lemme 5.4 de la v0.5 (5.5 dans la v0.8), aucune compensation |
 
 ## 2. La part 2-adique s'explique par les différences de nœuds
 

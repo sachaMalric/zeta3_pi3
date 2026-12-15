@@ -1,0 +1,33 @@
+1. Comptage sans partie polynomiale : plus petit |A| (Z et Z+1/4 alternés) avec noyau non nul
+   h=1: |A|min=2  (2h=2)
+   h=2: |A|min=4  (2h=4)
+   h=3: |A|min=6  (2h=6)
+   h=4: |A|min=8  (2h=8)
+   h=5: |A|min=10  (2h=10)
+2. Contrôle numérique : mu(t^e W) = B_e zeta(3) + G_e pi^3 (intégrale directe, 40 chiffres)
+   h=1, |A|=1: écart max = 0.0
+   h=2, |A|=2: écart max = 5.74e-42
+   h=3, |A|=3: écart max = 1.43e-42
+3. Factorisation (Cauchy-Binet) : facteurs linéaires et degré du quotient R
+   h=3, réseaux (Z,1/4,3/4)=(2,1,0), |A|=3, degQ=2: linéaires [('28*X + 1', 1), ('X', 2)], deg R=0, borne (m-1)(|A|-h)=0
+   h=4, réseaux (Z,1/4,3/4)=(2,2,0), |A|=4, degQ=3: linéaires [('X', 2), ('28*X + 1', 2)], deg R=0, borne (m-1)(|A|-h)=0
+   h=6, réseaux (Z,1/4,3/4)=(3,3,2), |A|=8, degQ=3: linéaires [('X', 1), ('28*X + 1', 1)], deg R=4, borne (m-1)(|A|-h)=4
+   h=6, réseaux (Z,1/4,3/4)=(4,4,0), |A|=8, degQ=3: linéaires [('X', 2), ('28*X + 1', 2)], deg R=2, borne (m-1)(|A|-h)=2
+   h=8, réseaux (Z,1/4,3/4)=(4,4,2), |A|=10, degQ=5: linéaires [('X', 2), ('28*X + 1', 2)], deg R=4, borne (m-1)(|A|-h)=4
+   h=8, réseaux (Z,1/4,3/4)=(4,3,3), |A|=10, degQ=5: linéaires [('28*X - 1', 1), ('28*X + 1', 1), ('X', 2)], deg R=4, borne (m-1)(|A|-h)=4
+4. Marge sans zéros (deux réseaux, nœuds consécutifs) : log|Pprim(rho)|/h^2, non certifié
+   h=3, |A|=4: deg P=3, log den/h^2=12.93, marge/h^2=11.326
+   h=4, |A|=5: deg P=4, log den/h^2=19.45, marge/h^2=16.982
+   h=4, |A|=6: deg P=4, log den/h^2=23.99, marge/h^2=22.056
+   h=5, |A|=6: deg P=5, log den/h^2=27.53, marge/h^2=24.454
+   h=5, |A|=7: deg P=5, log den/h^2=29.4, marge/h^2=27.125
+   h=6, |A|=7: deg P=6, log den/h^2=32.77, marge/h^2=29.608
+   h=6, |A|=9: deg P=6, log den/h^2=40.49, marge/h^2=37.704
+   h=7, |A|=8: deg P=7, log den/h^2=40.56, marge/h^2=38.312
+   h=7, |A|=10: deg P=7, log den/h^2=47.87, marge/h^2=45.759
+   h=8, |A|=9: deg P=8, log den/h^2=47.11, marge/h^2=44.274
+   h=8, |A|=12: deg P=8, log den/h^2=59.07, marge/h^2=56.94
+   h=9, |A|=10: deg P=9, log den/h^2=56.47, marge/h^2=53.234
+   h=9, |A|=13: deg P=9, log den/h^2=65.22, marge/h^2=63.278
+   h=10, |A|=11: deg P=10, log den/h^2=61.46, marge/h^2=57.969
+   h=10, |A|=15: deg P=10, log den/h^2=76.85, marge/h^2=73.957

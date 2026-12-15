@@ -1,0 +1,152 @@
+\documentclass[11pt,a4paper]{amsart}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[french]{babel}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=2.6cm]{geometry}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+
+\newtheorem{theoreme}{Théorème}
+\renewcommand{\thetheoreme}{\Alph{theoreme}}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemme}[proposition]{Lemme}
+\newtheorem{corollaire}[proposition]{Corollaire}
+\theoremstyle{definition}
+\newtheorem{definition}[proposition]{Définition}
+\theoremstyle{remark}
+\newtheorem{remarque}[proposition]{Remarque}
+
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Qb}{\overline{\mathbb{Q}}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Li}{\operatorname{Li}}
+
+\title[De l'indépendance algébrique à l'irrationalité de $\zeta(3)/\pi^3$]{De l'indépendance algébrique de $\pi$ et $\zeta(3)$\\ à l'irrationalité de $\zeta(3)/\pi^3$}
+\author{Sacha}
+\date{15 décembre 2026}
+
+\begin{document}
+\begin{abstract}
+Cette note isole l'étape, élémentaire, qui va de l'énoncé annoncé par OpenAI le 12 décembre 2026 (indépendance algébrique de $\pi,\zeta(3),\zeta(5),\dots$) à l'irrationalité, et même à la transcendance, de $\zeta(3)/\pi^3$. Elle montre que seule l'indépendance algébrique de $\pi$ et $\zeta(3)$ sur $\Q$ est utilisée. Tout le poids de la conclusion repose donc sur cet énoncé, dont nous rappelons le statut.
+\end{abstract}
+\maketitle
+
+
+
+\section{L'énoncé utilisé}
+
+\begin{definition}
+Soient $K$ un sous-corps de $\C$ et $(x_i)_{i\in I}$ une famille de nombres complexes. La famille est \emph{algébriquement indépendante sur $K$} si, pour tout $n\ge1$, tous indices distincts $i_1,\dots,i_n\in I$ et tout polynôme \emph{non nul} $P\in K[X_1,\dots,X_n]$, on a $P(x_{i_1},\dots,x_{i_n})\neq0$.
+\end{definition}
+
+\begin{theoreme}[OpenAI, annoncé le 12 décembre 2026 \cite{OAI}]\label{thm:oai}
+La famille $\bigl(\pi,\zeta(3),\zeta(5),\zeta(7),\dots\bigr)$ est algébriquement indépendante sur $\Qb$, clôture algébrique de $\Q$ dans $\C$.
+\end{theoreme}
+
+Nous n'utiliserons que la conséquence suivante.
+
+\begin{lemme}\label{lem:H}
+Le théorème~\ref{thm:oai} entraîne l'énoncé
+\begin{center}
+(H)\quad \emph{$\pi$ et $\zeta(3)$ sont algébriquement indépendants sur $\Q$}, c'est-à-dire : si $P\in\Q[X,Y]$ et $P(\pi,\zeta(3))=0$, alors $P=0$.
+\end{center}
+\end{lemme}
+\begin{proof}
+Soit $P\in\Q[X,Y]$ non nul. Comme $\Q\subset\Qb$, $P$ est aussi un polynôme non nul de $\Qb[X,Y]$. On l'évalue en la sous-famille $(\pi,\zeta(3))$, formée des deux premiers termes, d'indices distincts. Le théorème~\ref{thm:oai}, appliqué avec $n=2$, donne $P(\pi,\zeta(3))\neq0$.
+\end{proof}
+
+\begin{remarque}
+L'hypothèse (H) est strictement plus faible que le théorème~\ref{thm:oai} : elle ne porte que sur deux nombres et sur des coefficients rationnels. Toutes les propositions ci-dessous sont démontrées \emph{sous (H) seulement}.
+\end{remarque}
+
+\section{L'irrationalité}
+
+\begin{proposition}\label{prop:irr}
+Sous (H), $\zeta(3)/\pi^3$ est irrationnel.
+\end{proposition}
+\begin{proof}
+On a $\pi\neq0$, donc le quotient est défini. Supposons $\zeta(3)/\pi^3=p/q$ avec $p\in\Z$ et $q\in\Z\setminus\{0\}$. Posons
+\[
+P(X,Y)=qY-pX^3\in\Q[X,Y].
+\]
+Le coefficient du monôme $Y$ est $q\neq0$, donc $P\neq0$. Et $P(\pi,\zeta(3))=q\zeta(3)-p\pi^3=q\pi^3\bigl(\zeta(3)/\pi^3-p/q\bigr)=0$. Cela contredit (H).
+\end{proof}
+
+La preuve est immédiate, mais elle montre exactement où intervient l'indépendance : la relation $\zeta(3)=r\pi^3$ est elle-même une relation polynomiale à coefficients rationnels entre $\pi$ et $\zeta(3)$, et c'est précisément ce que (H) interdit.
+
+\section{La transcendance, et les quotients voisins}
+
+\begin{proposition}\label{prop:trans}
+Sous (H), pour tout $k\in\Z$, le nombre $\zeta(3)/\pi^k$ est transcendant. En particulier $\zeta(3)/\pi^3$ est transcendant.
+\end{proposition}
+\begin{proof}
+Supposons $\beta=\zeta(3)/\pi^k$ algébrique. Soit $m(T)=\sum_{j=0}^{d}a_jT^j\in\Q[T]$ son polynôme minimal, de degré $d\ge1$, avec $a_d=1$.
+
+\emph{Cas $k\ge0$.} Posons $P(X,Y)=\sum_{j=0}^{d}a_j\,Y^j\,X^{k(d-j)}\in\Q[X,Y]$. Les monômes $Y^jX^{k(d-j)}$, $0\le j\le d$, sont deux à deux distincts puisque leurs degrés en $Y$ diffèrent ; le coefficient de $Y^d$ vaut $a_d=1$, donc $P\neq0$. Enfin
+\[
+P(\pi,\zeta(3))=\sum_{j=0}^{d}a_j\,\zeta(3)^j\,\pi^{k(d-j)}=\pi^{kd}\sum_{j=0}^{d}a_j\Bigl(\frac{\zeta(3)}{\pi^k}\Bigr)^{j}=\pi^{kd}\,m(\beta)=0,
+\]
+ce qui contredit (H).
+
+\emph{Cas $k<0$.} Alors $\beta=\zeta(3)\pi^{|k|}$. Le polynôme $P(X,Y)=m(YX^{|k|})=\sum_ja_jY^jX^{|k|j}$ est non nul pour la même raison, et $P(\pi,\zeta(3))=m(\beta)=0$, ce qui contredit encore (H).
+
+Un rationnel étant algébrique, la proposition~\ref{prop:irr} est le cas particulier $k=3$, $d=1$.
+\end{proof}
+
+\begin{remarque}
+Le même argument montre que tout nombre de la forme $\zeta(3)^a\pi^b$, avec $a\in\Z\setminus\{0\}$ et $b\in\Z$, est transcendant, ainsi que $\zeta(3)$ seul. Sous le théorème~\ref{thm:oai} complet, il s'étend à $\zeta(2n+1)/\pi^{2n+1}$ pour tout $n\ge1$ : il suffit de remplacer $\zeta(3)$ par $\zeta(2n+1)$ dans (H).
+\end{remarque}
+
+\section{Conséquences dans le cadre de la note d'obstruction}
+
+La note d'obstruction \cite{note} travaille avec le trilogarithme au point $i$ :
+\[
+\Li_3(i)=\sum_{m\ge1}\frac{i^m}{m^3}=-\frac{3}{32}\,\zeta(3)+\frac{i\,\pi^3}{32}.
+\]
+(Termes pairs : $\sum_{n\ge1}(-1)^n/(8n^3)=-\frac18\cdot\frac34\zeta(3)$ ; termes impairs : $i\sum_{n\ge0}(-1)^n/(2n+1)^3=i\,\pi^3/32$.)
+
+\begin{proposition}\label{prop:lin}
+Sous (H) :
+\begin{enumerate}
+\item $1$, $\zeta(3)$ et $\pi^3$ sont linéairement indépendants sur $\Qb$ ; a fortiori, pour tout $(a,b,c)\in\Q^3\setminus\{0\}$, on a $a+b\,\zeta(3)+c\,\pi^3\neq0$ ;
+\item $\Li_3(i)$, sa partie réelle et sa partie imaginaire sont transcendants.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(1) Supposons $a+b\zeta(3)+c\pi^3=0$ avec $(a,b,c)\in\Qb^3$ non nul. Le polynôme $Q(X,Y)=a+bY+cX^3\in\Qb[X,Y]$ est non nul et s'annule en $(\pi,\zeta(3))$. Pour revenir à des coefficients rationnels, soit $L$ le corps de nombres engendré par $a,b,c$, et $\sigma_1,\dots,\sigma_r$ ses plongements dans $\C$. Le produit $\prod_s Q^{\sigma_s}$, où $Q^{\sigma_s}$ s'obtient en appliquant $\sigma_s$ aux coefficients, est non nul (produit de polynômes non nuls dans l'anneau intègre $\C[X,Y]$), à coefficients rationnels (tout automorphisme de $\Qb$ permute les $\sigma_s$, donc fixe les coefficients du produit), et il s'annule en $(\pi,\zeta(3))$ puisque le facteur $Q^{\mathrm{id}}=Q$ s'y annule. Cela contredit (H).
+
+(2) $\operatorname{Re}\Li_3(i)=-\frac3{32}\zeta(3)$ et $\operatorname{Im}\Li_3(i)=\frac1{32}\pi^3$ sont transcendants, par la proposition~\ref{prop:trans} et parce que $\pi$ l'est. Si $\alpha=\Li_3(i)$ était algébrique, son conjugué complexe $\bar\alpha$ le serait aussi (racine du même polynôme minimal, à coefficients réels), donc $\operatorname{Re}\alpha=(\alpha+\bar\alpha)/2$ aussi : contradiction.
+\end{proof}
+
+Dans le langage de la note : les deux formes « à coefficient commun » qu'elle cherche à approcher, en $\{1,\zeta(3)\}$ et en $\{1,\pi^3\}$, portent sur deux nombres qui, sous (H), ne vérifient aucune relation linéaire à coefficients algébriques avec $1$. La « fonctionnelle d'hypothèse » du \S2.3 de la note v0.8, qui suppose $\zeta(3)=r\pi^3$ avec $r$ rationnel, s'applique donc toujours à une hypothèse fausse.
+
+\section{Ce qui ne s'en déduit pas}
+
+\begin{enumerate}
+\item \emph{Aucune mesure d'irrationalité.} (H) est qualitatif : il interdit $P(\pi,\zeta(3))=0$, sans minorer $|P(\pi,\zeta(3))|$ en fonction du degré et de la hauteur de $P$. Une borne explicite de $|\zeta(3)/\pi^3-p/q|$ reste ouverte.
+\item \emph{Rien sur la constante de Catalan.} $G=\operatorname{Im}\Li_2(i)$ est une période de niveau $4$ ; le théorème~\ref{thm:oai} ne porte que sur des valeurs zêta. L'irrationalité de $G$ est annoncée séparément \cite{OAIG}, sa transcendance reste ouverte.
+\item \emph{Rien sur les constructions.} Les théorèmes de la note bornent des classes de constructions de Hankel ; ils restent vrais, et leur intérêt se déplace vers les mesures effectives.
+\end{enumerate}
+
+\section{Statut de l'énoncé utilisé}
+
+La conclusion « $\zeta(3)/\pi^3$ est irrationnel » est exactement aussi solide que (H), donc que le théorème~\ref{thm:oai}. Au 15 décembre 2026 :
+\begin{itemize}
+\item l'énoncé Lean correspondant, dans le dépôt \cite{OAI}, s'écrit
+\begin{center}
+\texttt{AlgebraicIndependent} $\overline{\mathbb{Q}}$ \texttt{(fun | none => (Real.pi :} $\mathbb{C}$\texttt{)}\\ \texttt{| some n => riemannZeta (2 * n + 3))}
+\end{center}
+où $\overline{\Q}$ désigne la clôture algébrique de $\Q$ dans $\C$ ; l'indice \texttt{none} donne $\pi$ et l'indice \texttt{some 0} donne $\zeta(3)$, avec la fonction zêta de Mathlib, qui coïncide avec $\sum_{n\ge1}n^{-3}$ en $3$. Cet énoncé est exactement le théorème~\ref{thm:oai} ;
+\item la preuve Lean est présente dans le dépôt, sans \texttt{sorry} ni axiome supplémentaire apparent, avec les trois axiomes standard de Lean ; nous ne l'avons pas compilée nous-mêmes ;
+\item une vérification externe de la famille de résultats est rapportée par la presse le 12 décembre ; aucune relecture humaine du manuscrit n'est publiée, et le dépôt indique un statut de relecture \og unchecked\fg.
+\end{itemize}
+
+\begin{thebibliography}{9}
+\bibitem{OAI} OpenAI, \emph{Algebraic independence of odd zeta values}, prépublication du 11 décembre 2026, et formalisation Lean, dépôt \url{https://github.com/openai/math} (commit \texttt{2c4c41bc2}, 12 décembre 2026).
+\bibitem{OAIG} OpenAI, \emph{Catalan's constant is irrational}, prépublication du 24 septembre 2026, même dépôt.
+\bibitem{note} Sacha, \emph{Deux obstructions de comptage pour les approximations simultanées de $\zeta(3)$ et $\pi^3$ à coefficient commun}, note v0.8, 15 décembre 2026 (le \S2.2 de cette version résume la présente note).
+\end{thebibliography}
+\end{document}
