@@ -1,28 +1,29 @@
-# Pistes en cours (mis à jour le 15/12/2026)
+# Pistes en cours (mis à jour le 16/12/2026)
 
-Ce fichier résume où en est la recherche et ce qui reste à faire. Il est mis à jour à chaque séance de travail ; l'historique détaillé est dans `README.md`, `pistes_29-11/bilan.md` et `CORRECTIONS_v08.md`.
+- **Version la plus récente de la note** : v0.8 (`note/note_obstruction_v08.tex` et `.pdf`), avec la lettre `note/lettre_professeurs_v08.md` et le corollaire `note/corollaire_independance.pdf`. Les professeurs ne sont pas encore contactés.
+- **Contexte (§1.1 et §2.2 de la v0.8)** : annonce d'OpenAI (12/12/2026) sur l'indépendance algébrique de π, ζ(3), ζ(5), …, non relue. Ce qui resterait ouvert même si elle est confirmée : une mesure d'irrationalité effective de ζ(3)/π³, et la constante de Catalan.
+- Sources : `pistes_29-11/bilan.md`, `pistes_29-11/q3_lacunaire/bilan_q3.md`, `q4_symetrique/bilan_q4.md`, `q5_quarts/bilan_q5.md`. Le dossier `pistes_15-12/` (schéma dual de la proposition 5.4, scripts `moteur_dual.py` et `schema_dual.py`) n'a pas encore de bilan.
 
-## Où on en est
-- **Note v0.8** (`note/note_obstruction_v08.pdf`, 16 pages) et **lettre v0.8** (`note/lettre_professeurs_v08.md`). Les professeurs ne sont pas encore contactés.
-- **Nouveau contexte (12/12/2026).** OpenAI annonce que π, ζ(3), ζ(5), … sont algébriquement indépendants sur ℚ̄ (dépôt `openai/math`, commit 2c4c41bc2 ; formalisation Lean dont l'énoncé est fidèle et la preuve sans `sorry`, non compilée par nous ; aucune relecture humaine publiée, statut « unchecked »). Méthode : conjecture des périodes de Grothendieck pour les motifs de Tate mixtes sur ℤ, via un théorème d'orbite pour la monodromie 2-adique et un argument de densité.
-- **Conséquence démontrée ici** (`note/corollaire_independance.pdf`, et §2.2 de la note) : sous la seule hypothèse « π et ζ(3) algébriquement indépendants sur ℚ », ζ(3)/π³ est irrationnel et même transcendant, 1, ζ(3), π³ sont linéairement indépendants sur ℚ̄, et Li₃(i) est transcendant.
-- **Ce qui reste ouvert même si l'annonce est confirmée** : une **mesure d'irrationalité** de ζ(3)/π³ (la preuve annoncée n'est pas effective), et tout ce qui concerne la constante de Catalan (période de niveau 4, non couverte).
+## Tableau des pistes
 
-## Pistes ouvertes
-| Piste | Contenu | État |
-|---|---|---|
-| **A. Note centrée sur la mesure effective** | Recadrer la motivation : pourquoi les constructions de Hankel à coefficient commun, qui donneraient une mesure, sont bloquées dans 𝒞_N et dans la classe de Fauzan. | **Faite dans la v0.8** (§1.1, §2.2, préambule de la section 6). À relire par Sacha. |
-| B. ζ(3) période de courbe ? | L'énoncé Lean `CurvePeriodApproximation` du même dépôt donne l'exposant d'irrationalité 2 pour les périodes de courbes. Si ζ(3)/π³ s'y ramenait, on aurait μ = 2. Rien n'indique que ce soit le cas. | Non commencée, spéculative. |
-| C. Niveau 4 (Catalan) | Étendre la méthode d'OpenAI au niveau 4 donnerait la transcendance de G. Obstacle identifié : densité 2-adique dans le cas non ramifié. | Non commencée, hors de portée probable. |
+| Piste | Sujet | État | Résultat principal |
+|---|---|---|---|
+| Q1 | Déterminant mixte, comptage | fermée | 𝒞_N : K ≤ s(N+1)/(2s+1) + O(1) [démontré], égalité dans 8 cas [certifié]. Fauzan : il faut \|A\| ≥ 2h, aucun gain sur Hankel [démontré]. Ne sépare pas ζ(3)/π³ de Catalan. |
+| Q1′ | Déterminant mixte, petitesse | ouverte | Non testée ; peu prometteuse sans structure de Gram (il faudrait une construction nouvelle). |
+| Q2 | Autres nœuds (tiers, etc.) | fermée | Seul χ₋₄ donne π³ avec coefficient rationnel (P2.1) [démontré] ; le réseau des quarts est le seul sans parasite et le moins coûteux, c(4) = 8/3 (P2.2) [démontré]. |
+| Q3 | Budget ⇒ petitesse, design lacunaire | en cours | Q3 telle que posée est fausse (Dirichlet) [démontré]. Lemme Q3.2 [démontré], Q3.3 conditionnelle [démontré sous hypothèses]. Échec certifié pour N ≤ 382 (G = 1) [certifié] ; asymptotique sous (H1) et v₂(T) = o(N). v₂(T) ≤ 2 log₂ N [observé]. Reste : congruence de type Lucas pour v₂(T). |
+| Q4 | Moments symétriques, niveau 2 seul | en cours | K ≤ N/4 + O(1) pour toute F ayant un pôle impair (Q4.1) [démontré]. Seuil exact L_full ≈ s(N+1)/(2(s+1)) [observé], indépendance des s+1 familles à démontrer. |
+| Q5 | Dénominateurs sur les quarts | en cours | Surcoût ≈ 4 h² : ≈ 2 h² de nouveaux premiers p ≡ 1 (4) [certifié] + part 2-adique ≈ log 2 · h², intrinsèque [démontré / heuristique confirmée]. Pas de phénomène de Zudilin visible. Reste : une borne inférieure. |
+| Q6 (sect. 6, question 2) | Schéma dual à trois réseaux | en cours | Travail du 15/12 dans `pistes_15-12/`, sans bilan écrit : aucun résultat n'est reporté ici. |
+| L | Deux fonctionnelles à la Lai (1, ζ(3), β(3)) | ouverte | Cœur ouvert (README, piste 3). |
+| C | Statut de la preuve de Catalan | à vérifier | Vérifier que la note cite une preuve vérifiée (bilan §5). |
+| — | r non affine ; viser ζ(3,¼)/ζ(3,¾) | fermées | Remarque 4.2 ; le quotient vaut (28x+1)/(28x−1) avec x = ζ(3)/π³. |
 
-## Questions ouvertes de la note (section 6)
-1. **Déterminant mixte** : construction structurée dans 𝒞_N (noyau sur ℤ pour ζ(3), noyau tordu par χ₋₄ pour β(3)) dont on mesure la petitesse.
-2. **Schéma dual à trois réseaux** (proposition 5.4) : seul cas où le degré par nœud peut dépasser 1/2 (jusqu'à 2/3). Tester une construction avec zéros ou fenêtres et un poids positif.
-3. **Budget ⇒ petitesse, sans oracle** : pour le design lacunaire s = 2, l'échec est certifié par calcul exact pour N ≤ 382 et démontré asymptotiquement sous (H1), v₂(T) = o(N) et log G = o(N). Prochaine étape : congruence de type Lucas pour v₂(T) (`pistes_29-11/q3_lacunaire/bilan_q3.md`, §10–11).
-4. **Moments symétriques** : démontrer le seuil exact (indépendance des s+1 familles quand τσ = 1).
-5. **Dénominateurs sur les quarts** : borne inférieure ; la part 2-adique est expliquée (`pistes_29-11/q5_quarts/bilan_q5.md`).
+## Modifié depuis le dernier push
 
-## Prochaines actions
-- Sacha : relire la v0.8 (surtout §1.1, §2.2 et la section 6), puis choisir les destinataires et envoyer la lettre v0.8.
-- Suivre le statut de l'annonce du 12/12 (relecture, compilation indépendante du Lean) et mettre à jour §1.1 et §2.2 en conséquence.
-- Si une piste de recherche est reprise : question 2 (schéma dual à trois réseaux) en priorité, c'est la seule où le comptage laisse une marge.
+Aucune modification depuis la veille.
+
+## Prochaines actions (reprises de la mise à jour du 15/12)
+- Sacha : relire la v0.8 (§1.1, §2.2, section 6), choisir les destinataires, envoyer la lettre v0.8.
+- Suivre le statut de l'annonce du 12/12.
+- Écrire le bilan de `pistes_15-12/` (schéma dual), piste prioritaire.
