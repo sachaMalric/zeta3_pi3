@@ -1,4 +1,4 @@
-# Pistes en cours (mis à jour le 17/12/2026)
+# Pistes en cours (mis à jour le 18/12/2026)
 
 - **Version la plus récente de la note** : v0.8 (`note/note_obstruction_v08.tex` et `.pdf`), avec la lettre `note/lettre_professeurs_v08.md` et le corollaire `note/corollaire_independance.pdf`. Les professeurs ne sont pas encore contactés.
 - **Contexte (§1.1 et §2.2 de la v0.8)** : annonce d'OpenAI (12/12/2026) sur l'indépendance algébrique de π, ζ(3), ζ(5), …, non relue. Ce qui resterait ouvert même si elle est confirmée : une mesure d'irrationalité effective de ζ(3)/π³, et la constante de Catalan.
