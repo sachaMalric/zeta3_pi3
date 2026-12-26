@@ -1,6 +1,6 @@
 # Journal de recherche sur ζ(3)/π³
 
-> Ce fichier était le `README.md` du dépôt jusqu'au 26/12/2026. Quand un script, un bilan ou une ancienne version de la note cite « le README » et une de ses parties, il s'agit de ce journal.
+> Ce fichier était le `README.md` du dépôt jusqu'au 26/12/2026. Quand un script, un bilan ou une ancienne version de la note cite « le README » et une de ses parties, il s'agit de ce journal. Les lettres d'accompagnement qu'il mentionne (`note/lettre_professeurs*.md`) ne sont plus dans le dépôt.
 >
 > **Avertissement.** Ce fichier est en grande partie un **journal historique** (parties datées, conservées avec leurs corrections). Pour les énoncés mathématiques, la numérotation et les notations définitives, se reporter à la dernière version de la note, **`note/note_obstruction_v08.pdf`** ; les versions antérieures (`note_obstruction.pdf` = v0, puis v05, v06, v07, v071) sont des archives non modifiées.
 >
