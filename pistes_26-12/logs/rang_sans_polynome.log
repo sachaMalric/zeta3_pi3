@@ -1,0 +1,9 @@
+h=2: 14 ensembles de 3 nœuds testés
+h=3: 25 ensembles de 5 nœuds testés
+h=4: 40 ensembles de 7 nœuds testés
+h=5: 19 ensembles de 9 nœuds testés
+h=6: 25 ensembles de 11 nœuds testés
+h=7: 19 ensembles de 13 nœuds testés
+h=8: 25 ensembles de 15 nœuds testés
+h=9: 19 ensembles de 17 nœuds testés
+Rang plein (= |A| = 2h-1) dans 186/186 cas

@@ -1,0 +1,33 @@
+A. Pour chaque croissance g, |A| minimal = 2h-1-g (comptage) ; degré de R mesuré ; trois réseaux répartis également
+   (g < 0 : poids décroissant en t^g ; g >= 0 : partie polynomiale de degré g)
+   h=4 g=-3 |A|=10 : deg R=4 (borne min(h,2(|A|-h))=4), degré/nœud=0.400, W>0 sur [0,inf) : False, marge/h^2=+22.72 (log den/h^2=24.76)
+   h=4 g=-1 |A|= 8 : deg R=4 (borne min(h,2(|A|-h))=4), degré/nœud=0.500, W>0 sur [0,inf) : True, marge/h^2=+21.98 (log den/h^2=22.37)
+   h=4 g=+0 |A|= 7 : deg R=4 (borne min(h,2(|A|-h))=4), degré/nœud=0.571, W>0 sur [0,inf) : False, marge/h^2=+20.38 (log den/h^2=21.47)
+   h=4 g=+1 |A|= 6 : deg R=4 (borne min(h,2(|A|-h))=4), degré/nœud=0.667, W>0 sur [0,inf) : False, marge/h^2=+18.92 (log den/h^2=20.47)
+   h=4 g=+2 |A|= 5 : deg R=2 (borne min(h,2(|A|-h))=2), degré/nœud=0.400, W>0 sur [0,inf) : False, marge/h^2=+16.96 (log den/h^2=18.35)
+   h=6 g=-3 |A|=14 : deg R=6 (borne min(h,2(|A|-h))=6), degré/nœud=0.429, W>0 sur [0,inf) : False, marge/h^2=+39.82 (log den/h^2=41.25)
+   h=6 g=-1 |A|=12 : deg R=6 (borne min(h,2(|A|-h))=6), degré/nœud=0.500, W>0 sur [0,inf) : True, marge/h^2=+38.96 (log den/h^2=39.08)
+   h=6 g=+0 |A|=11 : deg R=6 (borne min(h,2(|A|-h))=6), degré/nœud=0.545, W>0 sur [0,inf) : False, marge/h^2=+37.23 (log den/h^2=38.33)
+   h=6 g=+1 |A|=10 : deg R=6 (borne min(h,2(|A|-h))=6), degré/nœud=0.600, W>0 sur [0,inf) : False, marge/h^2=+35.31 (log den/h^2=35.58)
+   h=6 g=+2 |A|= 9 : deg R=6 (borne min(h,2(|A|-h))=6), degré/nœud=0.667, W>0 sur [0,inf) : False, marge/h^2=+35.20 (log den/h^2=35.66)
+   h=6 g=+4 |A|= 7 : deg R=2 (borne min(h,2(|A|-h))=2), degré/nœud=0.286, W>0 sur [0,inf) : False, marge/h^2=+29.16 (log den/h^2=30.84)
+   h=8 g=-3 |A|=18 : deg R=8 (borne min(h,2(|A|-h))=8), degré/nœud=0.444, W>0 sur [0,inf) : True, marge/h^2=+57.51 (log den/h^2=58.02)
+   h=8 g=-1 |A|=16 : deg R=8 (borne min(h,2(|A|-h))=8), degré/nœud=0.500, W>0 sur [0,inf) : False, marge/h^2=+56.91 (log den/h^2=57.21)
+   h=8 g=+0 |A|=15 : deg R=8 (borne min(h,2(|A|-h))=8), degré/nœud=0.533, W>0 sur [0,inf) : False, marge/h^2=+56.06 (log den/h^2=57.16)
+   h=8 g=+1 |A|=14 : deg R=8 (borne min(h,2(|A|-h))=8), degré/nœud=0.571, W>0 sur [0,inf) : False, marge/h^2=+55.14 (log den/h^2=56.14)
+   h=8 g=+3 |A|=12 : deg R=8 (borne min(h,2(|A|-h))=8), degré/nœud=0.667, W>0 sur [0,inf) : False, marge/h^2=+51.76 (log den/h^2=52.53)
+   h=8 g=+6 |A|= 9 : deg R=2 (borne min(h,2(|A|-h))=2), degré/nœud=0.222, W>0 sur [0,inf) : False, marge/h^2=+44.59 (log den/h^2=46.62)
+
+B. Comparaison deux réseaux (Z, Z+1/4) / trois réseaux, même |A|, g = 2h-1-|A|
+   h=4 |A|= 6 g=1 réseaux=2 : deg R=2, degré/nœud=0.333, W>0 : False, marge/h^2=+22.06
+   h=4 |A|= 6 g=1 réseaux=3 : deg R=4, degré/nœud=0.667, W>0 : False, marge/h^2=+18.92
+   h=4 |A|= 7 g=0 réseaux=2 : deg R=3, degré/nœud=0.429, W>0 : True, marge/h^2=+24.58
+   h=4 |A|= 7 g=0 réseaux=3 : deg R=4, degré/nœud=0.571, W>0 : False, marge/h^2=+20.38
+   h=6 |A|= 9 g=2 réseaux=2 : deg R=3, degré/nœud=0.333, W>0 : False, marge/h^2=+37.70
+   h=6 |A|= 9 g=2 réseaux=3 : deg R=6, degré/nœud=0.667, W>0 : False, marge/h^2=+35.20
+   h=6 |A|=11 g=0 réseaux=2 : deg R=5, degré/nœud=0.455, W>0 : True, marge/h^2=+45.43
+   h=6 |A|=11 g=0 réseaux=3 : deg R=6, degré/nœud=0.545, W>0 : False, marge/h^2=+37.23
+   h=8 |A|=12 g=3 réseaux=2 : deg R=4, degré/nœud=0.333, W>0 : False, marge/h^2=+56.94
+   h=8 |A|=12 g=3 réseaux=3 : deg R=8, degré/nœud=0.667, W>0 : False, marge/h^2=+51.76
+   h=8 |A|=15 g=0 réseaux=2 : deg R=7, degré/nœud=0.467, W>0 : False, marge/h^2=+66.24
+   h=8 |A|=15 g=0 réseaux=3 : deg R=8, degré/nœud=0.533, W>0 : False, marge/h^2=+56.06
